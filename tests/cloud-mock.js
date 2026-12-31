@@ -1,11 +1,15 @@
 // Browser-only fake for exercising the account UI without real credentials.
 (() => {
-  const rows = {}, listeners = [];
+  const rows = JSON.parse(sessionStorage.getItem('wv-test-rows') || '{}'), listeners = [];
   const session = id => id ? { user:{ id, email:id+'@example.test', user_metadata:{full_name:id} } } : null;
-  const emit = id => listeners.forEach(fn => fn('SIGNED_IN', session(id)));
+  const emit = id => {
+    if (id) sessionStorage.setItem('wv-test-user', id);
+    else sessionStorage.removeItem('wv-test-user');
+    listeners.forEach(fn => fn('SIGNED_IN', session(id)));
+  };
   window.__cloudMock = { rows, emit };
   const auth = {
-    onAuthStateChange(fn) { listeners.push(fn); setTimeout(() => fn('INITIAL_SESSION', null), 0); },
+    onAuthStateChange(fn) { listeners.push(fn); setTimeout(() => fn('INITIAL_SESSION', session(sessionStorage.getItem('wv-test-user'))), 0); },
     async signInWithOAuth() { emit('alice'); return {error:null}; },
     async signOut() { emit(null); return {error:null}; }
   };
@@ -27,6 +31,7 @@
           if (!rows[id] || rows[id].version !== version) result = {data:null,error:null};
           else { Object.assign(rows[id],structuredClone(value)); result = {data:{version:value.version},error:null}; }
         } else result = {data:rows[id] ? structuredClone(rows[id]) : null,error:null};
+        sessionStorage.setItem('wv-test-rows', JSON.stringify(rows));
         return Promise.resolve(result).then(resolve,reject);
       }
     };

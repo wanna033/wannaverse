@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <link rel="stylesheet" href="polish.css" />
+  <style>
+    html:not(.wv-authenticated) body > :not(#auth-gate):not(script){display:none!important}
+    html.wv-authenticated #auth-gate{display:none!important}
+  </style>
   <title>WannaVerse — Escucha, entiende y domina cada libro</title>
   <link rel="stylesheet" href="styles.css" />
   <script src="assets/lucide.min.js"></script>
@@ -66,6 +70,22 @@
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-wanna-bg dark:text-slate-100 min-h-screen flex flex-col">
+  <section id="auth-gate" aria-labelledby="auth-title">
+    <div class="wv-gate-card">
+      <img src="assets/mark.svg" alt="" width="72" height="72" />
+      <div class="wv-kicker">WannaVerse</div>
+      <h1 id="auth-title">Tu espacio de lectura</h1>
+      <p>Inicia sesión para acceder a los libros, guardar tu progreso y recuperar tu historial.</p>
+      <button type="button" class="wv-google-button" data-cloud="login" disabled>
+        <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.7-.4-4H24v7.6h11c-.5 2.5-2 4.6-4.2 6v5h6.7c3.9-3.6 6.1-8.7 6.1-14.6z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.7-5c-1.8 1.2-4.1 1.9-6.8 1.9-5.3 0-9.8-3.6-11.4-8.5h-6.9v5.3C9.1 39.5 16 44 24 44z"/><path fill="#FBBC05" d="M12.6 27.5a12 12 0 0 1 0-7v-5.3H5.7a20 20 0 0 0 0 17.6l6.9-5.3z"/><path fill="#EA4335" d="M24 12c3 0 5.6 1 7.7 3l5.8-5.8C34 5.9 29.5 4 24 4 16 4 9.1 8.5 5.7 15.2l6.9 5.3C14.2 15.6 18.7 12 24 12z"/></svg>
+        Continuar con Google
+      </button>
+      <button type="button" class="wv-small" data-cloud="retry" id="gate-retry" hidden>Reintentar</button>
+      <button type="button" class="wv-small" data-cloud="logout" id="gate-logout" hidden>Cerrar sesión</button>
+      <p id="gate-status" role="status" aria-live="polite">Comprobando sesión…</p>
+      <noscript>Activa JavaScript para iniciar sesión.</noscript>
+    </div>
+  </section>
 
   <!-- Top Header -->
   <header class="sticky top-0 z-30 bg-white/90 dark:bg-wanna-bg/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">

@@ -14,7 +14,12 @@ if (!executablePath) throw new Error('Define CHROME_PATH con la ruta de Chrome o
     const page = await browser.newPage({ viewport:{width:390,height:844} });
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
+    await page.route('**/assets/firebase.js', r => r.fulfill({contentType:'text/javascript',body:fs.readFileSync(__dirname+'/cloud-mock.js','utf8')}));
     await page.goto('http://127.0.0.1:' + server.address().port);
+    assert.equal(await page.locator('#auth-gate').isVisible(), true);
+    assert.equal(await page.locator('#app-main').isVisible(), false);
+    await page.locator('#auth-gate [data-cloud="login"]').click();
+    await page.locator('#app-main').waitFor({state:'visible'});
     await page.locator('[data-action="open-chapter"]').first().click();
     await page.locator('[data-action="set-reader-mode"][data-mode="guide"]').first().click();
     await page.locator('#chapter-note-input').fill('Una reflexión de prueba.');
@@ -35,6 +40,7 @@ if (!executablePath) throw new Error('Define CHROME_PATH con la ruta de Chrome o
     assert.ok(snap.history.some(h => h.kind === 'completed'));
     assert.ok(Object.values(snap.chapterNotes).includes('Una reflexión de prueba.'));
     await page.reload();
+    await page.locator('#app-main').waitFor({state:'visible'});
     assert.equal(await page.evaluate(() => WannaVerseApp.snapshot().xp), snap.xp);
     await page.locator('[data-tab="notebook"]').last().click();
     await page.locator('[data-sub="flashcards"]').click();

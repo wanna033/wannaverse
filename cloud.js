@@ -6,12 +6,23 @@
   const configured = Boolean(config.firebase?.apiKey && config.firebase?.projectId);
   let client = null, user = null, ready = false, revision = null;
   let dirty = false, conflict = false, busy = null, timer = null, sequence = 0;
+  let authChecking = true, signingIn = false;
   let status = configured ? 'Comprobando sesión…' : 'Modo local · Tus datos se guardan en este dispositivo.';
   let loadId = 0;
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const cacheKey = id => 'wannaverse_account_' + id;
   const pendingKey = id => 'wannaverse_pending_' + id;
-  const refresh = () => app.refreshProfile();
+  function lockGate() { document.documentElement.classList.remove('wv-authenticated'); }
+  function refresh() {
+    const gate = document.getElementById('auth-gate');
+    if (gate) {
+      gate.querySelector('#gate-status').textContent = status;
+      gate.querySelector('[data-cloud="login"]').disabled = !client || authChecking || signingIn || Boolean(user);
+      gate.querySelector('#gate-retry').hidden = !user || ready;
+      gate.querySelector('#gate-logout').hidden = !user;
+    }
+    app.refreshProfile();
+  }
   function read(key) {
     try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; }
   }
@@ -84,6 +95,7 @@
   }
   async function loadAccount(nextUser) {
     const token = ++loadId;
+    lockGate();
     clearTimer(); ready = false; user = nextUser; conflict = false; dirty = false;
     status = 'Cargando tu historial…'; refresh();
     try {
@@ -97,6 +109,7 @@
       const snapshot = pending ? pending.data : (data?.payload || {});
       app.switchStorage(cacheKey(nextUser.id), snapshot);
       ready = true; dirty = Boolean(pending);
+      document.documentElement.classList.add('wv-authenticated');
       status = conflict ? 'Hay cambios en otro dispositivo. Elige qué versión conservar.' :
         dirty ? 'Recuperando cambios pendientes…' : data ? 'Sincronizado con tu cuenta.' : 'Cuenta lista. Tu progreso se guardará en la nube.';
       if (dirty && !conflict) schedule();
@@ -107,12 +120,13 @@
     refresh();
   }
   function guest() {
+    lockGate();
     ++loadId; clearTimer();
     const old = user?.id;
     user = null; ready = false; dirty = false; conflict = false; revision = null;
     if (old) localStorage.removeItem(cacheKey(old));
-    app.switchStorage(app.guestKey);
-    status = 'Sesión cerrada. Estás usando el modo local.'; refresh();
+    app.switchStorage('wannaverse_signed_out', {});
+    status = 'Inicia sesión con Google para acceder a WannaVerse.'; refresh();
   }
   async function reloadCloud() {
     const { data, error } = await client.from('reading_profiles').select('payload,version').eq('user_id', user.id).maybeSingle();
@@ -122,10 +136,12 @@
   async function act(action) {
     if (!client) return;
     if (action === 'login') {
-      status = 'Abriendo Google…'; refresh();
-      const redirectTo = new URL('./', location.href).href;
-      const { error } = await client.auth.signInWithOAuth({ provider:'google', options:{ redirectTo } });
-      if (error) { status = 'No se pudo iniciar Google: ' + error.message; refresh(); }
+      if (signingIn || authChecking || user) return;
+      signingIn = true; status = 'Abriendo Google…'; refresh();
+      try {
+        const { error } = await client.auth.signInWithOAuth({ provider:'google' });
+        if (error) status = 'No se pudo iniciar Google: ' + error.message;
+      } finally { signingIn = false; refresh(); }
     } else if (action === 'logout') {
       if (busy) await busy;
       if (dirty) await flush();
@@ -168,18 +184,22 @@
   });
   window.addEventListener('online', () => { if (dirty && !conflict) flush(); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && dirty) flush(); });
-  if (!configured) return;
+  if (!configured) {
+    authChecking = false; status = 'El acceso con Google no está configurado.'; refresh(); return;
+  }
   try {
     client = window.WannaFirebaseAdapter.createClient(config.firebase);
     client.auth.onAuthStateChange((event, session) => {
+      if (!session || session.user.id !== user?.id) lockGate();
       // Run database requests outside the auth callback's lock.
       setTimeout(() => {
+        authChecking = false;
         if (session?.user && session.user.id !== user?.id) loadAccount(session.user);
         else if (!session && user) guest();
-        else if (!session && !user) { status = 'Inicia sesión para sincronizar tu historial entre dispositivos.'; refresh(); }
+        else if (!session && !user) { status = 'Inicia sesión con Google para acceder a WannaVerse.'; refresh(); }
       }, 0);
     });
   } catch {
-    status = 'No se pudo iniciar el servicio de cuentas. Revisa la configuración.'; refresh();
+    authChecking = false; status = 'No se pudo iniciar el servicio de cuentas. Revisa la conexión.'; refresh();
   }
 })();

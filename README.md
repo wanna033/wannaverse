@@ -10,7 +10,7 @@ Biblioteca interactiva para leer, escuchar y practicar comprensión. El sitio se
 - Creación de capítulos y relato original **El faro de las preguntas**.
 - Acceso con Google mediante Firebase Authentication y sincronización privada con Cloud Firestore.
 
-Cada cuenta tiene su propio documento de progreso. Las reglas de Firestore limitan el acceso a su propietario. La sincronización detecta cambios simultáneos y permite elegir qué versión conservar. La importación del progreso local requiere confirmación.
+El acceso con Google es obligatorio para usar la interfaz. Al cerrar sesión, vuelve a aparecer la pantalla de acceso. Cada cuenta tiene su propio documento de progreso. Las reglas de Firestore limitan el acceso a su propietario. La sincronización detecta cambios simultáneos y permite elegir qué versión conservar.
 
 ## Desarrollo
 
@@ -34,7 +34,7 @@ Las reglas de seguridad están en `firestore.rules`. Para publicarlas con una cu
 firebase deploy --only firestore:rules --project wannaverse-e15c0de9
 ```
 
-El sitio funciona también sin iniciar sesión y guarda el progreso en el navegador. Las voces disponibles dependen del navegador y del sistema operativo.
+La interfaz exige una sesión de Google. Los archivos estáticos de GitHub Pages siguen siendo públicos. Los datos personales están protegidos por las reglas de Firestore. Las voces disponibles dependen del navegador y del sistema operativo.
 
 ## Publicación
 

@@ -48,4 +48,13 @@ sin ilustraciones ni audio. Hay ademas archivos content/ para las otras 8
 guias, anadidos en paralelo y no revisados por Claude. No usar las cifras
 153/183/216 anteriores: tomar el total de pistas de
 scripts/export-narration.cjs para actualizar tests/narration.cjs.
+
+Revision posterior de Codex
+
+Se integraron las ampliaciones de las 21 guias a 9 capitulos tematicos cada
+una. Hay 343 capitulos en 33 entradas. Las 1029 pistas de Luis se generaron
+para el texto actual. Se validaron las marcas, la interfaz movil y escritorio,
+las cuentas simuladas y las laminas editoriales acreditadas. El sitio conserva
+Google obligatorio y el historial privado. Regenerar arte y audio tras cambios
+de contenido. Los ZIP de audio se extraen junto al ZIP principal.
 ====================================================================

@@ -12,7 +12,7 @@ El catálogo contiene 33 entradas. El inventario exacto de capítulos y frases s
 | El monje que vendió su Ferrari, Piense y hágase rico | Guías de ideas de 13 capítulos cada una |
 | Cómo ganar amigos, El Alquimista | Guías de ideas de 12 capítulos cada una |
 | Padre rico, padre pobre, El hombre en busca de sentido, Los 7 hábitos | Guías de ideas de 10 capítulos cada una |
-| Otras 21 guías | 3 capítulos temáticos por entrada |
+| Otras 21 guías | 9 capítulos temáticos por entrada, organizados en 3 etapas |
 
 Las guías ofrecen explicaciones y ejemplos propios. No contienen el texto íntegro ni garantizan cubrir todos los capítulos de las obras referidas. Para incluir textos completos hacen falta ediciones autorizadas o de dominio público, con sus traducciones y permisos comprobados.
 

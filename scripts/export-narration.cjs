@@ -5,6 +5,8 @@ require('../content/alicia.js');
 require('../content/esopo.js');
 require('../content/inspira-negocios.js');
 require('../content/inspira-mente.js');
+require('../content/inspira-negocios-ext.js');
+require('../content/inspira-mente-ext.js');
 require('../content/habitos-atomicos.js');
 require('../content/monje-ferrari.js');
 require('../content/padre-rico.js');

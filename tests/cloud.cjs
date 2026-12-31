@@ -1,0 +1,41 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const { chromium } = require('playwright-core');
+const { createServer } = require('../scripts/serve.cjs');
+const path = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/usr/bin/chromium', '/usr/bin/google-chrome'].filter(Boolean).find(p => fs.existsSync(p));
+if (!path) throw new Error('Define CHROME_PATH con la ruta de Chrome o Chromium.');
+(async () => {
+  const server = createServer();
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  let browser;
+  try {
+    browser = await chromium.launch({executablePath:path,headless:true,args:['--no-sandbox']});
+    const page = await browser.newPage();
+    await page.route('**/config.js', r => r.fulfill({contentType:'text/javascript',body:"window.WANNAVERSE_CONFIG={supabaseUrl:'https://example.test',supabasePublishableKey:'test'};"}));
+    await page.route('**/assets/supabase.js', r => r.fulfill({contentType:'text/javascript',body:fs.readFileSync(__dirname+'/cloud-mock.js','utf8')}));
+    await page.goto('http://127.0.0.1:' + server.address().port);
+    await page.locator('[data-tab="profile"]').last().click();
+    await page.locator('[data-cloud="login"]').click();
+    await page.getByText('Cuenta lista. Tu progreso se guardará en la nube.').waitFor();
+    await page.locator('[data-tab="path"]').last().click();
+    await page.locator('[data-action="open-chapter"]').first().click();
+    await page.waitForFunction(() => Boolean(window.__cloudMock.rows.alice));
+    assert.ok(await page.evaluate(() => __cloudMock.rows.alice.payload.history.length));
+    await page.evaluate(() => { __cloudMock.rows.alice.version++; });
+    await page.locator('[data-action="back-to-path"]').click();
+    await page.locator('[data-action="open-chapter"]').first().click();
+    await page.locator('[data-tab="profile"]').last().click();
+    await page.getByText('Hay cambios en otro dispositivo. Elige qué versión conservar.').waitFor();
+    page.once('dialog', d => d.accept());
+    await page.locator('[data-cloud="reload"]').click();
+    await page.waitForFunction(() => !document.querySelector('[data-cloud="reload"]'));
+    await page.locator('[data-tab="profile"]').last().click();
+    await page.locator('[data-cloud="logout"]').click();
+    await page.locator('[data-cloud="login"]').waitFor();
+    await page.evaluate(() => __cloudMock.emit('bob'));
+    await page.getByText('Cuenta lista. Tu progreso se guardará en la nube.').waitFor();
+    assert.equal(await page.evaluate(() => WannaVerseApp.snapshot().history.length), 0);
+    assert.equal(await page.evaluate(() => WannaVerseApp.snapshot().xp), 0);
+    console.log('OK: cuentas simuladas, sincronización, conflicto y aislamiento.');
+  } finally { if (browser) await browser.close(); server.close(); }
+})().catch(e => { console.error(e); process.exitCode = 1; });

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Enseñanza de La zorra y la cigüeña">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2d2318"/>
+      <stop offset="100%" stop-color="#5c4226"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d88c4a" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#d88c4a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d88c4a" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#2d2318" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="565" cy="93" r="0.9" fill="#fae5c3" opacity="0.73"/><circle cx="100" cy="18" r="1.6" fill="#fae5c3" opacity="0.35"/><circle cx="395" cy="153" r="2.3" fill="#fae5c3" opacity="0.52"/><circle cx="690" cy="78" r="0.9" fill="#fae5c3" opacity="0.69"/><circle cx="225" cy="213" r="1.6" fill="#fae5c3" opacity="0.31"/><circle cx="520" cy="138" r="2.3" fill="#fae5c3" opacity="0.48"/><circle cx="55" cy="63" r="0.9" fill="#fae5c3" opacity="0.65"/><circle cx="350" cy="198" r="1.6" fill="#fae5c3" opacity="0.82"/><circle cx="645" cy="123" r="2.3" fill="#fae5c3" opacity="0.44"/><circle cx="180" cy="48" r="0.9" fill="#fae5c3" opacity="0.61"/><circle cx="475" cy="183" r="1.6" fill="#fae5c3" opacity="0.78"/><circle cx="770" cy="108" r="2.3" fill="#fae5c3" opacity="0.40"/><circle cx="305" cy="33" r="0.9" fill="#fae5c3" opacity="0.57"/><circle cx="600" cy="168" r="1.6" fill="#fae5c3" opacity="0.74"/><circle cx="135" cy="93" r="2.3" fill="#fae5c3" opacity="0.36"/><circle cx="430" cy="18" r="0.9" fill="#fae5c3" opacity="0.53"/><circle cx="725" cy="153" r="1.6" fill="#fae5c3" opacity="0.70"/><circle cx="260" cy="78" r="2.3" fill="#fae5c3" opacity="0.32"/><circle cx="555" cy="213" r="0.9" fill="#fae5c3" opacity="0.49"/><circle cx="90" cy="138" r="1.6" fill="#fae5c3" opacity="0.66"/><circle cx="385" cy="63" r="2.3" fill="#fae5c3" opacity="0.28"/><circle cx="680" cy="198" r="0.9" fill="#fae5c3" opacity="0.45"/>
+
+      <circle cx="250" cy="145" r="66" fill="url(#glow)"/>
+      <circle cx="250" cy="145" r="30" fill="#fae5c3" opacity="0.9"/>
+      <path d="M0 330 Q200 250 420 315 T800 295 L800 450 L0 450 Z" fill="#5c4226" opacity="0.82"/>
+      <path d="M0 375 Q260 320 520 365 T800 350 L800 450 L0 450 Z" fill="#2d2318" opacity="0.95"/>
+      <g fill="#2d2318" opacity="0.88">
+        <path d="M500 365 L530 230 L560 365 Z"/>
+        <path d="M555 375 L595 205 L635 375 Z"/>
+        <path d="M615 370 L645 250 L675 370 Z"/>
+      </g>
+      <path d="M80 410 Q380 355 720 405" fill="none" stroke="#d88c4a" stroke-width="3" opacity="0.55" stroke-dasharray="10 8"/>
+
+  <rect x="28" y="24" width="184" height="30" rx="15" fill="#2d2318" fill-opacity="0.58" stroke="#fae5c3" stroke-opacity="0.3"/>
+  <text x="120" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#fae5c3">CAP. 10 · ESCENA 2</text>
+  <rect x="0" y="388" width="800" height="62" fill="#2d2318" fill-opacity="0.62"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#fae5c3">Enseñanza de La zorra y la cigüeña</text>
+</svg>

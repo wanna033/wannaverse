@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Las habilidades que multiplican tu talento">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#102330"/>
+      <stop offset="100%" stop-color="#1d4359"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e2b74a" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#e2b74a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2b74a" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#102330" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="635" cy="93" r="0.9" fill="#faecc8" opacity="0.53"/><circle cx="180" cy="18" r="1.6" fill="#faecc8" opacity="0.70"/><circle cx="485" cy="153" r="2.3" fill="#faecc8" opacity="0.32"/><circle cx="30" cy="78" r="0.9" fill="#faecc8" opacity="0.49"/><circle cx="335" cy="213" r="1.6" fill="#faecc8" opacity="0.66"/><circle cx="640" cy="138" r="2.3" fill="#faecc8" opacity="0.28"/><circle cx="185" cy="63" r="0.9" fill="#faecc8" opacity="0.45"/><circle cx="490" cy="198" r="1.6" fill="#faecc8" opacity="0.62"/><circle cx="35" cy="123" r="2.3" fill="#faecc8" opacity="0.79"/><circle cx="340" cy="48" r="0.9" fill="#faecc8" opacity="0.41"/><circle cx="645" cy="183" r="1.6" fill="#faecc8" opacity="0.58"/><circle cx="190" cy="108" r="2.3" fill="#faecc8" opacity="0.75"/><circle cx="495" cy="33" r="0.9" fill="#faecc8" opacity="0.37"/><circle cx="40" cy="168" r="1.6" fill="#faecc8" opacity="0.54"/><circle cx="345" cy="93" r="2.3" fill="#faecc8" opacity="0.71"/><circle cx="650" cy="18" r="0.9" fill="#faecc8" opacity="0.33"/><circle cx="195" cy="153" r="1.6" fill="#faecc8" opacity="0.50"/><circle cx="500" cy="78" r="2.3" fill="#faecc8" opacity="0.67"/><circle cx="45" cy="213" r="0.9" fill="#faecc8" opacity="0.29"/><circle cx="350" cy="138" r="1.6" fill="#faecc8" opacity="0.46"/><circle cx="655" cy="63" r="2.3" fill="#faecc8" opacity="0.63"/><circle cx="200" cy="198" r="0.9" fill="#faecc8" opacity="0.80"/>
+
+      <circle cx="250" cy="160" r="110" fill="url(#glow)"/>
+      <g opacity="0.85">
+        <rect x="120" y="295" width="46" height="95" rx="6" fill="#1d4359"/>
+        <rect x="190" y="260" width="46" height="130" rx="6" fill="#1d4359"/>
+        <rect x="260" y="220" width="46" height="170" rx="6" fill="#e2b74a" opacity="0.72"/>
+        <rect x="330" y="175" width="46" height="215" rx="6" fill="#e2b74a" opacity="0.9"/>
+        <rect x="400" y="135" width="46" height="255" rx="6" fill="#faecc8" opacity="0.92"/>
+      </g>
+      <circle cx="295" cy="195" r="54" fill="none" stroke="#e2b74a" stroke-width="4" opacity="0.75"/>
+      <circle cx="295" cy="195" r="38" fill="none" stroke="#faecc8" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.75"/>
+      <path d="M90 392 L710 392" stroke="#faecc8" stroke-width="2" opacity="0.35"/>
+
+  <rect x="28" y="24" width="184" height="30" rx="15" fill="#102330" fill-opacity="0.58" stroke="#faecc8" stroke-opacity="0.3"/>
+  <text x="120" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#faecc8">CAP. 7 · ESCENA 2</text>
+  <rect x="0" y="388" width="800" height="62" fill="#102330" fill-opacity="0.62"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#faecc8">Las habilidades que multiplican tu talento</text>
+</svg>

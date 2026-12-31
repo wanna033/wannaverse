@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="La liebre y la tortuga">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f2922"/>
+      <stop offset="100%" stop-color="#1d4d3e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d4a359" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#d4a359" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d4a359" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0f2922" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="633" cy="117" r="0.9" fill="#f6e7c1" opacity="0.31"/><circle cx="612" cy="60" r="1.6" fill="#f6e7c1" opacity="0.48"/><circle cx="591" cy="213" r="2.3" fill="#f6e7c1" opacity="0.65"/><circle cx="570" cy="156" r="0.9" fill="#f6e7c1" opacity="0.82"/><circle cx="549" cy="99" r="1.6" fill="#f6e7c1" opacity="0.44"/><circle cx="528" cy="42" r="2.3" fill="#f6e7c1" opacity="0.61"/><circle cx="507" cy="195" r="0.9" fill="#f6e7c1" opacity="0.78"/><circle cx="486" cy="138" r="1.6" fill="#f6e7c1" opacity="0.40"/><circle cx="465" cy="81" r="2.3" fill="#f6e7c1" opacity="0.57"/><circle cx="444" cy="24" r="0.9" fill="#f6e7c1" opacity="0.74"/><circle cx="423" cy="177" r="1.6" fill="#f6e7c1" opacity="0.36"/><circle cx="402" cy="120" r="2.3" fill="#f6e7c1" opacity="0.53"/><circle cx="381" cy="63" r="0.9" fill="#f6e7c1" opacity="0.70"/><circle cx="360" cy="216" r="1.6" fill="#f6e7c1" opacity="0.32"/><circle cx="339" cy="159" r="2.3" fill="#f6e7c1" opacity="0.49"/><circle cx="318" cy="102" r="0.9" fill="#f6e7c1" opacity="0.66"/><circle cx="297" cy="45" r="1.6" fill="#f6e7c1" opacity="0.28"/><circle cx="276" cy="198" r="2.3" fill="#f6e7c1" opacity="0.45"/><circle cx="255" cy="141" r="0.9" fill="#f6e7c1" opacity="0.62"/><circle cx="234" cy="84" r="1.6" fill="#f6e7c1" opacity="0.79"/><circle cx="213" cy="27" r="2.3" fill="#f6e7c1" opacity="0.41"/><circle cx="192" cy="180" r="0.9" fill="#f6e7c1" opacity="0.58"/>
+
+      <circle cx="560" cy="155" r="66" fill="url(#glow)"/>
+      <circle cx="560" cy="155" r="30" fill="#f6e7c1" opacity="0.9"/>
+      <path d="M0 330 Q200 250 420 315 T800 295 L800 450 L0 450 Z" fill="#1d4d3e" opacity="0.82"/>
+      <path d="M0 375 Q260 320 520 365 T800 350 L800 450 L0 450 Z" fill="#0f2922" opacity="0.95"/>
+      <g fill="#0f2922" opacity="0.88">
+        <path d="M150 365 L180 230 L210 365 Z"/>
+        <path d="M205 375 L245 205 L285 375 Z"/>
+        <path d="M265 370 L295 250 L325 370 Z"/>
+      </g>
+      <path d="M80 410 Q380 355 720 405" fill="none" stroke="#d4a359" stroke-width="3" opacity="0.55" stroke-dasharray="10 8"/>
+
+  <rect x="28" y="24" width="184" height="30" rx="15" fill="#0f2922" fill-opacity="0.58" stroke="#f6e7c1" stroke-opacity="0.3"/>
+  <text x="120" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#f6e7c1">CAP. 2 · ESCENA 1</text>
+  <rect x="0" y="388" width="800" height="62" fill="#0f2922" fill-opacity="0.62"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#f6e7c1">La liebre y la tortuga</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Tres capas: resultados, procesos e identidad">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#1c2541"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3a86ff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#3a86ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a86ff" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0b132b" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="413" cy="167" r="1.6" fill="#8ecae6" opacity="0.61"/><circle cx="252" cy="130" r="2.3" fill="#8ecae6" opacity="0.78"/><circle cx="91" cy="93" r="0.9" fill="#8ecae6" opacity="0.40"/><circle cx="690" cy="56" r="1.6" fill="#8ecae6" opacity="0.57"/><circle cx="529" cy="19" r="2.3" fill="#8ecae6" opacity="0.74"/><circle cx="368" cy="192" r="0.9" fill="#8ecae6" opacity="0.36"/><circle cx="207" cy="155" r="1.6" fill="#8ecae6" opacity="0.53"/><circle cx="46" cy="118" r="2.3" fill="#8ecae6" opacity="0.70"/><circle cx="645" cy="81" r="0.9" fill="#8ecae6" opacity="0.32"/><circle cx="484" cy="44" r="1.6" fill="#8ecae6" opacity="0.49"/><circle cx="323" cy="217" r="2.3" fill="#8ecae6" opacity="0.66"/><circle cx="162" cy="180" r="0.9" fill="#8ecae6" opacity="0.28"/><circle cx="761" cy="143" r="1.6" fill="#8ecae6" opacity="0.45"/><circle cx="600" cy="106" r="2.3" fill="#8ecae6" opacity="0.62"/><circle cx="439" cy="69" r="0.9" fill="#8ecae6" opacity="0.79"/><circle cx="278" cy="32" r="1.6" fill="#8ecae6" opacity="0.41"/><circle cx="117" cy="205" r="2.3" fill="#8ecae6" opacity="0.58"/><circle cx="716" cy="168" r="0.9" fill="#8ecae6" opacity="0.75"/><circle cx="555" cy="131" r="1.6" fill="#8ecae6" opacity="0.37"/><circle cx="394" cy="94" r="2.3" fill="#8ecae6" opacity="0.54"/><circle cx="233" cy="57" r="0.9" fill="#8ecae6" opacity="0.71"/><circle cx="72" cy="20" r="1.6" fill="#8ecae6" opacity="0.33"/>
+
+      <circle cx="560" cy="215" r="145" fill="url(#glow)"/>
+      <g transform="translate(560,215)" fill="none" stroke="#3a86ff" opacity="0.72">
+        <ellipse rx="115" ry="42" stroke-width="2.2" transform="rotate(58)"/>
+        <ellipse rx="115" ry="42" stroke-width="2.2" transform="rotate(118)"/>
+        <ellipse rx="115" ry="42" stroke-width="2.2" transform="rotate(178)"/>
+        <circle r="16" fill="#8ecae6" stroke="none"/>
+        <circle cx="95" cy="-22" r="6" fill="#8ecae6" stroke="none"/>
+        <circle cx="-78" cy="48" r="5" fill="#3a86ff" stroke="none"/>
+      </g>
+      <path d="M70 360 L190 330 L310 300 L430 255 L560 190 L710 110" fill="none" stroke="#8ecae6" stroke-width="3.2" opacity="0.65"/>
+      <path d="M70 360 L190 330 L310 300 L430 255 L560 190 L710 110 L710 410 L70 410 Z" fill="url(#area)" opacity="0.22"/>
+
+  <rect x="28" y="24" width="184" height="30" rx="15" fill="#0b132b" fill-opacity="0.58" stroke="#8ecae6" stroke-opacity="0.3"/>
+  <text x="120" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#8ecae6">CAP. 2 · ESCENA 1</text>
+  <rect x="0" y="388" width="800" height="62" fill="#0b132b" fill-opacity="0.62"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#8ecae6">Tres capas: resultados, procesos e identidad</text>
+</svg>

@@ -10,7 +10,12 @@ const root = path.resolve(__dirname, '..');
 global.window = global;
 require('../assets/narration/manifest.js');
 const tracks = Object.values(WannaNarrationManifest);
-assert.equal(tracks.length, 153);
+const expected = JSON.parse(require('node:child_process').execFileSync('node', ['scripts/export-narration.cjs'],
+  {cwd:root, maxBuffer:10 * 1024 * 1024}));
+assert.equal(tracks.length, expected.length);
+for (const track of expected) {
+  assert.deepEqual(WannaNarrationManifest[track.key]?.segments, track.segments, 'Texto desactualizado: ' + track.key);
+}
 for (const track of tracks) {
   assert.ok(fs.statSync(path.join(root, track.src)).size > 1000);
   assert.equal(track.cues.length, track.segments.length);
@@ -82,6 +87,6 @@ for (const track of tracks) {
     await page.locator('[data-action="back-to-path"]').click();
     assert.equal(await page.evaluate(() => narrationPlayer.audio), null);
     assert.deepEqual(errors, []);
-    console.log('OK: 153 pistas, marcas, reproducción real, pausa, salto, guía y cierre.');
+    console.log('OK: ' + tracks.length + ' pistas, marcas, reproducción real, pausa, salto, guía y cierre.');
   } finally { if (browser) await browser.close(); server.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Invertir tiempo en el Cuadrante 2">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#132136"/>
+      <stop offset="100%" stop-color="#25426b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#132136" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="370" cy="138" r="0.9" fill="#dbeafe" opacity="0.43"/><circle cx="420" cy="18" r="1.6" fill="#dbeafe" opacity="0.60"/><circle cx="470" cy="108" r="2.3" fill="#dbeafe" opacity="0.77"/><circle cx="520" cy="198" r="0.9" fill="#dbeafe" opacity="0.39"/><circle cx="570" cy="78" r="1.6" fill="#dbeafe" opacity="0.56"/><circle cx="620" cy="168" r="2.3" fill="#dbeafe" opacity="0.73"/><circle cx="670" cy="48" r="0.9" fill="#dbeafe" opacity="0.35"/><circle cx="720" cy="138" r="1.6" fill="#dbeafe" opacity="0.52"/><circle cx="770" cy="18" r="2.3" fill="#dbeafe" opacity="0.69"/><circle cx="60" cy="108" r="0.9" fill="#dbeafe" opacity="0.31"/><circle cx="110" cy="198" r="1.6" fill="#dbeafe" opacity="0.48"/><circle cx="160" cy="78" r="2.3" fill="#dbeafe" opacity="0.65"/><circle cx="210" cy="168" r="0.9" fill="#dbeafe" opacity="0.82"/><circle cx="260" cy="48" r="1.6" fill="#dbeafe" opacity="0.44"/><circle cx="310" cy="138" r="2.3" fill="#dbeafe" opacity="0.61"/><circle cx="360" cy="18" r="0.9" fill="#dbeafe" opacity="0.78"/><circle cx="410" cy="108" r="1.6" fill="#dbeafe" opacity="0.40"/><circle cx="460" cy="198" r="2.3" fill="#dbeafe" opacity="0.57"/><circle cx="510" cy="78" r="0.9" fill="#dbeafe" opacity="0.74"/><circle cx="560" cy="168" r="1.6" fill="#dbeafe" opacity="0.36"/><circle cx="610" cy="48" r="2.3" fill="#dbeafe" opacity="0.53"/><circle cx="660" cy="138" r="0.9" fill="#dbeafe" opacity="0.70"/>
+
+    <circle cx="400" cy="215" r="155" fill="url(#glow)"/>
+    <circle cx="400" cy="215" r="108" fill="none" stroke="#60a5fa" stroke-width="3" opacity="0.75"/>
+    <circle cx="400" cy="215" r="82" fill="none" stroke="#dbeafe" stroke-width="1.5" stroke-dasharray="5 6" opacity="0.65"/>
+    <polygon points="400,118 422,215 400,235 378,215" fill="#dbeafe" opacity="0.92"/>
+    <polygon points="400,312 422,215 400,195 378,215" fill="#60a5fa" opacity="0.55"/>
+    <circle cx="400" cy="215" r="12" fill="#132136" stroke="#dbeafe" stroke-width="3"/>
+
+  <rect x="28" y="24" width="184" height="30" rx="15" fill="#132136" fill-opacity="0.58" stroke="#dbeafe" stroke-opacity="0.3"/>
+  <text x="120" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#dbeafe">CAP. 5 · ESCENA 2</text>
+  <rect x="0" y="388" width="800" height="62" fill="#132136" fill-opacity="0.62"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#dbeafe">Invertir tiempo en el Cuadrante 2</text>
+</svg>

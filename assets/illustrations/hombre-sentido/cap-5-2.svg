@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Cada día te plantea una misión concreta">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#181c2e"/>
+      <stop offset="100%" stop-color="#343c5e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#181c2e" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="103" cy="47" r="1.6" fill="#fde68a" opacity="0.41"/><circle cx="332" cy="130" r="2.3" fill="#fde68a" opacity="0.58"/><circle cx="561" cy="213" r="0.9" fill="#fde68a" opacity="0.75"/><circle cx="30" cy="86" r="1.6" fill="#fde68a" opacity="0.37"/><circle cx="259" cy="169" r="2.3" fill="#fde68a" opacity="0.54"/><circle cx="488" cy="42" r="0.9" fill="#fde68a" opacity="0.71"/><circle cx="717" cy="125" r="1.6" fill="#fde68a" opacity="0.33"/><circle cx="186" cy="208" r="2.3" fill="#fde68a" opacity="0.50"/><circle cx="415" cy="81" r="0.9" fill="#fde68a" opacity="0.67"/><circle cx="644" cy="164" r="1.6" fill="#fde68a" opacity="0.29"/><circle cx="113" cy="37" r="2.3" fill="#fde68a" opacity="0.46"/><circle cx="342" cy="120" r="0.9" fill="#fde68a" opacity="0.63"/><circle cx="571" cy="203" r="1.6" fill="#fde68a" opacity="0.80"/><circle cx="40" cy="76" r="2.3" fill="#fde68a" opacity="0.42"/><circle cx="269" cy="159" r="0.9" fill="#fde68a" opacity="0.59"/><circle cx="498" cy="32" r="1.6" fill="#fde68a" opacity="0.76"/><circle cx="727" cy="115" r="2.3" fill="#fde68a" opacity="0.38"/><circle cx="196" cy="198" r="0.9" fill="#fde68a" opacity="0.55"/><circle cx="425" cy="71" r="1.6" fill="#fde68a" opacity="0.72"/><circle cx="654" cy="154" r="2.3" fill="#fde68a" opacity="0.34"/><circle cx="123" cy="27" r="0.9" fill="#fde68a" opacity="0.51"/><circle cx="352" cy="110" r="1.6" fill="#fde68a" opacity="0.68"/>
+
+      <circle cx="400" cy="295" r="155" fill="url(#glow)"/>
+      <circle cx="400" cy="295" r="56" fill="#fde68a" opacity="0.92"/>
+      <g stroke="#fbbf24" stroke-width="2" opacity="0.42">
+        <line x1="400" y1="120" x2="400" y2="215"/>
+        <line x1="265" y1="165" x2="340" y2="235"/>
+        <line x1="535" y1="165" x2="460" y2="235"/>
+        <line x1="200" y1="255" x2="310" y2="275"/>
+        <line x1="600" y1="255" x2="490" y2="275"/>
+      </g>
+      <path d="M0 325 Q210 278 400 315 T800 305 L800 450 L0 450 Z" fill="#343c5e" opacity="0.9"/>
+      <path d="M0 368 Q260 335 510 368 T800 355 L800 450 L0 450 Z" fill="#181c2e"/>
+
+  <rect x="28" y="24" width="184" height="30" rx="15" fill="#181c2e" fill-opacity="0.58" stroke="#fde68a" stroke-opacity="0.3"/>
+  <text x="120" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#fde68a">CAP. 5 · ESCENA 2</text>
+  <rect x="0" y="388" width="800" height="62" fill="#181c2e" fill-opacity="0.62"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#fde68a">Cada día te plantea una misión concreta</text>
+</svg>

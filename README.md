@@ -1,68 +1,55 @@
 # WannaVerse
 
-Biblioteca interactiva para leer, escuchar y practicar comprensión. El sitio se publica en [GitHub Pages](https://wanna033.github.io/wannaverse/).
+Biblioteca interactiva de lectura, escucha y comprensión. El sitio está en [GitHub Pages](https://wanna033.github.io/wannaverse/).
 
-## Funciones
+## Experiencia
 
-- Lectura narrada con resaltado, posición de lectura y ajustes de audio.
-- Guías, glosario, notas, frases favoritas y exámenes.
-- XP, rachas, misión diaria y repaso programado de vocabulario.
-- Creación de capítulos y relato original **El faro de las preguntas**.
-- Catálogo de 11 libros, con 27 capítulos interactivos de El Principito organizados en cinco etapas.
-- Escenas ilustradas, búsqueda por autor o título, filtros, desafío relámpago y tienda de gemas.
-- Importación de libros en JSON desde la sección Crear.
-- Acceso con Google mediante Firebase Authentication y sincronización privada con Cloud Firestore.
+- Inicio, Biblioteca, Repaso y Perfil.
+- Lectura por frases con narración, escenas ilustradas y posición guardada.
+- Guías de comprensión, glosario, preguntas, notas y repaso programado.
+- Acceso obligatorio con Google para usar la interfaz. Firestore guarda el progreso por cuenta.
+- 33 entradas de catálogo. La mayoría son guías de ideas redactadas para el proyecto. Consulta `AUDITORIA_CONTENIDO.md` para conocer su alcance.
 
-El acceso con Google es obligatorio para usar la interfaz. Al cerrar sesión, vuelve a aparecer la pantalla de acceso. Cada cuenta tiene su propio documento de progreso. Las reglas de Firestore limitan el acceso a su propietario. La sincronización detecta cambios simultáneos y permite elegir qué versión conservar.
+## Ilustraciones
+
+Las láminas editoriales se sirven localmente y cambian según la posición de lectura. Combinan acuarelas ya presentes en el proyecto con composiciones de obras históricas acreditadas. Consulta `ARTWORK.md` y `assets/artwork/heritage/sources.json` para identificar las fuentes. Las animaciones respetan la preferencia de movimiento reducido.
 
 ## Desarrollo
 
-Se necesita Node.js 20 o posterior.
+Requiere Node.js 20 o posterior.
 
 ```sh
 npm ci
 npm run build
 npm run serve
+npm test
 ```
 
-Abrir http://localhost:3000. Para ejecutar las pruebas, instalar Chrome o Chromium y usar `npm test`. Se puede definir `CHROME_PATH` si el navegador está en otra ubicación. Las pruebas de cuentas utilizan un servicio simulado.
+El servidor escucha en `http://localhost:3000`. Las pruebas de navegador requieren Chrome o Chromium. Se puede definir `CHROME_PATH`. Las pruebas de autenticación usan un servicio simulado.
+
+Para reconstruir las láminas se necesitan Python, Pillow y Node.js. Ejecuta `python scripts/compose-editorial-art.py`. Las imágenes de origen ya están incluidas.
+
+## Narración
+
+El reproductor usa pistas locales de la voz neuronal sintética Luis es-EC cuando el texto coincide con la pista. La velocidad inicial es 1.2x. Si falta una pista, se utiliza la voz disponible del navegador.
+
+Para reconstruir el proyecto desde los ZIP de GitHub, extrae `wannaverse-github.zip` y todos los archivos `wannaverse-audio-*.zip` en la misma carpeta. Los volúmenes de audio conservan sus rutas originales.
+
+Para generar pistas se necesita Python y `edge-tts==7.4.3`. El servicio de voz de Edge es externo y no oficial. El proceso envía el texto público del catálogo a ese servicio.
+
+```sh
+python -m pip install edge-tts==7.4.3
+python scripts/generate-narration.py --jobs 8
+```
+
+Si falla alguna pista, el manifiesto anterior se conserva. Las pistas generadas se reutilizan desde la caché temporal al repetir el proceso.
 
 ## Firebase
 
-La configuración pública del proyecto está en `config.js`. La autenticación de Google está habilitada para el dominio `wanna033.github.io`. Los secretos de OAuth permanecen en Google Cloud.
+La configuración pública está en `config.js`. Las reglas de `firestore.rules` restringen los documentos personales a su propietario. GitHub Pages sirve archivos estáticos públicos. El inicio de sesión controla la interfaz y las reglas protegen el progreso personal.
 
-Las reglas de seguridad están en `firestore.rules`. Para publicarlas con una cuenta autorizada y Firebase CLI:
+Para desplegar reglas con una cuenta autorizada
 
 ```sh
 firebase deploy --only firestore:rules --project wannaverse-e15c0de9
 ```
-
-La interfaz exige una sesión de Google. Los archivos estáticos de GitHub Pages siguen siendo públicos. Los datos personales están protegidos por las reglas de Firestore. Las voces disponibles dependen del navegador y del sistema operativo.
-
-## Narración
-
-El catálogo incluye 153 pistas MP3 generadas con la voz neuronal sintética Luis es-EC. Incluyen lectura y guías para niños y jóvenes. La velocidad inicial es 1.2x y el reproductor conserva el tono. El texto y las escenas siguen las marcas temporales de la pista. Se puede pausar, continuar y saltar a una frase.
-
-Las pistas se sirven con el sitio y no necesitan un servicio de voz durante la reproducción. Los textos personales y los fallos de carga usan la voz disponible del navegador. La voz puede variar según el dispositivo.
-
-Para regenerar las pistas después de modificar el catálogo, instalar Python y `edge-tts==7.4.3` en un entorno virtual y ejecutar
-
-```sh
-python -m pip install edge-tts==7.4.3
-python scripts/generate-narration.py
-npm test
-```
-
-La generación requiere conexión al servicio de voz de Edge mediante una biblioteca no oficial. El servicio puede cambiar o dejar de estar disponible. Las pistas ya incluidas siguen funcionando sin regenerarlas.
-
-## Publicación
-
-GitHub Pages sirve la raíz de la rama `main`. Tras cambiar JavaScript de Firebase o clases de Tailwind, ejecutar `npm run build` y publicar los archivos generados.
-
-Para actualizar el ZIP del proyecto, ejecutar `python scripts/package-project.py`. El paquete excluye dependencias instaladas y metadatos de Git.
-
-## Privacidad
-
-Al iniciar sesión, el usuario puede sincronizar historial, notas, preferencias y libros creados. Los cambios pendientes se conservan localmente hasta sincronizarse. En dispositivos compartidos, cerrar sesión al terminar.
-
-Antes de distribuir material de terceros, comprobar los derechos correspondientes a las ediciones, traducciones e ilustraciones utilizadas.

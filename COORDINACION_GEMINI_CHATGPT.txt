@@ -27,4 +27,25 @@ obligatorio, historial privado y velocidad inicial 1.2x.
 
 Después de editar el catálogo, regenerar las pistas con
 scripts/generate-narration.py y ejecutar npm test antes de publicar.
+
+Rediseño y Alicia (Claude)
+
+SIN PROBAR: no habia terminal. No se ejecuto npm run build ni npm test.
+Hecho: content/alicia.js (12 capitulos) y 24 SVG, ui.js, redesign.css,
+repaso de capitulos, integracion opcional de visual-scenes.js, tests
+ajustados, tests/content.cjs y AUDITORIA_CONTENIDO.md.
+Pendiente: ejecutar pruebas y revisar en movil y escritorio; ejecutar
+scripts/extract-images.cjs; regenerar pistas (Alicia suena con la voz del
+navegador; despues cambiar 153 por 216 en tests/narration.cjs); guias;
+retirar vistas antiguas de index.html; actualizar ZIP. Sin push.
+
+Ultima tanda: content/esopo.js (12 fabulas) y se quito la opcion de
+agregar libros para usuarios. Objetivo del usuario: 33 libros; ver
+PLAN_33_LIBROS.md.
+
+Ahora hay 33 libros: 21 guias nuevas en content/inspira-*.js. Sin probar,
+sin ilustraciones ni audio. Hay ademas archivos content/ para las otras 8
+guias, anadidos en paralelo y no revisados por Claude. No usar las cifras
+153/183/216 anteriores: tomar el total de pistas de
+scripts/export-narration.cjs para actualizar tests/narration.cjs.
 ====================================================================

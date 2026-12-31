@@ -1,6 +1,18 @@
 // Export only the public catalog text for the narration build.
 global.window = global;
 require('../catalog-v5.js');
+require('../content/alicia.js');
+require('../content/esopo.js');
+require('../content/inspira-negocios.js');
+require('../content/inspira-mente.js');
+require('../content/habitos-atomicos.js');
+require('../content/monje-ferrari.js');
+require('../content/padre-rico.js');
+require('../content/ganar-amigos.js');
+require('../content/hombre-sentido.js');
+require('../content/el-alquimista.js');
+require('../content/piense-rico.js');
+require('../content/siete-habitos.js');
 require('../original-books.js');
 const labels = ['¿De qué trata este capítulo? ', 'El significado oculto. ', 'Personajes y por qué actúan así. '];
 const tracks = [];

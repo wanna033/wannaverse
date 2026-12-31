@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Hilos pequeños trenzados en un cable fuerte">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#162a2c"/>
+      <stop offset="100%" stop-color="#2a5a5c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f4a261" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#f4a261" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4a261" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#162a2c" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="271" cy="41" r="1.6" fill="#ffe8d6" opacity="0.29"/><circle cx="524" cy="172" r="2.3" fill="#ffe8d6" opacity="0.46"/><circle cx="777" cy="93" r="0.9" fill="#ffe8d6" opacity="0.63"/><circle cx="270" cy="224" r="1.6" fill="#ffe8d6" opacity="0.80"/><circle cx="523" cy="145" r="2.3" fill="#ffe8d6" opacity="0.42"/><circle cx="776" cy="66" r="0.9" fill="#ffe8d6" opacity="0.59"/><circle cx="269" cy="197" r="1.6" fill="#ffe8d6" opacity="0.76"/><circle cx="522" cy="118" r="2.3" fill="#ffe8d6" opacity="0.38"/><circle cx="775" cy="39" r="0.9" fill="#ffe8d6" opacity="0.55"/><circle cx="268" cy="170" r="1.6" fill="#ffe8d6" opacity="0.72"/><circle cx="521" cy="91" r="2.3" fill="#ffe8d6" opacity="0.34"/><circle cx="774" cy="222" r="0.9" fill="#ffe8d6" opacity="0.51"/><circle cx="267" cy="143" r="1.6" fill="#ffe8d6" opacity="0.68"/><circle cx="520" cy="64" r="2.3" fill="#ffe8d6" opacity="0.30"/><circle cx="773" cy="195" r="0.9" fill="#ffe8d6" opacity="0.47"/><circle cx="266" cy="116" r="1.6" fill="#ffe8d6" opacity="0.64"/><circle cx="519" cy="37" r="2.3" fill="#ffe8d6" opacity="0.81"/><circle cx="772" cy="168" r="0.9" fill="#ffe8d6" opacity="0.43"/><circle cx="265" cy="89" r="1.6" fill="#ffe8d6" opacity="0.60"/><circle cx="518" cy="220" r="2.3" fill="#ffe8d6" opacity="0.77"/><circle cx="771" cy="141" r="0.9" fill="#ffe8d6" opacity="0.39"/><circle cx="264" cy="62" r="1.6" fill="#ffe8d6" opacity="0.56"/>
+
+      <circle cx="560" cy="155" r="88" fill="url(#glow)"/>
+      <circle cx="560" cy="155" r="34" fill="#ffe8d6" opacity="0.92"/>
+      <path d="M0 355 L145 215 L275 320 L425 165 L595 315 L710 215 L800 300 L800 450 L0 450 Z" fill="#2a5a5c" opacity="0.88"/>
+      <path d="M425 165 L468 232 L435 218 L412 238 L392 215 Z" fill="#ffe8d6" opacity="0.45"/>
+      <path d="M0 375 Q220 335 420 372 T800 360 L800 450 L0 450 Z" fill="#162a2c"/>
+      <g transform="translate(220,290)" opacity="0.88">
+        <rect x="-14" y="-50" width="28" height="82" rx="4" fill="#f4a261"/>
+        <polygon points="-22,-50 0,-74 22,-50" fill="#ffe8d6"/>
+        <circle cx="0" cy="-42" r="7" fill="#162a2c"/>
+      </g>
+
+  <rect x="28" y="24" width="184" height="30" rx="15" fill="#162a2c" fill-opacity="0.58" stroke="#ffe8d6" stroke-opacity="0.3"/>
+  <text x="120" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#ffe8d6">CAP. 7 · ESCENA 1</text>
+  <rect x="0" y="388" width="800" height="62" fill="#162a2c" fill-opacity="0.62"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#ffe8d6">Hilos pequeños trenzados en un cable fuerte</text>
+</svg>

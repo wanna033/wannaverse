@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Caminar atentos bajo el sol del Sahara">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2c1910"/>
+      <stop offset="100%" stop-color="#7c3f1d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#fb923c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#2c1910" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="492" cy="174" r="0.9" fill="#ffedd5" opacity="0.60"/><circle cx="668" cy="186" r="1.6" fill="#ffedd5" opacity="0.77"/><circle cx="84" cy="198" r="2.3" fill="#ffedd5" opacity="0.39"/><circle cx="260" cy="210" r="0.9" fill="#ffedd5" opacity="0.56"/><circle cx="436" cy="222" r="1.6" fill="#ffedd5" opacity="0.73"/><circle cx="612" cy="24" r="2.3" fill="#ffedd5" opacity="0.35"/><circle cx="28" cy="36" r="0.9" fill="#ffedd5" opacity="0.52"/><circle cx="204" cy="48" r="1.6" fill="#ffedd5" opacity="0.69"/><circle cx="380" cy="60" r="2.3" fill="#ffedd5" opacity="0.31"/><circle cx="556" cy="72" r="0.9" fill="#ffedd5" opacity="0.48"/><circle cx="732" cy="84" r="1.6" fill="#ffedd5" opacity="0.65"/><circle cx="148" cy="96" r="2.3" fill="#ffedd5" opacity="0.82"/><circle cx="324" cy="108" r="0.9" fill="#ffedd5" opacity="0.44"/><circle cx="500" cy="120" r="1.6" fill="#ffedd5" opacity="0.61"/><circle cx="676" cy="132" r="2.3" fill="#ffedd5" opacity="0.78"/><circle cx="92" cy="144" r="0.9" fill="#ffedd5" opacity="0.40"/><circle cx="268" cy="156" r="1.6" fill="#ffedd5" opacity="0.57"/><circle cx="444" cy="168" r="2.3" fill="#ffedd5" opacity="0.74"/><circle cx="620" cy="180" r="0.9" fill="#ffedd5" opacity="0.36"/><circle cx="36" cy="192" r="1.6" fill="#ffedd5" opacity="0.53"/><circle cx="212" cy="204" r="2.3" fill="#ffedd5" opacity="0.70"/><circle cx="388" cy="216" r="0.9" fill="#ffedd5" opacity="0.32"/>
+
+      <circle cx="560" cy="155" r="96" fill="url(#glow)"/>
+      <circle cx="560" cy="155" r="38" fill="#ffedd5" opacity="0.94"/>
+      <polygon points="445,335 555,195 665,335" fill="#7c3f1d" opacity="0.92"/>
+      <polygon points="555,195 665,335 595,335" fill="#fb923c" opacity="0.32"/>
+      <polygon points="285,340 370,235 455,340" fill="#7c3f1d" opacity="0.78"/>
+      <path d="M0 338 Q190 292 385 332 T800 318 L800 450 L0 450 Z" fill="#fb923c" opacity="0.45"/>
+      <path d="M0 370 Q240 338 490 374 T800 362 L800 450 L0 450 Z" fill="#2c1910"/>
+
+  <rect x="28" y="24" width="184" height="30" rx="15" fill="#2c1910" fill-opacity="0.58" stroke="#ffedd5" stroke-opacity="0.3"/>
+  <text x="120" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#ffedd5">CAP. 7 · ESCENA 1</text>
+  <rect x="0" y="388" width="800" height="62" fill="#2c1910" fill-opacity="0.62"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#ffedd5">Caminar atentos bajo el sol del Sahara</text>
+</svg>

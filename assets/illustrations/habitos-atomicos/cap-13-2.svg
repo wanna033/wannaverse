@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Dominar el arte de presentarse">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="614" cy="120" r="0.9" fill="#bae6fd" opacity="0.42"/><circle cx="156" cy="144" r="1.6" fill="#bae6fd" opacity="0.59"/><circle cx="458" cy="168" r="2.3" fill="#bae6fd" opacity="0.76"/><circle cx="760" cy="192" r="0.9" fill="#bae6fd" opacity="0.38"/><circle cx="302" cy="216" r="1.6" fill="#bae6fd" opacity="0.55"/><circle cx="604" cy="30" r="2.3" fill="#bae6fd" opacity="0.72"/><circle cx="146" cy="54" r="0.9" fill="#bae6fd" opacity="0.34"/><circle cx="448" cy="78" r="1.6" fill="#bae6fd" opacity="0.51"/><circle cx="750" cy="102" r="2.3" fill="#bae6fd" opacity="0.68"/><circle cx="292" cy="126" r="0.9" fill="#bae6fd" opacity="0.30"/><circle cx="594" cy="150" r="1.6" fill="#bae6fd" opacity="0.47"/><circle cx="136" cy="174" r="2.3" fill="#bae6fd" opacity="0.64"/><circle cx="438" cy="198" r="0.9" fill="#bae6fd" opacity="0.81"/><circle cx="740" cy="222" r="1.6" fill="#bae6fd" opacity="0.43"/><circle cx="282" cy="36" r="2.3" fill="#bae6fd" opacity="0.60"/><circle cx="584" cy="60" r="0.9" fill="#bae6fd" opacity="0.77"/><circle cx="126" cy="84" r="1.6" fill="#bae6fd" opacity="0.39"/><circle cx="428" cy="108" r="2.3" fill="#bae6fd" opacity="0.56"/><circle cx="730" cy="132" r="0.9" fill="#bae6fd" opacity="0.73"/><circle cx="272" cy="156" r="1.6" fill="#bae6fd" opacity="0.35"/><circle cx="574" cy="180" r="2.3" fill="#bae6fd" opacity="0.52"/><circle cx="116" cy="204" r="0.9" fill="#bae6fd" opacity="0.69"/>
+
+      <circle cx="250" cy="215" r="145" fill="url(#glow)"/>
+      <g transform="translate(250,215)" fill="none" stroke="#38bdf8" opacity="0.72">
+        <ellipse rx="115" ry="42" stroke-width="2.2" transform="rotate(69)"/>
+        <ellipse rx="115" ry="42" stroke-width="2.2" transform="rotate(129)"/>
+        <ellipse rx="115" ry="42" stroke-width="2.2" transform="rotate(189)"/>
+        <circle r="16" fill="#bae6fd" stroke="none"/>
+        <circle cx="95" cy="-22" r="6" fill="#bae6fd" stroke="none"/>
+        <circle cx="-78" cy="48" r="5" fill="#38bdf8" stroke="none"/>
+      </g>
+      <path d="M70 360 L190 330 L310 300 L430 255 L560 190 L710 110" fill="none" stroke="#bae6fd" stroke-width="3.2" opacity="0.65"/>
+      <path d="M70 360 L190 330 L310 300 L430 255 L560 190 L710 110 L710 410 L70 410 Z" fill="url(#area)" opacity="0.22"/>
+
+  <rect x="28" y="24" width="184" height="30" rx="15" fill="#0f172a" fill-opacity="0.58" stroke="#bae6fd" stroke-opacity="0.3"/>
+  <text x="120" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#bae6fd">CAP. 13 · ESCENA 2</text>
+  <rect x="0" y="388" width="800" height="62" fill="#0f172a" fill-opacity="0.62"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#bae6fd">Dominar el arte de presentarse</text>
+</svg>

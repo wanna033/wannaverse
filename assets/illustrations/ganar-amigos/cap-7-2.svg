@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Escuchar otra postura sin decir &quot;estás equivocado&quot;">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2c1e26"/>
+      <stop offset="100%" stop-color="#61384c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f5b700" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#f5b700" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5b700" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#2c1e26" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="701" cy="121" r="2.3" fill="#fef0c7" opacity="0.39"/><circle cx="364" cy="32" r="0.9" fill="#fef0c7" opacity="0.56"/><circle cx="27" cy="153" r="1.6" fill="#fef0c7" opacity="0.73"/><circle cx="450" cy="64" r="2.3" fill="#fef0c7" opacity="0.35"/><circle cx="113" cy="185" r="0.9" fill="#fef0c7" opacity="0.52"/><circle cx="536" cy="96" r="1.6" fill="#fef0c7" opacity="0.69"/><circle cx="199" cy="217" r="2.3" fill="#fef0c7" opacity="0.31"/><circle cx="622" cy="128" r="0.9" fill="#fef0c7" opacity="0.48"/><circle cx="285" cy="39" r="1.6" fill="#fef0c7" opacity="0.65"/><circle cx="708" cy="160" r="2.3" fill="#fef0c7" opacity="0.82"/><circle cx="371" cy="71" r="0.9" fill="#fef0c7" opacity="0.44"/><circle cx="34" cy="192" r="1.6" fill="#fef0c7" opacity="0.61"/><circle cx="457" cy="103" r="2.3" fill="#fef0c7" opacity="0.78"/><circle cx="120" cy="224" r="0.9" fill="#fef0c7" opacity="0.40"/><circle cx="543" cy="135" r="1.6" fill="#fef0c7" opacity="0.57"/><circle cx="206" cy="46" r="2.3" fill="#fef0c7" opacity="0.74"/><circle cx="629" cy="167" r="0.9" fill="#fef0c7" opacity="0.36"/><circle cx="292" cy="78" r="1.6" fill="#fef0c7" opacity="0.53"/><circle cx="715" cy="199" r="2.3" fill="#fef0c7" opacity="0.70"/><circle cx="378" cy="110" r="0.9" fill="#fef0c7" opacity="0.32"/><circle cx="41" cy="21" r="1.6" fill="#fef0c7" opacity="0.49"/><circle cx="464" cy="142" r="2.3" fill="#fef0c7" opacity="0.66"/>
+
+      <circle cx="400" cy="215" r="160" fill="url(#glow)"/>
+      <g stroke="#fef0c7" stroke-width="2" opacity="0.45">
+        <line x1="230" y1="215" x2="400" y2="145"/>
+        <line x1="400" y1="145" x2="570" y2="215"/>
+        <line x1="230" y1="215" x2="400" y2="295"/>
+        <line x1="570" y1="215" x2="400" y2="295"/>
+        <line x1="230" y1="215" x2="570" y2="215"/>
+      </g>
+      <circle cx="230" cy="215" r="34" fill="#f5b700" opacity="0.88"/>
+      <circle cx="570" cy="215" r="34" fill="#fef0c7" opacity="0.88"/>
+      <circle cx="400" cy="145" r="24" fill="#61384c" stroke="#fef0c7" stroke-width="3"/>
+      <circle cx="400" cy="295" r="24" fill="#61384c" stroke="#f5b700" stroke-width="3"/>
+      <circle cx="400" cy="215" r="14" fill="#fef0c7"/>
+
+  <rect x="28" y="24" width="184" height="30" rx="15" fill="#2c1e26" fill-opacity="0.58" stroke="#fef0c7" stroke-opacity="0.3"/>
+  <text x="120" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#fef0c7">CAP. 7 · ESCENA 2</text>
+  <rect x="0" y="388" width="800" height="62" fill="#2c1e26" fill-opacity="0.62"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#fef0c7">Escuchar otra postura sin decir &quot;estás equivocado&quot;</text>
+</svg>

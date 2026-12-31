@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="El cerebro automatiza lo que ahorra energía">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#1c2541"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3a86ff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#3a86ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a86ff" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0b132b" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="615" cy="43" r="2.3" fill="#8ecae6" opacity="0.78"/><circle cx="700" cy="158" r="0.9" fill="#8ecae6" opacity="0.40"/><circle cx="25" cy="63" r="1.6" fill="#8ecae6" opacity="0.57"/><circle cx="110" cy="178" r="2.3" fill="#8ecae6" opacity="0.74"/><circle cx="195" cy="83" r="0.9" fill="#8ecae6" opacity="0.36"/><circle cx="280" cy="198" r="1.6" fill="#8ecae6" opacity="0.53"/><circle cx="365" cy="103" r="2.3" fill="#8ecae6" opacity="0.70"/><circle cx="450" cy="218" r="0.9" fill="#8ecae6" opacity="0.32"/><circle cx="535" cy="123" r="1.6" fill="#8ecae6" opacity="0.49"/><circle cx="620" cy="28" r="2.3" fill="#8ecae6" opacity="0.66"/><circle cx="705" cy="143" r="0.9" fill="#8ecae6" opacity="0.28"/><circle cx="30" cy="48" r="1.6" fill="#8ecae6" opacity="0.45"/><circle cx="115" cy="163" r="2.3" fill="#8ecae6" opacity="0.62"/><circle cx="200" cy="68" r="0.9" fill="#8ecae6" opacity="0.79"/><circle cx="285" cy="183" r="1.6" fill="#8ecae6" opacity="0.41"/><circle cx="370" cy="88" r="2.3" fill="#8ecae6" opacity="0.58"/><circle cx="455" cy="203" r="0.9" fill="#8ecae6" opacity="0.75"/><circle cx="540" cy="108" r="1.6" fill="#8ecae6" opacity="0.37"/><circle cx="625" cy="223" r="2.3" fill="#8ecae6" opacity="0.54"/><circle cx="710" cy="128" r="0.9" fill="#8ecae6" opacity="0.71"/><circle cx="35" cy="33" r="1.6" fill="#8ecae6" opacity="0.33"/><circle cx="120" cy="148" r="2.3" fill="#8ecae6" opacity="0.50"/>
+
+      <circle cx="250" cy="215" r="145" fill="url(#glow)"/>
+      <g transform="translate(250,215)" fill="none" stroke="#3a86ff" opacity="0.72">
+        <ellipse rx="115" ry="42" stroke-width="2.2" transform="rotate(20)"/>
+        <ellipse rx="115" ry="42" stroke-width="2.2" transform="rotate(80)"/>
+        <ellipse rx="115" ry="42" stroke-width="2.2" transform="rotate(140)"/>
+        <circle r="16" fill="#8ecae6" stroke="none"/>
+        <circle cx="95" cy="-22" r="6" fill="#8ecae6" stroke="none"/>
+        <circle cx="-78" cy="48" r="5" fill="#3a86ff" stroke="none"/>
+      </g>
+      <path d="M70 360 L190 330 L310 300 L430 255 L560 190 L710 110" fill="none" stroke="#8ecae6" stroke-width="3.2" opacity="0.65"/>
+      <path d="M70 360 L190 330 L310 300 L430 255 L560 190 L710 110 L710 410 L70 410 Z" fill="url(#area)" opacity="0.22"/>
+
+  <rect x="28" y="24" width="184" height="30" rx="15" fill="#0b132b" fill-opacity="0.58" stroke="#8ecae6" stroke-opacity="0.3"/>
+  <text x="120" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#8ecae6">CAP. 3 · ESCENA 2</text>
+  <rect x="0" y="388" width="800" height="62" fill="#0b132b" fill-opacity="0.62"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#8ecae6">El cerebro automatiza lo que ahorra energía</text>
+</svg>

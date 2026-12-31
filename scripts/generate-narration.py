@@ -65,9 +65,20 @@ async def main():
     CACHE.mkdir(parents=True, exist_ok=True)
     semaphore = asyncio.Semaphore(max(1, args.jobs))
     result, failed = {}, []
+    manifest_path = OUT / "manifest.js"
+    existing = {}
+    if manifest_path.exists():
+        raw = manifest_path.read_text(encoding="utf8").strip()
+        prefix = "window.WannaNarrationManifest = "
+        if raw.startswith(prefix):
+            existing = json.loads(raw[len(prefix):].removesuffix(";"))
 
     async def generate(track):
         key, segments = track["key"], track["segments"]
+        prior = existing.get(key)
+        if prior and prior["segments"] == segments and (ROOT / prior["src"]).is_file():
+            result[key] = prior
+            return
         digest = hashlib.sha256(json.dumps([VOICE, segments], ensure_ascii=False).encode()).hexdigest()[:24]
         mp3, meta = OUT / (digest + ".mp3"), CACHE / (digest + ".json")
         if mp3.exists() and meta.exists():
@@ -78,11 +89,13 @@ async def main():
                 try:
                     audio, boundaries = bytearray(), []
                     speech = edge_tts.Communicate("\n".join(segments), VOICE, boundary="WordBoundary")
-                    async for chunk in speech.stream():
-                        if chunk["type"] == "audio":
-                            audio.extend(chunk["data"])
-                        elif chunk["type"] == "WordBoundary":
-                            boundaries.append(chunk)
+                    async def receive():
+                        async for chunk in speech.stream():
+                            if chunk["type"] == "audio":
+                                audio.extend(chunk["data"])
+                            elif chunk["type"] == "WordBoundary":
+                                boundaries.append(chunk)
+                    await asyncio.wait_for(receive(), timeout=75)
                     if len(audio) < 1000:
                         raise ValueError("Audio vacío.")
                     cues = align(segments, boundaries)
@@ -90,7 +103,8 @@ async def main():
                     mp3.write_bytes(audio)
                     meta.write_text(json.dumps(entry, ensure_ascii=False), encoding="utf8")
                     result[key] = entry
-                    print(f"{len(result)}/{len(tracks)} {key}", flush=True)
+                    if len(result) % 25 == 0:
+                        print(f"{len(result)}/{len(tracks)}", flush=True)
                     return
                 except Exception as error:
                     if attempt == 3:
@@ -100,7 +114,8 @@ async def main():
 
     await asyncio.gather(*(generate(track) for track in tracks))
     manifest = "window.WannaNarrationManifest = " + json.dumps(result, ensure_ascii=False, separators=(",", ":")) + ";\n"
-    (OUT / "manifest.js").write_text(manifest, encoding="utf8")
+    if not failed:
+        manifest_path.write_text(manifest, encoding="utf8")
     print(f"Generados {len(result)} de {len(tracks)} audios.", flush=True)
     if failed:
         for key, error in failed:

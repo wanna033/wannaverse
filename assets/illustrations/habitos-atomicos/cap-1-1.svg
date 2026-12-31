@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Pequeños pasos diarios acumulándose">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#1c2541"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3a86ff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#3a86ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a86ff" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0b132b" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="534" cy="50" r="1.6" fill="#8ecae6" opacity="0.62"/><circle cx="716" cy="214" r="2.3" fill="#8ecae6" opacity="0.79"/><circle cx="138" cy="168" r="0.9" fill="#8ecae6" opacity="0.41"/><circle cx="320" cy="122" r="1.6" fill="#8ecae6" opacity="0.58"/><circle cx="502" cy="76" r="2.3" fill="#8ecae6" opacity="0.75"/><circle cx="684" cy="30" r="0.9" fill="#8ecae6" opacity="0.37"/><circle cx="106" cy="194" r="1.6" fill="#8ecae6" opacity="0.54"/><circle cx="288" cy="148" r="2.3" fill="#8ecae6" opacity="0.71"/><circle cx="470" cy="102" r="0.9" fill="#8ecae6" opacity="0.33"/><circle cx="652" cy="56" r="1.6" fill="#8ecae6" opacity="0.50"/><circle cx="74" cy="220" r="2.3" fill="#8ecae6" opacity="0.67"/><circle cx="256" cy="174" r="0.9" fill="#8ecae6" opacity="0.29"/><circle cx="438" cy="128" r="1.6" fill="#8ecae6" opacity="0.46"/><circle cx="620" cy="82" r="2.3" fill="#8ecae6" opacity="0.63"/><circle cx="42" cy="36" r="0.9" fill="#8ecae6" opacity="0.80"/><circle cx="224" cy="200" r="1.6" fill="#8ecae6" opacity="0.42"/><circle cx="406" cy="154" r="2.3" fill="#8ecae6" opacity="0.59"/><circle cx="588" cy="108" r="0.9" fill="#8ecae6" opacity="0.76"/><circle cx="770" cy="62" r="1.6" fill="#8ecae6" opacity="0.38"/><circle cx="192" cy="226" r="2.3" fill="#8ecae6" opacity="0.55"/><circle cx="374" cy="180" r="0.9" fill="#8ecae6" opacity="0.72"/><circle cx="556" cy="134" r="1.6" fill="#8ecae6" opacity="0.34"/>
+
+      <circle cx="560" cy="215" r="145" fill="url(#glow)"/>
+      <g transform="translate(560,215)" fill="none" stroke="#3a86ff" opacity="0.72">
+        <ellipse rx="115" ry="42" stroke-width="2.2" transform="rotate(49)"/>
+        <ellipse rx="115" ry="42" stroke-width="2.2" transform="rotate(109)"/>
+        <ellipse rx="115" ry="42" stroke-width="2.2" transform="rotate(169)"/>
+        <circle r="16" fill="#8ecae6" stroke="none"/>
+        <circle cx="95" cy="-22" r="6" fill="#8ecae6" stroke="none"/>
+        <circle cx="-78" cy="48" r="5" fill="#3a86ff" stroke="none"/>
+      </g>
+      <path d="M70 360 L190 330 L310 300 L430 255 L560 190 L710 110" fill="none" stroke="#8ecae6" stroke-width="3.2" opacity="0.65"/>
+      <path d="M70 360 L190 330 L310 300 L430 255 L560 190 L710 110 L710 410 L70 410 Z" fill="url(#area)" opacity="0.22"/>
+
+  <rect x="28" y="24" width="184" height="30" rx="15" fill="#0b132b" fill-opacity="0.58" stroke="#8ecae6" stroke-opacity="0.3"/>
+  <text x="120" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#8ecae6">CAP. 1 · ESCENA 1</text>
+  <rect x="0" y="388" width="800" height="62" fill="#0b132b" fill-opacity="0.62"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#8ecae6">Pequeños pasos diarios acumulándose</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="La lección del camellero sobre el aquí y el ahora">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2c1910"/>
+      <stop offset="100%" stop-color="#7c3f1d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#fb923c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#2c1910" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="641" cy="151" r="2.3" fill="#ffedd5" opacity="0.39"/><circle cx="404" cy="32" r="0.9" fill="#ffedd5" opacity="0.56"/><circle cx="167" cy="123" r="1.6" fill="#ffedd5" opacity="0.73"/><circle cx="690" cy="214" r="2.3" fill="#ffedd5" opacity="0.35"/><circle cx="453" cy="95" r="0.9" fill="#ffedd5" opacity="0.52"/><circle cx="216" cy="186" r="1.6" fill="#ffedd5" opacity="0.69"/><circle cx="739" cy="67" r="2.3" fill="#ffedd5" opacity="0.31"/><circle cx="502" cy="158" r="0.9" fill="#ffedd5" opacity="0.48"/><circle cx="265" cy="39" r="1.6" fill="#ffedd5" opacity="0.65"/><circle cx="28" cy="130" r="2.3" fill="#ffedd5" opacity="0.82"/><circle cx="551" cy="221" r="0.9" fill="#ffedd5" opacity="0.44"/><circle cx="314" cy="102" r="1.6" fill="#ffedd5" opacity="0.61"/><circle cx="77" cy="193" r="2.3" fill="#ffedd5" opacity="0.78"/><circle cx="600" cy="74" r="0.9" fill="#ffedd5" opacity="0.40"/><circle cx="363" cy="165" r="1.6" fill="#ffedd5" opacity="0.57"/><circle cx="126" cy="46" r="2.3" fill="#ffedd5" opacity="0.74"/><circle cx="649" cy="137" r="0.9" fill="#ffedd5" opacity="0.36"/><circle cx="412" cy="18" r="1.6" fill="#ffedd5" opacity="0.53"/><circle cx="175" cy="109" r="2.3" fill="#ffedd5" opacity="0.70"/><circle cx="698" cy="200" r="0.9" fill="#ffedd5" opacity="0.32"/><circle cx="461" cy="81" r="1.6" fill="#ffedd5" opacity="0.49"/><circle cx="224" cy="172" r="2.3" fill="#ffedd5" opacity="0.66"/>
+
+      <circle cx="250" cy="145" r="96" fill="url(#glow)"/>
+      <circle cx="250" cy="145" r="38" fill="#ffedd5" opacity="0.94"/>
+      <polygon points="445,335 555,195 665,335" fill="#7c3f1d" opacity="0.92"/>
+      <polygon points="555,195 665,335 595,335" fill="#fb923c" opacity="0.32"/>
+      <polygon points="285,340 370,235 455,340" fill="#7c3f1d" opacity="0.78"/>
+      <path d="M0 338 Q190 292 385 332 T800 318 L800 450 L0 450 Z" fill="#fb923c" opacity="0.45"/>
+      <path d="M0 370 Q240 338 490 374 T800 362 L800 450 L0 450 Z" fill="#2c1910"/>
+
+  <rect x="28" y="24" width="184" height="30" rx="15" fill="#2c1910" fill-opacity="0.58" stroke="#ffedd5" stroke-opacity="0.3"/>
+  <text x="120" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#ffedd5">CAP. 7 · ESCENA 2</text>
+  <rect x="0" y="388" width="800" height="62" fill="#2c1910" fill-opacity="0.62"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#ffedd5">La lección del camellero sobre el aquí y el ahora</text>
+</svg>

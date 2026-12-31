@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Definir hora y lugar exactos">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1b2a"/>
+      <stop offset="100%" stop-color="#1b263b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00b4d8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#00b4d8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00b4d8" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0d1b2a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="446" cy="146" r="1.6" fill="#90e0ef" opacity="0.64"/><circle cx="724" cy="172" r="2.3" fill="#90e0ef" opacity="0.81"/><circle cx="242" cy="198" r="0.9" fill="#90e0ef" opacity="0.43"/><circle cx="520" cy="224" r="1.6" fill="#90e0ef" opacity="0.60"/><circle cx="38" cy="40" r="2.3" fill="#90e0ef" opacity="0.77"/><circle cx="316" cy="66" r="0.9" fill="#90e0ef" opacity="0.39"/><circle cx="594" cy="92" r="1.6" fill="#90e0ef" opacity="0.56"/><circle cx="112" cy="118" r="2.3" fill="#90e0ef" opacity="0.73"/><circle cx="390" cy="144" r="0.9" fill="#90e0ef" opacity="0.35"/><circle cx="668" cy="170" r="1.6" fill="#90e0ef" opacity="0.52"/><circle cx="186" cy="196" r="2.3" fill="#90e0ef" opacity="0.69"/><circle cx="464" cy="222" r="0.9" fill="#90e0ef" opacity="0.31"/><circle cx="742" cy="38" r="1.6" fill="#90e0ef" opacity="0.48"/><circle cx="260" cy="64" r="2.3" fill="#90e0ef" opacity="0.65"/><circle cx="538" cy="90" r="0.9" fill="#90e0ef" opacity="0.82"/><circle cx="56" cy="116" r="1.6" fill="#90e0ef" opacity="0.44"/><circle cx="334" cy="142" r="2.3" fill="#90e0ef" opacity="0.61"/><circle cx="612" cy="168" r="0.9" fill="#90e0ef" opacity="0.78"/><circle cx="130" cy="194" r="1.6" fill="#90e0ef" opacity="0.40"/><circle cx="408" cy="220" r="2.3" fill="#90e0ef" opacity="0.57"/><circle cx="686" cy="36" r="0.9" fill="#90e0ef" opacity="0.74"/><circle cx="204" cy="62" r="1.6" fill="#90e0ef" opacity="0.36"/>
+
+      <circle cx="560" cy="215" r="145" fill="url(#glow)"/>
+      <g transform="translate(560,215)" fill="none" stroke="#00b4d8" opacity="0.72">
+        <ellipse rx="115" ry="42" stroke-width="2.2" transform="rotate(61)"/>
+        <ellipse rx="115" ry="42" stroke-width="2.2" transform="rotate(121)"/>
+        <ellipse rx="115" ry="42" stroke-width="2.2" transform="rotate(181)"/>
+        <circle r="16" fill="#90e0ef" stroke="none"/>
+        <circle cx="95" cy="-22" r="6" fill="#90e0ef" stroke="none"/>
+        <circle cx="-78" cy="48" r="5" fill="#00b4d8" stroke="none"/>
+      </g>
+      <path d="M70 360 L190 330 L310 300 L430 255 L560 190 L710 110" fill="none" stroke="#90e0ef" stroke-width="3.2" opacity="0.65"/>
+      <path d="M70 360 L190 330 L310 300 L430 255 L560 190 L710 110 L710 410 L70 410 Z" fill="url(#area)" opacity="0.22"/>
+
+  <rect x="28" y="24" width="184" height="30" rx="15" fill="#0d1b2a" fill-opacity="0.58" stroke="#90e0ef" stroke-opacity="0.3"/>
+  <text x="120" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#90e0ef">CAP. 5 · ESCENA 1</text>
+  <rect x="0" y="388" width="800" height="62" fill="#0d1b2a" fill-opacity="0.62"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#90e0ef">Definir hora y lugar exactos</text>
+</svg>

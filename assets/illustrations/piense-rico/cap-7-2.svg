@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Proteger tus metas de opiniones desalentadoras">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f1629"/>
+      <stop offset="100%" stop-color="#452b5e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#1f1629" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="729" cy="25" r="2.3" fill="#fef3c7" opacity="0.82"/><circle cx="396" cy="74" r="0.9" fill="#fef3c7" opacity="0.44"/><circle cx="63" cy="123" r="1.6" fill="#fef3c7" opacity="0.61"/><circle cx="490" cy="172" r="2.3" fill="#fef3c7" opacity="0.78"/><circle cx="157" cy="221" r="0.9" fill="#fef3c7" opacity="0.40"/><circle cx="584" cy="60" r="1.6" fill="#fef3c7" opacity="0.57"/><circle cx="251" cy="109" r="2.3" fill="#fef3c7" opacity="0.74"/><circle cx="678" cy="158" r="0.9" fill="#fef3c7" opacity="0.36"/><circle cx="345" cy="207" r="1.6" fill="#fef3c7" opacity="0.53"/><circle cx="772" cy="46" r="2.3" fill="#fef3c7" opacity="0.70"/><circle cx="439" cy="95" r="0.9" fill="#fef3c7" opacity="0.32"/><circle cx="106" cy="144" r="1.6" fill="#fef3c7" opacity="0.49"/><circle cx="533" cy="193" r="2.3" fill="#fef3c7" opacity="0.66"/><circle cx="200" cy="32" r="0.9" fill="#fef3c7" opacity="0.28"/><circle cx="627" cy="81" r="1.6" fill="#fef3c7" opacity="0.45"/><circle cx="294" cy="130" r="2.3" fill="#fef3c7" opacity="0.62"/><circle cx="721" cy="179" r="0.9" fill="#fef3c7" opacity="0.79"/><circle cx="388" cy="18" r="1.6" fill="#fef3c7" opacity="0.41"/><circle cx="55" cy="67" r="2.3" fill="#fef3c7" opacity="0.58"/><circle cx="482" cy="116" r="0.9" fill="#fef3c7" opacity="0.75"/><circle cx="149" cy="165" r="1.6" fill="#fef3c7" opacity="0.37"/><circle cx="576" cy="214" r="2.3" fill="#fef3c7" opacity="0.54"/>
+
+      <circle cx="400" cy="210" r="155" fill="url(#glow)"/>
+      <polygon points="400,82 432,175 530,175 452,232 482,324 400,268 318,324 348,232 270,175 368,175" fill="none" stroke="#fbbf24" stroke-width="3" opacity="0.82"/>
+      <circle cx="400" cy="210" r="56" fill="#452b5e" stroke="#fef3c7" stroke-width="2.5" opacity="0.9"/>
+      <circle cx="400" cy="210" r="18" fill="#fef3c7"/>
+      <path d="M120 372 Q400 312 680 372" fill="none" stroke="#fef3c7" stroke-width="2.5" opacity="0.4"/>
+
+  <rect x="28" y="24" width="184" height="30" rx="15" fill="#1f1629" fill-opacity="0.58" stroke="#fef3c7" stroke-opacity="0.3"/>
+  <text x="120" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#fef3c7">CAP. 7 · ESCENA 2</text>
+  <rect x="0" y="388" width="800" height="62" fill="#1f1629" fill-opacity="0.62"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#fef3c7">Proteger tus metas de opiniones desalentadoras</text>
+</svg>

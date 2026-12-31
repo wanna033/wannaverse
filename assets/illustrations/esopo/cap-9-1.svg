@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="El perro y su reflejo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2d2318"/>
+      <stop offset="100%" stop-color="#5c4226"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d88c4a" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#d88c4a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d88c4a" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#2d2318" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="264" cy="110" r="1.6" fill="#fae5c3" opacity="0.42"/><circle cx="516" cy="214" r="2.3" fill="#fae5c3" opacity="0.59"/><circle cx="768" cy="108" r="0.9" fill="#fae5c3" opacity="0.76"/><circle cx="260" cy="212" r="1.6" fill="#fae5c3" opacity="0.38"/><circle cx="512" cy="106" r="2.3" fill="#fae5c3" opacity="0.55"/><circle cx="764" cy="210" r="0.9" fill="#fae5c3" opacity="0.72"/><circle cx="256" cy="104" r="1.6" fill="#fae5c3" opacity="0.34"/><circle cx="508" cy="208" r="2.3" fill="#fae5c3" opacity="0.51"/><circle cx="760" cy="102" r="0.9" fill="#fae5c3" opacity="0.68"/><circle cx="252" cy="206" r="1.6" fill="#fae5c3" opacity="0.30"/><circle cx="504" cy="100" r="2.3" fill="#fae5c3" opacity="0.47"/><circle cx="756" cy="204" r="0.9" fill="#fae5c3" opacity="0.64"/><circle cx="248" cy="98" r="1.6" fill="#fae5c3" opacity="0.81"/><circle cx="500" cy="202" r="2.3" fill="#fae5c3" opacity="0.43"/><circle cx="752" cy="96" r="0.9" fill="#fae5c3" opacity="0.60"/><circle cx="244" cy="200" r="1.6" fill="#fae5c3" opacity="0.77"/><circle cx="496" cy="94" r="2.3" fill="#fae5c3" opacity="0.39"/><circle cx="748" cy="198" r="0.9" fill="#fae5c3" opacity="0.56"/><circle cx="240" cy="92" r="1.6" fill="#fae5c3" opacity="0.73"/><circle cx="492" cy="196" r="2.3" fill="#fae5c3" opacity="0.35"/><circle cx="744" cy="90" r="0.9" fill="#fae5c3" opacity="0.52"/><circle cx="236" cy="194" r="1.6" fill="#fae5c3" opacity="0.69"/>
+
+      <circle cx="560" cy="155" r="66" fill="url(#glow)"/>
+      <circle cx="560" cy="155" r="30" fill="#fae5c3" opacity="0.9"/>
+      <path d="M0 330 Q200 250 420 315 T800 295 L800 450 L0 450 Z" fill="#5c4226" opacity="0.82"/>
+      <path d="M0 375 Q260 320 520 365 T800 350 L800 450 L0 450 Z" fill="#2d2318" opacity="0.95"/>
+      <g fill="#2d2318" opacity="0.88">
+        <path d="M150 365 L180 230 L210 365 Z"/>
+        <path d="M205 375 L245 205 L285 375 Z"/>
+        <path d="M265 370 L295 250 L325 370 Z"/>
+      </g>
+      <path d="M80 410 Q380 355 720 405" fill="none" stroke="#d88c4a" stroke-width="3" opacity="0.55" stroke-dasharray="10 8"/>
+
+  <rect x="28" y="24" width="184" height="30" rx="15" fill="#2d2318" fill-opacity="0.58" stroke="#fae5c3" stroke-opacity="0.3"/>
+  <text x="120" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#fae5c3">CAP. 9 · ESCENA 1</text>
+  <rect x="0" y="388" width="800" height="62" fill="#2d2318" fill-opacity="0.62"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#fae5c3">El perro y su reflejo</text>
+</svg>

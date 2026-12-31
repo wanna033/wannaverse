@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Valorar las diferencias dentro del equipo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a261f"/>
+      <stop offset="100%" stop-color="#2f523e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4ade80" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#4ade80" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4ade80" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#1a261f" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="418" cy="182" r="1.6" fill="#dcfce7" opacity="0.36"/><circle cx="692" cy="130" r="2.3" fill="#dcfce7" opacity="0.53"/><circle cx="206" cy="78" r="0.9" fill="#dcfce7" opacity="0.70"/><circle cx="480" cy="26" r="1.6" fill="#dcfce7" opacity="0.32"/><circle cx="754" cy="184" r="2.3" fill="#dcfce7" opacity="0.49"/><circle cx="268" cy="132" r="0.9" fill="#dcfce7" opacity="0.66"/><circle cx="542" cy="80" r="1.6" fill="#dcfce7" opacity="0.28"/><circle cx="56" cy="28" r="2.3" fill="#dcfce7" opacity="0.45"/><circle cx="330" cy="186" r="0.9" fill="#dcfce7" opacity="0.62"/><circle cx="604" cy="134" r="1.6" fill="#dcfce7" opacity="0.79"/><circle cx="118" cy="82" r="2.3" fill="#dcfce7" opacity="0.41"/><circle cx="392" cy="30" r="0.9" fill="#dcfce7" opacity="0.58"/><circle cx="666" cy="188" r="1.6" fill="#dcfce7" opacity="0.75"/><circle cx="180" cy="136" r="2.3" fill="#dcfce7" opacity="0.37"/><circle cx="454" cy="84" r="0.9" fill="#dcfce7" opacity="0.54"/><circle cx="728" cy="32" r="1.6" fill="#dcfce7" opacity="0.71"/><circle cx="242" cy="190" r="2.3" fill="#dcfce7" opacity="0.33"/><circle cx="516" cy="138" r="0.9" fill="#dcfce7" opacity="0.50"/><circle cx="30" cy="86" r="1.6" fill="#dcfce7" opacity="0.67"/><circle cx="304" cy="34" r="2.3" fill="#dcfce7" opacity="0.29"/><circle cx="578" cy="192" r="0.9" fill="#dcfce7" opacity="0.46"/><circle cx="92" cy="140" r="1.6" fill="#dcfce7" opacity="0.63"/>
+
+    <circle cx="400" cy="215" r="155" fill="url(#glow)"/>
+    <circle cx="400" cy="215" r="108" fill="none" stroke="#4ade80" stroke-width="3" opacity="0.75"/>
+    <circle cx="400" cy="215" r="82" fill="none" stroke="#dcfce7" stroke-width="1.5" stroke-dasharray="5 6" opacity="0.65"/>
+    <polygon points="400,118 422,215 400,235 378,215" fill="#dcfce7" opacity="0.92"/>
+    <polygon points="400,312 422,215 400,195 378,215" fill="#4ade80" opacity="0.55"/>
+    <circle cx="400" cy="215" r="12" fill="#1a261f" stroke="#dcfce7" stroke-width="3"/>
+
+  <rect x="28" y="24" width="184" height="30" rx="15" fill="#1a261f" fill-opacity="0.58" stroke="#dcfce7" stroke-opacity="0.3"/>
+  <text x="120" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#dcfce7">CAP. 8 · ESCENA 1</text>
+  <rect x="0" y="388" width="800" height="62" fill="#1a261f" fill-opacity="0.62"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#dcfce7">Valorar las diferencias dentro del equipo</text>
+</svg>

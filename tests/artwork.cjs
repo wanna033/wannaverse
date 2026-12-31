@@ -1,0 +1,52 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { chromium } = require('playwright-core');
+const { createServer } = require('../scripts/serve.cjs');
+const root = path.resolve(__dirname, '..');
+global.window = global;
+require('../catalog-v5.js');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+for (const match of html.matchAll(/<script src="content\/([^"]+\.js)"/g)) require('../content/' + match[1]);
+require('../original-books.js');
+require('../editorial-scenes.js');
+for (const book of [...WannaVerseCatalog, ...WannaOriginalBooks]) {
+  for (const chapter of book.chapters) {
+    const scenes = WannaEditorialScenes[book.id]?.[chapter.id];
+    assert.equal(scenes?.length, 2, 'Faltan láminas en ' + chapter.id);
+    for (const scene of scenes) {
+      assert.match(scene.src, /^assets\/illustrations\/editorial\/[a-f0-9]+\.webp$/);
+      assert.ok(fs.existsSync(path.join(root, scene.src)), 'Falta ' + scene.src);
+      assert.ok(scene.fromSentence < chapter.sentences.length);
+      assert.ok(scene.credit);
+    }
+  }
+}
+const executablePath = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/usr/bin/chromium', '/usr/bin/google-chrome']
+  .filter(Boolean).find(p => fs.existsSync(p));
+(async () => {
+  const server = createServer();
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  let browser;
+  try {
+    browser = await chromium.launch({ executablePath, headless:true, args:['--no-sandbox'] });
+    for (const viewport of [{width:390,height:844},{width:1440,height:900}]) {
+      const page = await browser.newPage({viewport});
+      await page.route('**/assets/firebase.js', r => r.fulfill({contentType:'text/javascript',body:fs.readFileSync(__dirname+'/cloud-mock.js','utf8')}));
+      await page.goto('http://127.0.0.1:' + server.address().port);
+      if (process.env.ART_SCREENSHOTS) await page.screenshot({path:process.env.ART_SCREENSHOTS + '/login-' + viewport.width + '.png'});
+      await page.locator('#auth-gate [data-cloud="login"]').click();
+      await page.locator('[data-tab="library"]').last().click();
+      await page.locator('[data-action="select-book"][data-book="principito"]').click();
+      await page.locator('[data-action="open-chapter"][data-book="principito"]').first().click();
+      const image = page.locator('.wv-editorial-plate img');
+      await image.waitFor();
+      await image.evaluate(img => img.decode());
+      assert.ok(await image.evaluate(img => img.naturalWidth >= 1000));
+      if (process.env.ART_SCREENSHOTS) await page.screenshot({path:process.env.ART_SCREENSHOTS + '/reader-' + viewport.width + '.png'});
+      await page.close();
+    }
+    console.log('OK: láminas de todos los capítulos y presentación móvil y escritorio.');
+  } finally { if (browser) await browser.close(); server.close(); }
+})().catch(e => { console.error(e); process.exitCode = 1; });

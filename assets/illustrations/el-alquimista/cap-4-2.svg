@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Elegir ser aventurero en vez de víctima">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1b3a"/>
+      <stop offset="100%" stop-color="#3b2e66"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e9b44c" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#e9b44c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e9b44c" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#1a1b3a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="526" cy="86" r="1.6" fill="#fef3c7" opacity="0.64"/><circle cx="164" cy="172" r="2.3" fill="#fef3c7" opacity="0.81"/><circle cx="562" cy="48" r="0.9" fill="#fef3c7" opacity="0.43"/><circle cx="200" cy="134" r="1.6" fill="#fef3c7" opacity="0.60"/><circle cx="598" cy="220" r="2.3" fill="#fef3c7" opacity="0.77"/><circle cx="236" cy="96" r="0.9" fill="#fef3c7" opacity="0.39"/><circle cx="634" cy="182" r="1.6" fill="#fef3c7" opacity="0.56"/><circle cx="272" cy="58" r="2.3" fill="#fef3c7" opacity="0.73"/><circle cx="670" cy="144" r="0.9" fill="#fef3c7" opacity="0.35"/><circle cx="308" cy="20" r="1.6" fill="#fef3c7" opacity="0.52"/><circle cx="706" cy="106" r="2.3" fill="#fef3c7" opacity="0.69"/><circle cx="344" cy="192" r="0.9" fill="#fef3c7" opacity="0.31"/><circle cx="742" cy="68" r="1.6" fill="#fef3c7" opacity="0.48"/><circle cx="380" cy="154" r="2.3" fill="#fef3c7" opacity="0.65"/><circle cx="778" cy="30" r="0.9" fill="#fef3c7" opacity="0.82"/><circle cx="416" cy="116" r="1.6" fill="#fef3c7" opacity="0.44"/><circle cx="54" cy="202" r="2.3" fill="#fef3c7" opacity="0.61"/><circle cx="452" cy="78" r="0.9" fill="#fef3c7" opacity="0.78"/><circle cx="90" cy="164" r="1.6" fill="#fef3c7" opacity="0.40"/><circle cx="488" cy="40" r="2.3" fill="#fef3c7" opacity="0.57"/><circle cx="126" cy="126" r="0.9" fill="#fef3c7" opacity="0.74"/><circle cx="524" cy="212" r="1.6" fill="#fef3c7" opacity="0.36"/>
+
+      <circle cx="250" cy="145" r="96" fill="url(#glow)"/>
+      <circle cx="250" cy="145" r="38" fill="#fef3c7" opacity="0.94"/>
+      <polygon points="445,335 555,195 665,335" fill="#3b2e66" opacity="0.92"/>
+      <polygon points="555,195 665,335 595,335" fill="#e9b44c" opacity="0.32"/>
+      <polygon points="285,340 370,235 455,340" fill="#3b2e66" opacity="0.78"/>
+      <path d="M0 338 Q190 292 385 332 T800 318 L800 450 L0 450 Z" fill="#e9b44c" opacity="0.45"/>
+      <path d="M0 370 Q240 338 490 374 T800 362 L800 450 L0 450 Z" fill="#1a1b3a"/>
+
+  <rect x="28" y="24" width="184" height="30" rx="15" fill="#1a1b3a" fill-opacity="0.58" stroke="#fef3c7" stroke-opacity="0.3"/>
+  <text x="120" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#fef3c7">CAP. 4 · ESCENA 2</text>
+  <rect x="0" y="388" width="800" height="62" fill="#1a1b3a" fill-opacity="0.62"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#fef3c7">Elegir ser aventurero en vez de víctima</text>
+</svg>

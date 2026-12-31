@@ -2,7 +2,7 @@
 <html lang="es" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <link rel="stylesheet" href="polish.css" />
   <style>
     html:not(.wv-authenticated) body > :not(#auth-gate):not(script){display:none!important}
@@ -10,6 +10,7 @@
   </style>
   <title>WannaVerse — Escucha, entiende y domina cada libro</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="redesign.css" />
   <script src="assets/lucide.min.js"></script>
   <script src="assets/confetti.js"></script>
   <style>
@@ -76,9 +77,8 @@
         <div class="wv-gate-brand"><img src="assets/mark.svg" alt="" width="44" height="44" /><span>WannaVerse</span></div>
         <div class="wv-gate-story">
           <div class="wv-gate-eyebrow"><span></span> Biblioteca de lectura y audio</div>
-          <h1>Una historia en cada escucha.</h1>
-          <p>Explora libros ilustrados, escucha a tu ritmo y descubre lo que hay detrás de cada capítulo.</p>
-          <div class="wv-gate-tags"><span>◉ Narración neuronal</span><span>✦ Lectura guiada</span></div>
+          <h1>Lee, comprende y recuerda.</h1>
+          <p>Un capítulo a la vez: léelo o escúchalo, entiende lo que significa y repásalo cuando toca.</p>
         </div>
       </div>
       <div class="wv-gate-card">
@@ -110,27 +110,14 @@
         </div>
       </button>
 
-      <!-- Stats & Quick Controls -->
-      <div class="flex items-center gap-1.5">
-        <button type="button" data-action="nav" data-tab="profile" class="p-2 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" title="Cuenta e inicio de sesión" aria-label="Cuenta e inicio de sesión">
-          <i data-lucide="user-round" class="w-4 h-4"></i>
-        </button>
-        <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold text-xs" title="Racha diaria">
-          <span>🔥</span><span id="stat-streak">1</span>
+      <span id="stat-streak" hidden></span><span id="stat-xp" hidden></span><span id="stat-gems" hidden></span>
+      <details class="wv-menu">
+        <summary>Ajustes</summary>
+        <div>
+          <button type="button" data-action="toggle-theme" id="btn-theme">Cambiar tema</button>
+          <button type="button" data-action="toggle-sound" id="btn-sound">Sonidos de efectos</button>
         </div>
-        <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold text-xs" title="Puntos de experiencia">
-          <span>⚡</span><span id="stat-xp">0</span>
-        </div>
-        <div class="wv-gem-stat flex items-center gap-1 px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 font-bold text-xs" title="Gemas">
-          <span>💎</span><span id="stat-gems">50</span>
-        </div>
-        <button type="button" data-action="toggle-sound" id="btn-sound" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Sonidos de efectos">
-          <i data-lucide="volume-2" class="w-4 h-4"></i>
-        </button>
-        <button type="button" data-action="toggle-theme" id="btn-theme" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Cambiar modo claro/oscuro">
-          <i data-lucide="sun" class="w-4 h-4"></i>
-        </button>
-      </div>
+      </details>
     </div>
   </header>
 
@@ -141,22 +128,18 @@
 
   <!-- Bottom Mobile Navigation (5 Tabs) -->
   <nav id="bottom-nav" class="fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-wanna-card/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800">
-    <div class="max-w-2xl mx-auto px-1.5 h-16 grid grid-cols-5 gap-1">
+    <div class="max-w-2xl mx-auto px-1.5 h-16 flex items-stretch justify-around gap-1">
       <button type="button" data-action="nav" data-tab="path" class="nav-btn flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition">
         <i data-lucide="map" class="w-5 h-5"></i>
-        <span>Ruta</span>
+        <span>Inicio</span>
       </button>
       <button type="button" data-action="nav" data-tab="library" class="nav-btn flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition">
         <i data-lucide="book-open" class="w-5 h-5"></i>
-        <span>Libros</span>
+        <span>Biblioteca</span>
       </button>
       <button type="button" data-action="nav" data-tab="notebook" class="nav-btn flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition">
         <i data-lucide="bookmark" class="w-5 h-5"></i>
-        <span>Notas</span>
-      </button>
-      <button type="button" data-action="nav" data-tab="create" class="nav-btn flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition">
-        <i data-lucide="plus-circle" class="w-5 h-5"></i>
-        <span>Crear</span>
+        <span>Repaso</span>
       </button>
       <button type="button" data-action="nav" data-tab="profile" class="nav-btn flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition">
         <i data-lucide="award" class="w-5 h-5"></i>
@@ -201,6 +184,18 @@
   <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-xl border border-white/10 text-center max-w-[90vw]"></div>
 
   <script src="catalog-v5.js"></script>
+  <script src="content/alicia.js"></script>
+  <script src="content/esopo.js"></script>
+  <script src="content/inspira-negocios.js"></script>
+  <script src="content/inspira-mente.js"></script>
+  <script src="content/habitos-atomicos.js"></script>
+  <script src="content/monje-ferrari.js"></script>
+  <script src="content/padre-rico.js"></script>
+  <script src="content/ganar-amigos.js"></script>
+  <script src="content/hombre-sentido.js"></script>
+  <script src="content/el-alquimista.js"></script>
+  <script src="content/piense-rico.js"></script>
+  <script src="content/siete-habitos.js"></script>
   <script src="original-books.js"></script>
   <script src="assets/narration/manifest.js"></script>
   <script src="narration.js"></script>
@@ -692,7 +687,7 @@
       state.currentSentenceIdx = idx;
       state.readingPositions[chapter.id] = idx;
       saveState();
-      const scenes = chapter.illustrations || [];
+      const scenes = window.WannaEditorialScenes?.[state.selectedBookId]?.[chapter.id] || chapter.illustrations || [];
       const sceneAt = n => scenes.reduce((a, scene, i) => n >= (scene.fromSentence || 0) ? i : a, 0);
       if (sceneAt(previous) !== sceneAt(idx)) renderReaderControlsAndText();
       else {
@@ -1078,7 +1073,7 @@
       let idx = 0;
       scenes.forEach((scene, i) => { if (state.currentSentenceIdx >= (scene.fromSentence || 0)) idx = i; });
       const scene = scenes[idx];
-      if (!scene.src || !scene.src.startsWith('data:image/')) return '';
+      if (!scene.src || !/^(data:image\/|assets\/(illustrations|img)\/[\w\/-]+\.(svg|jpg)$)/.test(scene.src)) return '';
       return `<figure class="wv-scene">
         <img src="${scene.src}" alt="" />
         <figcaption><span>${escapeHtml(scene.caption || 'Escena ilustrada')}</span>
@@ -2039,6 +2034,9 @@
     loadState();
     render();
   </script>
+  <script src="editorial-scenes.js"></script>
+  <script src="visual-scenes.js"></script>
+  <script src="ui.js"></script>
   <script src="config.js"></script>
   <script src="assets/firebase.js"></script>
   <script src="cloud.js"></script>

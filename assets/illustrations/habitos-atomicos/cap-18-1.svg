@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Explorar y luego enfocarse">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#1f2937"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#111827" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="372" cy="104" r="1.6" fill="#a7f3d0" opacity="0.65"/><circle cx="748" cy="46" r="2.3" fill="#a7f3d0" opacity="0.82"/><circle cx="364" cy="198" r="0.9" fill="#a7f3d0" opacity="0.44"/><circle cx="740" cy="140" r="1.6" fill="#a7f3d0" opacity="0.61"/><circle cx="356" cy="82" r="2.3" fill="#a7f3d0" opacity="0.78"/><circle cx="732" cy="24" r="0.9" fill="#a7f3d0" opacity="0.40"/><circle cx="348" cy="176" r="1.6" fill="#a7f3d0" opacity="0.57"/><circle cx="724" cy="118" r="2.3" fill="#a7f3d0" opacity="0.74"/><circle cx="340" cy="60" r="0.9" fill="#a7f3d0" opacity="0.36"/><circle cx="716" cy="212" r="1.6" fill="#a7f3d0" opacity="0.53"/><circle cx="332" cy="154" r="2.3" fill="#a7f3d0" opacity="0.70"/><circle cx="708" cy="96" r="0.9" fill="#a7f3d0" opacity="0.32"/><circle cx="324" cy="38" r="1.6" fill="#a7f3d0" opacity="0.49"/><circle cx="700" cy="190" r="2.3" fill="#a7f3d0" opacity="0.66"/><circle cx="316" cy="132" r="0.9" fill="#a7f3d0" opacity="0.28"/><circle cx="692" cy="74" r="1.6" fill="#a7f3d0" opacity="0.45"/><circle cx="308" cy="226" r="2.3" fill="#a7f3d0" opacity="0.62"/><circle cx="684" cy="168" r="0.9" fill="#a7f3d0" opacity="0.79"/><circle cx="300" cy="110" r="1.6" fill="#a7f3d0" opacity="0.41"/><circle cx="676" cy="52" r="2.3" fill="#a7f3d0" opacity="0.58"/><circle cx="292" cy="204" r="0.9" fill="#a7f3d0" opacity="0.75"/><circle cx="668" cy="146" r="1.6" fill="#a7f3d0" opacity="0.37"/>
+
+      <circle cx="560" cy="215" r="145" fill="url(#glow)"/>
+      <g transform="translate(560,215)" fill="none" stroke="#10b981" opacity="0.72">
+        <ellipse rx="115" ry="42" stroke-width="2.2" transform="rotate(67)"/>
+        <ellipse rx="115" ry="42" stroke-width="2.2" transform="rotate(127)"/>
+        <ellipse rx="115" ry="42" stroke-width="2.2" transform="rotate(187)"/>
+        <circle r="16" fill="#a7f3d0" stroke="none"/>
+        <circle cx="95" cy="-22" r="6" fill="#a7f3d0" stroke="none"/>
+        <circle cx="-78" cy="48" r="5" fill="#10b981" stroke="none"/>
+      </g>
+      <path d="M70 360 L190 330 L310 300 L430 255 L560 190 L710 110" fill="none" stroke="#a7f3d0" stroke-width="3.2" opacity="0.65"/>
+      <path d="M70 360 L190 330 L310 300 L430 255 L560 190 L710 110 L710 410 L70 410 Z" fill="url(#area)" opacity="0.22"/>
+
+  <rect x="28" y="24" width="184" height="30" rx="15" fill="#111827" fill-opacity="0.58" stroke="#a7f3d0" stroke-opacity="0.3"/>
+  <text x="120" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#a7f3d0">CAP. 18 · ESCENA 1</text>
+  <rect x="0" y="388" width="800" height="62" fill="#111827" fill-opacity="0.62"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#a7f3d0">Explorar y luego enfocarse</text>
+</svg>

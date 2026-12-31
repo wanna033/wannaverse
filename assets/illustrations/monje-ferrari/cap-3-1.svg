@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Un jardín exuberante con un faro gigante">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a1215"/>
+      <stop offset="100%" stop-color="#5c2026"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f4a261" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#f4a261" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4a261" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#2a1215" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="99" cy="145" r="2.3" fill="#fde4cf" opacity="0.52"/><circle cx="436" cy="74" r="0.9" fill="#fde4cf" opacity="0.69"/><circle cx="773" cy="213" r="1.6" fill="#fde4cf" opacity="0.31"/><circle cx="350" cy="142" r="2.3" fill="#fde4cf" opacity="0.48"/><circle cx="687" cy="71" r="0.9" fill="#fde4cf" opacity="0.65"/><circle cx="264" cy="210" r="1.6" fill="#fde4cf" opacity="0.82"/><circle cx="601" cy="139" r="2.3" fill="#fde4cf" opacity="0.44"/><circle cx="178" cy="68" r="0.9" fill="#fde4cf" opacity="0.61"/><circle cx="515" cy="207" r="1.6" fill="#fde4cf" opacity="0.78"/><circle cx="92" cy="136" r="2.3" fill="#fde4cf" opacity="0.40"/><circle cx="429" cy="65" r="0.9" fill="#fde4cf" opacity="0.57"/><circle cx="766" cy="204" r="1.6" fill="#fde4cf" opacity="0.74"/><circle cx="343" cy="133" r="2.3" fill="#fde4cf" opacity="0.36"/><circle cx="680" cy="62" r="0.9" fill="#fde4cf" opacity="0.53"/><circle cx="257" cy="201" r="1.6" fill="#fde4cf" opacity="0.70"/><circle cx="594" cy="130" r="2.3" fill="#fde4cf" opacity="0.32"/><circle cx="171" cy="59" r="0.9" fill="#fde4cf" opacity="0.49"/><circle cx="508" cy="198" r="1.6" fill="#fde4cf" opacity="0.66"/><circle cx="85" cy="127" r="2.3" fill="#fde4cf" opacity="0.28"/><circle cx="422" cy="56" r="0.9" fill="#fde4cf" opacity="0.45"/><circle cx="759" cy="195" r="1.6" fill="#fde4cf" opacity="0.62"/><circle cx="336" cy="124" r="2.3" fill="#fde4cf" opacity="0.79"/>
+
+      <circle cx="560" cy="155" r="88" fill="url(#glow)"/>
+      <circle cx="560" cy="155" r="34" fill="#fde4cf" opacity="0.92"/>
+      <path d="M0 355 L145 215 L275 320 L425 165 L595 315 L710 215 L800 300 L800 450 L0 450 Z" fill="#5c2026" opacity="0.88"/>
+      <path d="M425 165 L468 232 L435 218 L412 238 L392 215 Z" fill="#fde4cf" opacity="0.45"/>
+      <path d="M0 375 Q220 335 420 372 T800 360 L800 450 L0 450 Z" fill="#2a1215"/>
+      <g transform="translate(220,290)" opacity="0.88">
+        <rect x="-14" y="-50" width="28" height="82" rx="4" fill="#f4a261"/>
+        <polygon points="-22,-50 0,-74 22,-50" fill="#fde4cf"/>
+        <circle cx="0" cy="-42" r="7" fill="#2a1215"/>
+      </g>
+
+  <rect x="28" y="24" width="184" height="30" rx="15" fill="#2a1215" fill-opacity="0.58" stroke="#fde4cf" stroke-opacity="0.3"/>
+  <text x="120" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#fde4cf">CAP. 3 · ESCENA 1</text>
+  <rect x="0" y="388" width="800" height="62" fill="#2a1215" fill-opacity="0.62"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#fde4cf">Un jardín exuberante con un faro gigante</text>
+</svg>

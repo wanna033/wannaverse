@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Construir el hábito de la constancia">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f1629"/>
+      <stop offset="100%" stop-color="#452b5e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#1f1629" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="668" cy="212" r="1.6" fill="#fef3c7" opacity="0.51"/><circle cx="652" cy="130" r="2.3" fill="#fef3c7" opacity="0.68"/><circle cx="636" cy="48" r="0.9" fill="#fef3c7" opacity="0.30"/><circle cx="620" cy="176" r="1.6" fill="#fef3c7" opacity="0.47"/><circle cx="604" cy="94" r="2.3" fill="#fef3c7" opacity="0.64"/><circle cx="588" cy="222" r="0.9" fill="#fef3c7" opacity="0.81"/><circle cx="572" cy="140" r="1.6" fill="#fef3c7" opacity="0.43"/><circle cx="556" cy="58" r="2.3" fill="#fef3c7" opacity="0.60"/><circle cx="540" cy="186" r="0.9" fill="#fef3c7" opacity="0.77"/><circle cx="524" cy="104" r="1.6" fill="#fef3c7" opacity="0.39"/><circle cx="508" cy="22" r="2.3" fill="#fef3c7" opacity="0.56"/><circle cx="492" cy="150" r="0.9" fill="#fef3c7" opacity="0.73"/><circle cx="476" cy="68" r="1.6" fill="#fef3c7" opacity="0.35"/><circle cx="460" cy="196" r="2.3" fill="#fef3c7" opacity="0.52"/><circle cx="444" cy="114" r="0.9" fill="#fef3c7" opacity="0.69"/><circle cx="428" cy="32" r="1.6" fill="#fef3c7" opacity="0.31"/><circle cx="412" cy="160" r="2.3" fill="#fef3c7" opacity="0.48"/><circle cx="396" cy="78" r="0.9" fill="#fef3c7" opacity="0.65"/><circle cx="380" cy="206" r="1.6" fill="#fef3c7" opacity="0.82"/><circle cx="364" cy="124" r="2.3" fill="#fef3c7" opacity="0.44"/><circle cx="348" cy="42" r="0.9" fill="#fef3c7" opacity="0.61"/><circle cx="332" cy="170" r="1.6" fill="#fef3c7" opacity="0.78"/>
+
+      <circle cx="400" cy="210" r="155" fill="url(#glow)"/>
+      <polygon points="400,82 432,175 530,175 452,232 482,324 400,268 318,324 348,232 270,175 368,175" fill="none" stroke="#fbbf24" stroke-width="3" opacity="0.82"/>
+      <circle cx="400" cy="210" r="56" fill="#452b5e" stroke="#fef3c7" stroke-width="2.5" opacity="0.9"/>
+      <circle cx="400" cy="210" r="18" fill="#fef3c7"/>
+      <path d="M120 372 Q400 312 680 372" fill="none" stroke="#fef3c7" stroke-width="2.5" opacity="0.4"/>
+
+  <rect x="28" y="24" width="184" height="30" rx="15" fill="#1f1629" fill-opacity="0.58" stroke="#fef3c7" stroke-opacity="0.3"/>
+  <text x="120" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#fef3c7">CAP. 8 · ESCENA 2</text>
+  <rect x="0" y="388" width="800" height="62" fill="#1f1629" fill-opacity="0.62"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#fef3c7">Construir el hábito de la constancia</text>
+</svg>

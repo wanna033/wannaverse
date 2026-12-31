@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="El viento y el sol">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a2b44"/>
+      <stop offset="100%" stop-color="#2e5273"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e09f5a" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#e09f5a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e09f5a" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#1a2b44" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="209" cy="215" r="1.6" fill="#f9ecd2" opacity="0.37"/><circle cx="236" cy="214" r="2.3" fill="#f9ecd2" opacity="0.54"/><circle cx="263" cy="213" r="0.9" fill="#f9ecd2" opacity="0.71"/><circle cx="290" cy="212" r="1.6" fill="#f9ecd2" opacity="0.33"/><circle cx="317" cy="211" r="2.3" fill="#f9ecd2" opacity="0.50"/><circle cx="344" cy="210" r="0.9" fill="#f9ecd2" opacity="0.67"/><circle cx="371" cy="209" r="1.6" fill="#f9ecd2" opacity="0.29"/><circle cx="398" cy="208" r="2.3" fill="#f9ecd2" opacity="0.46"/><circle cx="425" cy="207" r="0.9" fill="#f9ecd2" opacity="0.63"/><circle cx="452" cy="206" r="1.6" fill="#f9ecd2" opacity="0.80"/><circle cx="479" cy="205" r="2.3" fill="#f9ecd2" opacity="0.42"/><circle cx="506" cy="204" r="0.9" fill="#f9ecd2" opacity="0.59"/><circle cx="533" cy="203" r="1.6" fill="#f9ecd2" opacity="0.76"/><circle cx="560" cy="202" r="2.3" fill="#f9ecd2" opacity="0.38"/><circle cx="587" cy="201" r="0.9" fill="#f9ecd2" opacity="0.55"/><circle cx="614" cy="200" r="1.6" fill="#f9ecd2" opacity="0.72"/><circle cx="641" cy="199" r="2.3" fill="#f9ecd2" opacity="0.34"/><circle cx="668" cy="198" r="0.9" fill="#f9ecd2" opacity="0.51"/><circle cx="695" cy="197" r="1.6" fill="#f9ecd2" opacity="0.68"/><circle cx="722" cy="196" r="2.3" fill="#f9ecd2" opacity="0.30"/><circle cx="749" cy="195" r="0.9" fill="#f9ecd2" opacity="0.47"/><circle cx="776" cy="194" r="1.6" fill="#f9ecd2" opacity="0.64"/>
+
+      <circle cx="560" cy="155" r="66" fill="url(#glow)"/>
+      <circle cx="560" cy="155" r="30" fill="#f9ecd2" opacity="0.9"/>
+      <path d="M0 330 Q200 250 420 315 T800 295 L800 450 L0 450 Z" fill="#2e5273" opacity="0.82"/>
+      <path d="M0 375 Q260 320 520 365 T800 350 L800 450 L0 450 Z" fill="#1a2b44" opacity="0.95"/>
+      <g fill="#1a2b44" opacity="0.88">
+        <path d="M150 365 L180 230 L210 365 Z"/>
+        <path d="M205 375 L245 205 L285 375 Z"/>
+        <path d="M265 370 L295 250 L325 370 Z"/>
+      </g>
+      <path d="M80 410 Q380 355 720 405" fill="none" stroke="#e09f5a" stroke-width="3" opacity="0.55" stroke-dasharray="10 8"/>
+
+  <rect x="28" y="24" width="184" height="30" rx="15" fill="#1a2b44" fill-opacity="0.58" stroke="#f9ecd2" stroke-opacity="0.3"/>
+  <text x="120" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#f9ecd2">CAP. 8 · ESCENA 1</text>
+  <rect x="0" y="388" width="800" height="62" fill="#1a2b44" fill-opacity="0.62"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#f9ecd2">El viento y el sol</text>
+</svg>

@@ -22,6 +22,7 @@ if (!executablePath) throw new Error('Define CHROME_PATH con la ruta de Chrome o
     await page.locator('#app-main').waitFor({state:'visible'});
     await page.locator('[data-action="open-chapter"]').first().click();
     await page.locator('[data-action="set-reader-mode"][data-mode="guide"]').first().click();
+    await page.getByText('Mi nota personal').click();
     await page.locator('#chapter-note-input').fill('Una reflexión de prueba.');
     await page.locator('[data-action="save-chapter-note"]').click();
     await page.locator('[data-action="start-quiz"]').click();
@@ -47,32 +48,20 @@ if (!executablePath) throw new Error('Define CHROME_PATH con la ruta de Chrome o
     await page.locator('[data-action="flip-flashcard"]').click();
     await page.locator('[data-action="review-known"]').click();
     assert.ok(Object.keys(await page.evaluate(() => WannaVerseApp.snapshot().reviewSchedule)).length);
-    await page.locator('[data-tab="create"]').last().click();
-    await page.locator('#inp-title').fill('Libro de prueba');
-    await page.locator('#inp-chapter').fill('Inicio');
-    await page.locator('#inp-text').fill('Era una mañana tranquila. El sol iluminaba la plaza.');
-    await page.locator('#inp-meaning').fill('Observar el entorno.');
-    await page.locator('#create-book-form button[type="submit"]').click();
-    assert.equal(await page.evaluate(() => WannaVerseApp.snapshot().customBooks.length), 1);
+    assert.ok(Object.keys(snap.chapterReviews).length === 1, 'El examen programa un repaso del capítulo');
     await page.locator('[data-tab="library"]').last().click();
+    assert.equal(await page.locator('[data-tab="create"]').count(), 0, 'Los usuarios no pueden agregar libros');
     await page.locator('#lib-search-inp').fill('Principito');
     await page.locator('[data-action="select-book"][data-book="principito"]').click();
     assert.equal(await page.evaluate(() => getBook('principito').chapters.length), 27);
     await page.locator('[data-action="open-chapter"][data-book="principito"]').first().click();
     assert.equal(await page.locator('.wv-scene').count(), 1);
     await page.locator('[data-action="back-to-path"]').click();
+    await page.locator('[data-tab="notebook"]').last().click();
     await page.locator('[data-action="start-lightning"]').click();
     assert.equal(await page.evaluate(() => state.quiz.customQuestions.length), 4);
     await page.locator('[data-action="exit-quiz"]').click();
-    await page.locator('[data-tab="create"]').last().click();
-    await page.locator('[data-action="toggle-json-import"]').click();
-    await page.locator('#json-book').fill(JSON.stringify({title:'Libro JSON',chapters:[{
-      title:'Inicio',sentences:['Una frase.','Otra frase.'],
-      quiz:[{question:'¿Cuál?',options:['Una','Otra'],correct:0,explanation:'La primera.'}]
-    }]}));
-    await page.locator('[data-action="import-json-book"]').click();
-    assert.equal(await page.evaluate(() => WannaVerseApp.snapshot().customBooks.length), 2);
     assert.deepEqual(errors, []);
-    console.log('OK: lectura, guía, notas, examen, historial, persistencia, repaso y creación en móvil.');
+    console.log('OK: lectura, guía, notas, examen, historial, persistencia, repaso en móvil.');
   } finally { if (browser) await browser.close(); server.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

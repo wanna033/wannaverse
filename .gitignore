@@ -3,7 +3,6 @@ node_modules/
 !.env.example
 *.log
 .edit_wannaverse.py
-wannaverse-github.zip
-COORDINACION_GEMINI_CHATGPT.txt
+.merge_gemini.py
 .prepare_wannaverse.py
 .enhance_wannaverse.py

@@ -1,5 +1,5 @@
 module.exports = {
-  content: ['./index.html', './cloud.js'],
+  content: ['./index.html', './cloud.js', './catalog-v5.js', './original-books.js'],
   darkMode: 'class',
   theme: { extend: {
     fontFamily: { sans: ['Inter','system-ui','sans-serif'], serif: ['Lora','Georgia','serif'] },

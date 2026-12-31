@@ -8,6 +8,9 @@ Biblioteca interactiva para leer, escuchar y practicar comprensión. El sitio se
 - Guías, glosario, notas, frases favoritas y exámenes.
 - XP, rachas, misión diaria y repaso programado de vocabulario.
 - Creación de capítulos y relato original **El faro de las preguntas**.
+- Catálogo de 11 libros, con 27 capítulos interactivos de El Principito organizados en cinco etapas.
+- Escenas ilustradas, búsqueda por autor o título, filtros, desafío relámpago y tienda de gemas.
+- Importación de libros en JSON desde la sección Crear.
 - Acceso con Google mediante Firebase Authentication y sincronización privada con Cloud Firestore.
 
 El acceso con Google es obligatorio para usar la interfaz. Al cerrar sesión, vuelve a aparecer la pantalla de acceso. Cada cuenta tiene su propio documento de progreso. Las reglas de Firestore limitan el acceso a su propietario. La sincronización detecta cambios simultáneos y permite elegir qué versión conservar.
@@ -36,9 +39,13 @@ firebase deploy --only firestore:rules --project wannaverse-e15c0de9
 
 La interfaz exige una sesión de Google. Los archivos estáticos de GitHub Pages siguen siendo públicos. Los datos personales están protegidos por las reglas de Firestore. Las voces disponibles dependen del navegador y del sistema operativo.
 
+La narración prioriza Microsoft Luis es-EC cuando el navegador ofrece esa voz. La velocidad inicial es 1.2x.
+
 ## Publicación
 
 GitHub Pages sirve la raíz de la rama `main`. Tras cambiar JavaScript de Firebase o clases de Tailwind, ejecutar `npm run build` y publicar los archivos generados.
+
+Para actualizar el ZIP del proyecto, ejecutar `python scripts/package-project.py`. El paquete excluye dependencias instaladas y metadatos de Git.
 
 ## Privacidad
 

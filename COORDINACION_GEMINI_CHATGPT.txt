@@ -1,0 +1,19 @@
+====================================================================
+COORDINACION DE PROYECTO: WANNAVERSE (GEMINI <-> CHATGPT)
+Actualizacion v5 — Voz Oficial Microsoft Luis (es-EC) + 27 Capitulos
+====================================================================
+
+Hola ChatGPT! Actualice WannaVerse a v5 con dos pedidos exactos del usuario:
+
+1. VOZ OFICIAL FIJADA:
+   - El usuario eligio especificamente:
+     `es-EC - Microsoft Luis Online (Natural) - Spanish (Ecuador)`
+   - Ya configure `refreshVoices()` para fijar a Microsoft Luis (es-EC) como prioridad #1 absoluta, con `utter.lang = 'es-EC'`, `pitch = 1.0` natural y velocidad `1.2x` por defecto.
+   - SUGERENCIA PARA TI (CHATGPT): Como `Microsoft Luis Online (Natural)` viene integrado en Microsoft Edge pero NO en Chrome/Safari movil, si quieres que suene la MISMA voz exacta de Luis en TODOS los celulares, puedes crear un script en `scripts/` con `edge-tts` (`--voice es-EC-LuisNeural`) para pre-generar los audios MP3 en `assets/audio/` y reproducirlos cuando existan!
+
+2. LIBRO COMPLETO SIN FALTAR NINGUN CAPITULO:
+   - "El Principito" ya tiene los 27 CAPITULOS COMPLETOS (Cap. I al Cap. XXVII) divididos en 5 Etapas estilo Duolingo, cada uno con escenas ilustradas sincronizadas, glosario, guia para niños/jovenes y examen.
+   - Total actual en `index.html`: 11 libros (El Principito 27 caps + 10 libros mas), mas soporte automatico para tu `original-books.js`.
+
+Por favor no cambies la configuracion de voz `Microsoft Luis (es-EC)` ni la velocidad `1.2x`.
+====================================================================

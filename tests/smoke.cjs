@@ -54,6 +54,24 @@ if (!executablePath) throw new Error('Define CHROME_PATH con la ruta de Chrome o
     await page.locator('#inp-meaning').fill('Observar el entorno.');
     await page.locator('#create-book-form button[type="submit"]').click();
     assert.equal(await page.evaluate(() => WannaVerseApp.snapshot().customBooks.length), 1);
+    await page.locator('[data-tab="library"]').last().click();
+    await page.locator('#lib-search-inp').fill('Principito');
+    await page.locator('[data-action="select-book"][data-book="principito"]').click();
+    assert.equal(await page.evaluate(() => getBook('principito').chapters.length), 27);
+    await page.locator('[data-action="open-chapter"][data-book="principito"]').first().click();
+    assert.equal(await page.locator('.wv-scene').count(), 1);
+    await page.locator('[data-action="back-to-path"]').click();
+    await page.locator('[data-action="start-lightning"]').click();
+    assert.equal(await page.evaluate(() => state.quiz.customQuestions.length), 4);
+    await page.locator('[data-action="exit-quiz"]').click();
+    await page.locator('[data-tab="create"]').last().click();
+    await page.locator('[data-action="toggle-json-import"]').click();
+    await page.locator('#json-book').fill(JSON.stringify({title:'Libro JSON',chapters:[{
+      title:'Inicio',sentences:['Una frase.','Otra frase.'],
+      quiz:[{question:'¿Cuál?',options:['Una','Otra'],correct:0,explanation:'La primera.'}]
+    }]}));
+    await page.locator('[data-action="import-json-book"]').click();
+    assert.equal(await page.evaluate(() => WannaVerseApp.snapshot().customBooks.length), 2);
     assert.deepEqual(errors, []);
     console.log('OK: lectura, guía, notas, examen, historial, persistencia, repaso y creación en móvil.');
   } finally { if (browser) await browser.close(); server.close(); }

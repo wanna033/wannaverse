@@ -36,56 +36,73 @@
     alicia: 'Adaptación abreviada',
     esopo: 'Selección adaptada'
   };
-  const kindOf = book => KINDS[book.id] || (/^(json|custom)-/.test(book.id) ? 'Tu texto' : 'Guía breve · no es el libro');
-  const titleOf = book => book.id === 'principito' ? 'El Principito' : book.title;
+  const kindOf = book => KINDS[book.id] || (/^(json|custom)-/.test(book.id) ? 'Tu texto' : 'Guía de ideas');
+  const titleOf = book => book.id === 'principito' ? 'El Principito' : book.title.replace(/\s+\((?:Guía|Libro completo).*$/i, '');
   const principito = DEFAULT_BOOKS.find(b => b.id === 'principito');
   if (principito) principito.description = 'Resumen adaptado de los 27 capítulos, en 5 etapas. No es el texto íntegro.';
 
   // ---------- Ilustraciones (propias del capítulo o del manifiesto opcional) ----------
   const safeSrc = src => typeof src === 'string' && !src.includes('..') &&
     /^(data:image\/|assets\/[\w\/.-]+\.(svg|jpg|png|webp)$)/.test(src);
-  function manifestScenes(book, chapter) {
-    const entry = window.WannaVisualScenes?.[book.id];
-    if (!entry) return [];
-    let value = entry;
-    if (!Array.isArray(entry) && typeof entry === 'object' && !entry.src) {
-      value = entry[chapter.id] || entry.chapters?.[chapter.id] || entry.scenes || entry.cover;
-    }
-    if (!value) return [];
-    let list = (Array.isArray(value) ? value : [value])
-      .map(s => typeof s === 'string' ? { src: s.replace(/^\.\//, '') } : s)
-      .filter(s => s && safeSrc(s.src));
-    // Una lista común a todo el libro: una escena distinta por capítulo.
-    if (value === entry || value === entry.scenes) list = list.length ? [list[(chapter.number - 1) % list.length]] : [];
-    return list;
+  // Reader scenes are intentionally omitted; covers remain in the library.
+  renderScenePanel = () => '';
+
+  function chapterScenes(chapter) {
+    const book = getBook(state.selectedBookId);
+    const list = window.WannaEditorialScenes?.[book?.id]?.[chapter?.id] || [];
+    return list.filter(s => s && safeSrc(s.src));
   }
-  const scenesOf = (book, chapter) =>
-    window.WannaEditorialScenes?.[book.id]?.[chapter.id] ||
-    (chapter.illustrations?.length ? chapter.illustrations : manifestScenes(book, chapter));
-
-  // El cambio de escena durante el audio también debe contar las del manifiesto.
-  const baseSpoken = updateSpokenSentence;
-  updateSpokenSentence = (idx, chapter) =>
-    baseSpoken(idx, { ...chapter, illustrations: scenesOf(getBook(state.selectedBookId), chapter) });
-
+  function activeSceneIndex(scenes, sentenceIdx) {
+    let idx = 0;
+    scenes.forEach((sc, i) => { if (sentenceIdx >= (Number(sc.fromSentence) || 0)) idx = i; });
+    return idx;
+  }
   renderScenePanel = chapter => {
-    if (!state.showWatermark) return '';
-    const scenes = scenesOf(getBook(state.selectedBookId), chapter);
-    let scene = scenes[0];
-    scenes.forEach(s => { if (state.currentSentenceIdx >= (s.fromSentence || 0)) scene = s; });
-    if (!scene || !safeSrc(scene.src)) return '';
-    const credit = scene.creditUrl && /^https:\/\/(commons\.wikimedia\.org\/|www\.gutenberg\.org\/ebooks\/\d+$)/.test(scene.creditUrl)
-      ? `<a class="wv-art-credit" href="${esc(scene.creditUrl)}" target="_blank" rel="noopener noreferrer">${esc(scene.credit || 'Créditos de la obra')}</a>`
-      : `<span class="wv-art-credit">${esc(scene.credit || '')}</span>`;
-    return `<figure class="wv-scene wv-editorial-plate"><img src="${esc(scene.src)}" alt="" />
-      <figcaption><span>${esc(scene.caption || 'Escena ilustrada')}</span>${credit}</figcaption></figure>`;
+    const scenes = chapterScenes(chapter);
+    if (!scenes.length) return '';
+    const idx = activeSceneIndex(scenes, state.currentSentenceIdx || 0);
+    const scene = scenes[idx];
+    const creditHtml = scene.credit
+      ? (scene.creditUrl
+        ? `<a class="wv-art-credit" href="${esc(scene.creditUrl)}" target="_blank" rel="noopener noreferrer">${esc(scene.credit)}</a>`
+        : `<span class="wv-art-credit">${esc(scene.credit)}</span>`)
+      : '';
+    return `<figure id="wv-chapter-scene" class="wv-scene wv-editorial-plate" data-scene-idx="${idx}">
+      <img id="wv-scene-img" src="${esc(scene.src)}" alt="${esc(scene.caption || chapter.title)}" loading="eager" />
+      <figcaption>
+        <span><span id="wv-scene-caption">${esc(scene.caption || 'Escena ilustrada')}</span>${creditHtml ? ' · ' + creditHtml : ''}</span>
+        <span id="wv-scene-counter">${idx + 1} / ${scenes.length}</span>
+      </figcaption>
+      <div class="wv-scene-controls" role="group" aria-label="Ilustraciones del capítulo">${scenes.map((sc, i) => `<button type="button" data-action="jump-sentence" data-idx="${Number(sc.fromSentence) || 0}" aria-label="Ilustración ${i + 1} de ${scenes.length}" aria-pressed="${i === idx}">${i + 1}</button>`).join('')}</div>
+    </figure>`;
+  };
+  window.syncEditorialScene = (chapter, sentenceIdx) => {
+    const fig = document.getElementById('wv-chapter-scene');
+    if (!fig) return;
+    const scenes = chapterScenes(chapter);
+    if (!scenes.length) return;
+    const idx = activeSceneIndex(scenes, sentenceIdx);
+    if (String(idx) === fig.dataset.sceneIdx) return;
+    fig.dataset.sceneIdx = String(idx);
+    const scene = scenes[idx];
+    const img = document.getElementById('wv-scene-img');
+    if (img && safeSrc(scene.src)) { img.src = scene.src; img.alt = scene.caption || chapter.title; }
+    const cap = document.getElementById('wv-scene-caption');
+    if (cap) cap.textContent = scene.caption || 'Escena ilustrada';
+    const ctr = document.getElementById('wv-scene-counter');
+    if (ctr) ctr.textContent = `${idx + 1} / ${scenes.length}`;
+    const creditEl = fig.querySelector('.wv-art-credit');
+    if (creditEl && scene.credit) {
+      creditEl.textContent = scene.credit;
+      if (creditEl.tagName === 'A' && scene.creditUrl) creditEl.href = scene.creditUrl;
+    }
+    fig.querySelectorAll('.wv-scene-controls button').forEach((btn, i) => btn.setAttribute('aria-pressed', String(i === idx)));
   };
 
   function coverOf(book) {
-    const src = window.WannaEditorialScenes?.[book.id]?.[book.chapters[0].id]?.[0]?.src ||
-      book.cover || manifestScenes(book, book.chapters[0])[0]?.src;
+    const src = window.WannaBookCovers?.[book.id]?.src || window.WannaLibraryCovers?.[book.id] || book.cover;
     return src && safeSrc(src)
-      ? `<img class="wv-cover" src="${esc(src)}" alt="" />`
+      ? `<img class="wv-cover" src="${esc(src)}" alt="Portada de ${esc(titleOf(book))}" />`
       : `<span class="wv-cover" aria-hidden="true">${esc(book.emoji || '📘')}</span>`;
   }
   const progressOf = book => {
@@ -205,7 +222,6 @@
         <button type="button" class="wv-btn is-secondary is-inline" data-action="font-dec" aria-label="Reducir letra">A−</button>
         <button type="button" class="wv-btn is-secondary is-inline" data-action="font-inc" aria-label="Aumentar letra">A+</button>
         <button type="button" class="wv-btn is-secondary is-inline" data-action="toggle-serif" aria-pressed="${state.serifFont}">Letra de libro</button>
-        <button type="button" class="wv-btn is-secondary is-inline" data-action="toggle-watermark" aria-pressed="${state.showWatermark}">Ilustraciones</button>
       </div>
       ${renderHeadphoneStudioPanel()}
     </div>`;
@@ -220,12 +236,12 @@
     const sentences = chapter.sentences.map((s, idx) => {
       const active = idx === state.currentSentenceIdx && state.isPlaying;
       const text = decorateGlossary(s, chapter.glossary).replace(/<span class="glossary-word/g, '<span tabindex="0" role="button" class="glossary-word');
-      return `<div id="sentence-${idx}" class="wv-sentence ${active ? 'sentence-active' : ''}">
+      return `${idx === chapter.companionStart ? '<h2 class="wv-companion-title">Pausa para comprender</h2>' : ''}<div id="sentence-${idx}" class="wv-sentence ${active ? 'sentence-active' : ''}">
         <p data-action="jump-sentence" data-idx="${idx}" tabindex="0" class="${state.serifFont ? 'font-serif' : 'font-sans'}" style="font-size:${state.fontSize}px">${text}</p>
         <button type="button" class="wv-save" data-action="toggle-quote" data-idx="${idx}" aria-label="Guardar frase" aria-pressed="${saved.has(s)}"><i data-lucide="bookmark" class="w-3.5 h-3.5"></i></button>
       </div>`;
     }).join('');
-    return `<section class="wv-card">
+    return `<section class="wv-card wv-reader-player">
         <div class="wv-player">
           <button type="button" class="wv-play" data-action="toggle-play" aria-label="${state.isPlaying ? 'Pausar' : 'Escuchar'}"><i data-lucide="${state.isPlaying ? 'pause' : 'play'}" class="w-5 h-5"></i></button>
           <div style="flex:1;min-width:0">
@@ -239,14 +255,15 @@
         ${settingsPanel()}
       </section>
       <article>${renderScenePanel(chapter)}${sentences}</article>
-      <button type="button" class="wv-btn" data-action="set-reader-mode" data-mode="guide">Entender el capítulo</button>`;
+      <button type="button" class="wv-btn" data-action="set-reader-mode" data-mode="guide">Entender y escuchar</button>
+      <button type="button" class="wv-btn is-secondary" data-action="continue-reading">Siguiente capítulo</button>`;
   }
 
   function guideSection(chapter) {
     const guide = chapter.guide[state.ageMode] || chapter.guide.kids;
     const note = state.chapterNotes[chapter.id] || '';
     const blocks = [['De qué trata', guide.summary], ['Qué significa', guide.meaning], ['Personajes e ideas', guide.characters]];
-    return `<section class="wv-card">
+    return `<section class="wv-card wv-reader-player">
         <div class="wv-player">
           <button type="button" class="wv-play" data-action="toggle-play-guide" aria-label="${state.isPlayingGuide ? 'Pausar explicación' : 'Escuchar explicación'}"><i data-lucide="${state.isPlayingGuide ? 'pause' : 'volume-2'}" class="w-5 h-5"></i></button>
           <div style="flex:1"><strong>Explicación</strong><div class="wv-muted">Léela o escúchala</div></div>
@@ -265,7 +282,8 @@
         <textarea id="chapter-note-input" class="wv-field" rows="3">${esc(note)}</textarea>
         <button type="button" class="wv-link" data-action="save-chapter-note">Guardar nota</button>
       </details>
-      <button type="button" class="wv-btn" data-action="start-quiz">Comprobar lo que entendí</button>`;
+      <button type="button" class="wv-btn" data-action="continue-reading">Siguiente capítulo</button>
+      <button type="button" class="wv-btn is-secondary" data-action="start-quiz">Practicar con preguntas</button>`;
   }
 
   renderReaderView = () => {
@@ -278,7 +296,7 @@
       <ol class="wv-steps"><li ${guideMode ? '' : 'aria-current="step"'}>1. Leer</li><li ${guideMode ? 'aria-current="step"' : ''}>2. Entender</li><li>3. Practicar</li></ol>
       <div class="wv-tabs" role="group" aria-label="Modo">
         <button type="button" data-action="set-reader-mode" data-mode="read" aria-pressed="${!guideMode}">Texto</button>
-        <button type="button" data-action="set-reader-mode" data-mode="guide" aria-pressed="${guideMode}">Significado</button>
+        <button type="button" data-action="set-reader-mode" data-mode="guide" aria-pressed="${guideMode}">Entender y escuchar</button>
       </div>
       ${guideMode ? guideSection(chapter) : readingSection(book, chapter)}
     </div>`;

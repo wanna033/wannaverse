@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="es" class="dark wv-authenticated">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a1728" />
+  <meta name="description" content="WannaVerse reúne lecturas narradas, explicaciones y herramientas de comprensión para aprender a tu ritmo." />
+  <link rel="canonical" href="https://wanna033.github.io/wannaverse/" />
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:site_name" content="WannaVerse" />
+  <meta property="og:title" content="WannaVerse — Lee, escucha y comprende" />
+  <meta property="og:description" content="Explora una biblioteca de lecturas narradas y explicaciones para aprender a tu ritmo." />
+  <meta property="og:url" content="https://wanna033.github.io/wannaverse/" />
+  <meta property="og:image" content="https://wanna033.github.io/wannaverse/assets/share-card-v2.jpg" />
+  <meta property="og:image:secure_url" content="https://wanna033.github.io/wannaverse/assets/share-card-v2.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="WannaVerse, biblioteca de lectura y audio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="polish.css" />
+  <style>
+    html:not(.wv-authenticated) body > :not(#auth-gate):not(script){display:none!important}
+    html.wv-authenticated #auth-gate{display:none!important}
+  </style>
+  <title>WannaVerse (Sin WiFi) — Escucha, entiende y domina cada libro</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="redesign.css" />
+  <link rel="stylesheet" href="experience.css" />
+  <script src="assets/lucide.min.js"></script>
+  <script src="assets/confetti.js"></script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Inter', system-ui, sans-serif; overscroll-behavior-y: none; }
+    .btn-3d { transition: transform 0.08s ease, box-shadow 0.08s ease; }
+    .btn-3d:active:not(:disabled) { transform: translateY(3px); }
+    .sentence-active {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.24), rgba(245, 158, 11, 0.16));
+      border-left: 3px solid #10B981;
+      padding-left: 0.75rem;
+      border-radius: 0.65rem;
+      transition: all 0.28s ease;
+    }
+    .guide-section-active {
+      border-color: #10B981 !important;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .glossary-word {
+      border-bottom: 2px dotted #F59E0B;
+      cursor: pointer;
+      font-weight: 600;
+      padding: 0 2px;
+      border-radius: 4px;
+      transition: background 0.15s ease;
+    }
+    .glossary-word:hover { background: rgba(245, 158, 11, 0.22); }
+    .book-cover-shadow {
+      box-shadow: -4px 6px 18px rgba(0,0,0,0.45), inset 3px 0 6px rgba(255,255,255,0.22);
+    }
+    .watermark-bg {
+      pointer-events: none;
+      user-select: none;
+      mask-image: radial-gradient(ellipse at center, black 45%, transparent 95%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 95%);
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      50% { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
+    }
+    .node-pulse { animation: pulseGlow 2.2s infinite; }
+    @keyframes soundBar {
+      0%, 100% { height: 5px; }
+      50% { height: 17px; }
+    }
+    .wave-bar {
+      width: 3px;
+      border-radius: 999px;
+      background: #10B981;
+      animation: soundBar 0.85s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.18s; background: #F59E0B; }
+    .wave-bar:nth-child(3) { animation-delay: 0.34s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.5s; background: #34D399; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-wanna-bg dark:text-slate-100 min-h-screen flex flex-col">
+  <section id="auth-gate" aria-labelledby="auth-title">
+    <div class="wv-gate-layout">
+      <div class="wv-gate-intro">
+        <div class="wv-gate-brand"><img src="assets/mark.svg" alt="" width="44" height="44" /><span>WannaVerse</span></div>
+        <div class="wv-gate-story">
+          <div class="wv-gate-eyebrow"><span></span> Biblioteca de lectura y audio</div>
+          <h1>Lee, comprende y recuerda.</h1>
+          <p>Un capítulo a la vez: léelo o escúchalo, entiende lo que significa y repásalo cuando toca.</p>
+        </div>
+      </div>
+      <div class="wv-gate-card">
+      <div class="wv-kicker">Tu cuenta</div>
+      <h2 id="auth-title">Bienvenido a WannaVerse</h2>
+      <p>Inicia sesión con Google para recuperar tu biblioteca y guardar tu progreso.</p>
+      <button type="button" class="wv-google-button" data-cloud="login" disabled>
+        <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.7-.4-4H24v7.6h11c-.5 2.5-2 4.6-4.2 6v5h6.7c3.9-3.6 6.1-8.7 6.1-14.6z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.7-5c-1.8 1.2-4.1 1.9-6.8 1.9-5.3 0-9.8-3.6-11.4-8.5h-6.9v5.3C9.1 39.5 16 44 24 44z"/><path fill="#FBBC05" d="M12.6 27.5a12 12 0 0 1 0-7v-5.3H5.7a20 20 0 0 0 0 17.6l6.9-5.3z"/><path fill="#EA4335" d="M24 12c3 0 5.6 1 7.7 3l5.8-5.8C34 5.9 29.5 4 24 4 16 4 9.1 8.5 5.7 15.2l6.9 5.3C14.2 15.6 18.7 12 24 12z"/></svg>
+        Continuar con Google
+      </button>
+      <button type="button" class="wv-small" data-cloud="retry" id="gate-retry" hidden>Reintentar</button>
+      <button type="button" class="wv-small" data-cloud="logout" id="gate-logout" hidden>Cerrar sesión</button>
+      <a id="gate-web-link" class="wv-gate-link" href="https://wanna033.github.io/wannaverse/" target="_blank" rel="noopener noreferrer" hidden>Abrir WannaVerse en la web</a>
+      <p id="gate-browser-hint" hidden>Si Google no abre desde esta aplicación, usa el menú para abrir el enlace en Chrome o Safari.</p>
+      <p id="gate-status" role="status" aria-live="polite">Comprobando sesión…</p>
+      <noscript>Activa JavaScript para iniciar sesión.</noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-wanna-bg/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-2xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
+      <button type="button" data-action="nav" data-tab="path" class="flex items-center gap-2.5 text-left group">
+        <img src="assets/mark.svg" alt="Logo WannaVerse" class="w-10 h-10 rounded-xl shadow-md group-hover:scale-105 transition-transform" />
+        <div>
+          <div class="font-extrabold text-base sm:text-lg tracking-tight leading-none flex items-center gap-0.5">
+            <span class="text-emerald-500">Wanna</span><span>Verse</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-tight mt-0.5">Lee, escucha y entiende</p>
+        </div>
+      </button>
+
+      <span id="stat-streak" hidden></span><span id="stat-xp" hidden></span><span id="stat-gems" hidden></span>
+      <details class="wv-menu">
+        <summary>Ajustes</summary>
+        <div>
+          <button type="button" data-action="toggle-theme" id="btn-theme">Cambiar tema</button>
+          <button type="button" data-action="toggle-sound" id="btn-sound">Sonidos de efectos</button>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="app-main" class="flex-1 max-w-2xl w-full mx-auto px-4 pt-4 pb-28">
+    <!-- Dynamic View Rendered Here -->
+  </main>
+
+  <!-- Bottom Mobile Navigation (5 Tabs) -->
+  <nav id="bottom-nav" class="fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-wanna-card/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-2xl mx-auto px-1.5 h-16 flex items-stretch justify-around gap-1">
+      <button type="button" data-action="nav" data-tab="path" class="nav-btn flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition">
+        <i data-lucide="map" class="w-5 h-5"></i>
+        <span>Inicio</span>
+      </button>
+      <button type="button" data-action="nav" data-tab="library" class="nav-btn flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition">
+        <i data-lucide="book-open" class="w-5 h-5"></i>
+        <span>Biblioteca</span>
+      </button>
+      <button type="button" data-action="nav" data-tab="notebook" class="nav-btn flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition">
+        <i data-lucide="bookmark" class="w-5 h-5"></i>
+        <span>Repaso</span>
+      </button>
+      <button type="button" data-action="nav" data-tab="profile" class="nav-btn flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition">
+        <i data-lucide="award" class="w-5 h-5"></i>
+        <span>Perfil</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Glossary Popover Modal (with Audio Pronunciation & Explanation) -->
+  <div id="glossary-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-wanna-card border border-slate-200 dark:border-slate-700 rounded-3xl max-w-md w-full p-5 shadow-2xl transform transition-all">
+      <div class="flex items-start justify-between gap-3 mb-2">
+        <div class="flex items-center gap-2">
+          <span class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-500 flex items-center justify-center font-bold text-lg">💡</span>
+          <div>
+            <h3 id="glossary-title" class="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">Palabra</h3>
+            <span class="text-[11px] font-semibold text-slate-400">Glosario WannaVerse</span>
+          </div>
+        </div>
+        <button type="button" data-action="close-glossary" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p id="glossary-meaning" class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed mb-3"></p>
+      <div class="bg-slate-100 dark:bg-slate-800/80 rounded-2xl p-3 text-xs text-slate-600 dark:text-slate-300 mb-4">
+        <span class="font-bold text-emerald-600 dark:text-emerald-400">En la vida real: </span>
+        <span id="glossary-example"></span>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" data-action="speak-glossary" class="btn-3d flex-1 py-2.5 px-3 rounded-2xl bg-indigo-500 hover:bg-indigo-600 border-b-4 border-indigo-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
+          <i data-lucide="volume-2" class="w-4 h-4"></i>
+          <span>Escuchar significado</span>
+        </button>
+        <button type="button" data-action="close-glossary" class="btn-3d flex-1 py-2.5 px-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 border-b-4 border-emerald-700 text-white font-bold text-xs sm:text-sm">
+          ¡Entendido!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-xl border border-white/10 text-center max-w-[90vw]"></div>
+
+  <script src="catalog-v5.js"></script>
+  <script src="content/alicia.js"></script>
+  <script src="content/esopo.js"></script>
+  <script src="content/inspira-negocios.js"></script>
+  <script src="content/inspira-mente.js"></script>
+  <script src="content/inspira-negocios-ext.js"></script>
+  <script src="content/inspira-mente-ext.js"></script>
+  <script src="content/habitos-atomicos.js"></script>
+  <script src="content/monje-ferrari.js"></script>
+  <script src="content/padre-rico.js"></script>
+  <script src="content/ganar-amigos.js"></script>
+  <script src="content/hombre-sentido.js"></script>
+  <script src="content/el-alquimista.js"></script>
+  <script src="content/piense-rico.js"></script>
+  <script src="content/siete-habitos.js"></script>
+  <script src="original-books.js"></script>
+  <script src="content/reading-companion.js"></script>
+  <script src="assets/narration/manifest.js"></script>
+  <script src="narration.js"></script>
+  <script>
+    // =========================================================================
+    // 1. BOOK CATALOG (With Classic Book Cover Illustrations)
+    // =========================================================================
+    const DEFAULT_BOOKS = window.WannaVerseCatalog || [];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'wannaverse_state_v2';
+    let activeStorageKey = STORAGE_KEY;
+
+    let state = {
+      tab: 'path', // 'path' | 'library' | 'notebook' | 'create' | 'profile' | 'reader' | 'quiz'
+      libraryCategory: 'all',
+      librarySearch: '',
+      showJsonImport: false,
+      gems: 50,
+      streakShields: 0,
+      extraHeartReady: false,
+      notebookSubTab: 'quotes', // 'quotes' | 'notes' | 'flashcards'
+      selectedBookId: 'faro-preguntas',
+      activeChapterId: null,
+      readerMode: 'read', // 'read' | 'guide'
+      ageMode: 'kids', // 'kids' | 'teens'
+      theme: 'dark',
+      soundEnabled: true,
+      xp: 0,
+      streak: 0,
+      completedChapters: [],
+      perfectQuizzes: 0,
+      wordsExplored: [],
+      dailyRewardClaimed: false,
+      rewardDay: '',
+      activityDays: [],
+      history: [],
+      reviewSchedule: {},
+      quizRewards: {},
+      readingPositions: {},
+      customBooks: [],
+      savedQuotes: [], // { id, bookTitle, chapterTitle, text }
+      chapterNotes: {}, // { [chapterId]: string }
+      // Reader visual preferences
+      fontSize: 16, // 14, 16, 18, 20
+      serifFont: true,
+      showWatermark: true,
+      showAudioSettings: false,
+      // Headphone-first audio state
+      isPlaying: false,
+      isPlayingGuide: false,
+      guideSectionIdx: -1, // 0: summary, 1: meaning, 2: characters
+      currentSentenceIdx: 0,
+      calmMode: false,
+      speechRate: 1.2,
+      selectedVoiceURI: '',
+      voiceChosen: false,
+      ambientType: 'none', // 'none' | 'rain' | 'night' | 'ocean'
+      ambientVolume: 0.18,
+      sleepTimerMin: 0,
+      sleepEndTime: 0,
+      // Flashcards UI
+      flashcardIdx: 0,
+      flashcardFlipped: false,
+      // Glossary active item
+      activeGlossary: null,
+      // Quiz runtime state
+      quiz: null
+    };
+
+    const initialState = structuredClone(state);
+    let fallbackTimer = null;
+    let sleepInterval = null;
+    let audioCtx = null;
+    let ambientNodes = null;
+    let availableVoices = [];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(activeStorageKey) || (activeStorageKey === STORAGE_KEY && localStorage.getItem('wannaverse_state_v1'));
+        if (raw) {
+          const p = JSON.parse(raw);
+          state.xp = Number(p.xp) || 0;
+          state.gems = Number.isFinite(p.gems) ? Math.max(0, p.gems) : 50;
+          state.streakShields = Number(p.streakShields) || 0;
+          state.extraHeartReady = Boolean(p.extraHeartReady);
+          state.streak = Number(p.streak) || 1;
+          state.completedChapters = Array.isArray(p.completedChapters) ? p.completedChapters : [];
+          state.perfectQuizzes = Number(p.perfectQuizzes) || 0;
+          state.wordsExplored = Array.isArray(p.wordsExplored) ? p.wordsExplored : [];
+          state.rewardDay = typeof p.rewardDay === 'string' ? p.rewardDay : '';
+          state.dailyRewardClaimed = state.rewardDay === dayKey();
+          state.activityDays = Array.isArray(p.activityDays) ? p.activityDays.filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)) : [];
+          state.reviewSchedule = p.reviewSchedule && typeof p.reviewSchedule === 'object' ? p.reviewSchedule : {};
+          state.quizRewards = p.quizRewards && typeof p.quizRewards === 'object' ? p.quizRewards : {};
+          state.readingPositions = p.readingPositions && typeof p.readingPositions === 'object' ? p.readingPositions : {};
+          state.history = Array.isArray(p.history) ? p.history.slice(0, 100) : [];
+          state.streak = currentStreak(state.activityDays);
+          state.activeChapterId = p.activeChapterId || null;
+          state.customBooks = Array.isArray(p.customBooks) ? p.customBooks : [];
+          state.savedQuotes = Array.isArray(p.savedQuotes) ? p.savedQuotes : [];
+          state.chapterNotes = p.chapterNotes && typeof p.chapterNotes === 'object' ? p.chapterNotes : {};
+          state.selectedBookId = p.selectedBookId || 'faro-preguntas';
+          state.theme = p.theme === 'light' ? 'light' : 'dark';
+          state.soundEnabled = p.soundEnabled !== false;
+          state.ageMode = p.ageMode === 'teens' ? 'teens' : 'kids';
+          state.fontSize = Number(p.fontSize) || 16;
+          state.serifFont = p.serifFont !== false;
+          state.showWatermark = p.showWatermark !== false;
+          state.calmMode = p.audioV5 ? Boolean(p.calmMode) : false;
+          state.speechRate = p.audioV5 ? (Number(p.speechRate) || 1.2) : 1.2;
+          state.selectedVoiceURI = p.audioV5 ? (p.selectedVoiceURI || '') : '';
+          state.voiceChosen = Boolean(p.audioV5 && p.voiceChosen);
+        }
+      } catch (e) {}
+      applyTheme();
+    }
+
+    function getSnapshot() {
+      return {
+          xp: state.xp,
+          gems: state.gems,
+          streakShields: state.streakShields,
+          extraHeartReady: state.extraHeartReady,
+          streak: state.streak,
+          completedChapters: state.completedChapters,
+          perfectQuizzes: state.perfectQuizzes,
+          wordsExplored: state.wordsExplored,
+          dailyRewardClaimed: state.dailyRewardClaimed,
+          rewardDay: state.rewardDay,
+          activityDays: state.activityDays,
+          history: state.history,
+          reviewSchedule: state.reviewSchedule,
+          quizRewards: state.quizRewards,
+          readingPositions: state.readingPositions,
+          activeChapterId: state.activeChapterId,
+          customBooks: state.customBooks,
+          savedQuotes: state.savedQuotes,
+          chapterNotes: state.chapterNotes,
+          selectedBookId: state.selectedBookId,
+          theme: state.theme,
+          soundEnabled: state.soundEnabled,
+          ageMode: state.ageMode,
+          fontSize: state.fontSize,
+          serifFont: state.serifFont,
+          showWatermark: state.showWatermark,
+          audioV5: true,
+          calmMode: state.calmMode,
+          speechRate: state.speechRate,
+          selectedVoiceURI: state.selectedVoiceURI,
+          voiceChosen: state.voiceChosen
+      };
+    }
+    function saveState() {
+      try { localStorage.setItem(activeStorageKey, JSON.stringify(getSnapshot())); }
+      catch (e) { showToast('No se pudo guardar en este dispositivo.'); }
+      window.WannaCloud?.queue();
+    }
+    function dayKey(date = new Date()) {
+      return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+    }
+    function currentStreak(days) {
+      const set = new Set(days);
+      const date = new Date();
+      if (!set.has(dayKey(date))) date.setDate(date.getDate()-1);
+      let count = 0;
+      while (set.has(dayKey(date)) && count < 36500) { count++; date.setDate(date.getDate()-1); }
+      return count;
+    }
+    function recordActivity(kind, book, chapter) {
+      const today = dayKey();
+      if (!state.activityDays.includes(today) && state.streakShields > 0 && state.activityDays.length) {
+        const known = new Set(state.activityDays);
+        const cursor = new Date();
+        const missing = [];
+        cursor.setDate(cursor.getDate() - 1);
+        while (!known.has(dayKey(cursor)) && missing.length <= state.streakShields && missing.length < 3660) {
+          missing.push(dayKey(cursor)); cursor.setDate(cursor.getDate() - 1);
+        }
+        if (known.has(dayKey(cursor)) && missing.length <= state.streakShields) {
+          state.streakShields -= missing.length;
+          state.activityDays.push(...missing);
+        }
+      }
+      if (!state.activityDays.includes(today)) state.activityDays.push(today);
+      state.streak = currentStreak(state.activityDays);
+      if (kind && book && chapter) {
+        const entry = { kind, bookId: book.id, chapterId: chapter.id, bookTitle: book.title, chapterTitle: chapter.title, at: new Date().toISOString() };
+        const last = state.history[0];
+        if (!(last && last.kind === kind && last.chapterId === chapter.id && last.at && dayKey(new Date(last.at)) === today)) {
+          state.history.unshift(entry);
+          state.history = state.history.slice(0, 100);
+        }
+      }
+    }
+    function switchStorage(key, snapshot) {
+      const previousTab = state.tab;
+      stopAllSpeech(); stopAmbientSound();
+      activeStorageKey = key;
+      if (snapshot !== undefined) localStorage.setItem(key, JSON.stringify(snapshot));
+      Object.assign(state, structuredClone(initialState));
+      loadState();
+      state.tab = previousTab === 'profile' ? 'profile' : 'path';
+      render();
+    }
+    window.WannaVerseApp = { snapshot: getSnapshot, switchStorage, guestKey: STORAGE_KEY,
+      refreshProfile() { if (state.tab === 'profile') render(); } };
+
+    function getAllBooks() { return [...(window.WannaOriginalBooks || []), ...DEFAULT_BOOKS, ...state.customBooks]; }
+    function getBook(bookId) { return getAllBooks().find(b => b.id === bookId) || DEFAULT_BOOKS[0]; }
+    function getChapter(bookId, chapterId) {
+      const book = getBook(bookId);
+      return book.chapters.find(c => c.id === chapterId) || book.chapters[0];
+    }
+    function isChapterUnlocked(book, idx) {
+      return idx >= 0 && idx < book.chapters.length;
+    }
+    function reviewKey(card) { return JSON.stringify([card.bookTitle, card.word]); }
+    function getReviewCards() {
+      return getAllFlashcards().sort((a,b) =>
+        (state.reviewSchedule[reviewKey(a)]?.due || 0) - (state.reviewSchedule[reviewKey(b)]?.due || 0));
+    }
+    function shuffleIndices(length) {
+      const values = Array.from({length}, (_,i) => i);
+      for (let i=values.length-1; i>0; i--) {
+        const j = Math.floor(Math.random()*(i+1));
+        [values[i], values[j]] = [values[j], values[i]];
+      }
+      return values;
+    }
+    function getLevelInfo(xp) {
+      if (xp < 100) return { level: 1, title: 'Lector Curioso', next: 100, prev: 0 };
+      if (xp < 250) return { level: 2, title: 'Explorador de Historias', next: 250, prev: 100 };
+      if (xp < 450) return { level: 3, title: 'Guardián de Libros', next: 450, prev: 250 };
+      return { level: 4, title: 'Maestro del WannaVerse', next: 1000, prev: 450 };
+    }
+    function getAllFlashcards() {
+      const cards = [];
+      getAllBooks().forEach(book => {
+        book.chapters.forEach(ch => {
+          if (ch.glossary) {
+            Object.entries(ch.glossary).forEach(([word, info]) => {
+              cards.push({ word, meaning: info.meaning, example: info.example, bookTitle: book.title });
+            });
+          }
+        });
+      });
+      return cards;
+    }
+
+    // =========================================================================
+    // 3. HEADPHONE-OPTIMIZED AUDIO ENGINE (Calm Neural Voice + Ambient Sounds)
+    // =========================================================================
+    function refreshVoices() {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        const all = window.speechSynthesis.getVoices() || [];
+        const esVoices = all.filter(v => v.lang && v.lang.toLowerCase().startsWith('es'));
+        // Rank voices: prioritize Natural / Online / Google / Neural / Enhanced / Latin American & soft voices
+        const scoreVoice = (v) => {
+          const n = (v.name + ' ' + v.lang).toLowerCase();
+          let score = 0;
+          if (n.includes('luis') && (n.includes('es-ec') || n.includes('ecuador'))) score += 2000;
+          if (n.includes('microsoft luis')) score += 1500;
+          if (n.includes('luis') && n.includes('natural')) score += 1200;
+          if (n.includes('natural') || n.includes('neural')) score += 50;
+          if (n.includes('online') || n.includes('google')) score += 35;
+          if (n.includes('enhanced') || n.includes('premium')) score += 30;
+          if (n.includes('dalia') || n.includes('elena') || n.includes('salome') || n.includes('paulina') || n.includes('sabina') || n.includes('monica') || n.includes('alvaro')) score += 20;
+          if (n.includes('es-co') || n.includes('es-mx') || n.includes('es-us') || n.includes('es-419')) score += 12;
+          if (n.includes('es-es')) score += 8;
+          return score;
+        };
+        availableVoices = esVoices.sort((a, b) => scoreVoice(b) - scoreVoice(a));
+        if (!state.voiceChosen && availableVoices.length > 0) {
+          state.selectedVoiceURI = availableVoices[0].voiceURI;
+        }
+      } catch (e) {}
+    }
+
+    if ('speechSynthesis' in window) {
+      refreshVoices();
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+
+    function getBestVoice() {
+      if (!availableVoices.length) refreshVoices();
+      if (state.selectedVoiceURI) {
+        const match = availableVoices.find(v => v.voiceURI === state.selectedVoiceURI);
+        if (match) return match;
+      }
+      return availableVoices[0] || null;
+    }
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function stopAmbientSound() {
+      if (ambientNodes) {
+        try {
+          if (ambientNodes.source) ambientNodes.source.stop();
+          if (ambientNodes.lfo) ambientNodes.lfo.stop();
+          if (ambientNodes.gain) ambientNodes.gain.disconnect();
+        } catch (e) {}
+        ambientNodes = null;
+      }
+    }
+
+    function startAmbientSound(type) {
+      stopAmbientSound();
+      if (type === 'none') return;
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+
+      try {
+        // Generate smooth brown/pink noise buffer for headphone comfort
+        const bufferSize = ctx.sampleRate * 3;
+        const buffer = ctx.createBuffer(2, bufferSize, ctx.sampleRate);
+        for (let ch = 0; ch < 2; ch++) {
+          const out = buffer.getChannelData(ch);
+          let lastOut = 0.0;
+          for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            out[i] = (lastOut + (0.02 * white)) / 1.02;
+            lastOut = out[i];
+            out[i] *= 2.8;
+          }
+        }
+        const source = ctx.createBufferSource();
+        source.buffer = buffer;
+        source.loop = true;
+
+        const filter = ctx.createBiquadFilter();
+        const masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(ambientGain(state.ambientVolume), ctx.currentTime);
+
+        let lfo = null;
+        if (type === 'rain') {
+          filter.type = 'bandpass';
+          filter.frequency.value = 650;
+          filter.Q.value = 0.7;
+        } else if (type === 'night') {
+          filter.type = 'lowpass';
+          filter.frequency.value = 260;
+        } else if (type === 'ocean') {
+          filter.type = 'lowpass';
+          filter.frequency.value = 420;
+          lfo = ctx.createOscillator();
+          const lfoGain = ctx.createGain();
+          lfo.frequency.value = 0.12;
+          lfoGain.gain.value = 220;
+          lfo.connect(lfoGain);
+          lfoGain.connect(filter.frequency);
+          lfo.start();
+        }
+
+        source.connect(filter);
+        filter.connect(masterGain);
+        masterGain.connect(ctx.destination);
+        source.start();
+        ambientNodes = { source, filter, gain: masterGain, lfo };
+      } catch (e) {}
+    }
+
+    function ambientGain(val) {
+      return val * ((state.isPlaying || state.isPlayingGuide) ? 0.07 : 0.2);
+    }
+    function updateAmbientVolume(val) {
+      state.ambientVolume = val;
+      if (ambientNodes && ambientNodes.gain && audioCtx) {
+        ambientNodes.gain.gain.setTargetAtTime(ambientGain(val), audioCtx.currentTime, 0.15);
+      }
+    }
+
+    function playTone(type) {
+      if (!state.soundEnabled) return;
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now); osc.stop(now + 0.28);
+        } else if (type === 'wrong') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(175, now + 0.1);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now); osc.stop(now + 0.24);
+        } else if (type === 'win') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.1);
+          osc.frequency.setValueAtTime(783.99, now + 0.2);
+          osc.frequency.setValueAtTime(1046.5, now + 0.3);
+          gain.gain.setValueAtTime(0.13, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+          osc.start(now); osc.stop(now + 0.55);
+        } else if (type === 'tap') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          gain.gain.setValueAtTime(0.04, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.start(now); osc.stop(now + 0.05);
+        }
+      } catch (e) {}
+    }
+
+    const narrationPlayer = new window.WannaNarrationPlayer();
+    let speechGeneration = 0;
+
+    function cancelNativeSpeech() {
+      speechGeneration++;
+      if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch {}
+    }
+    function stopAllSpeech() {
+      narrationPlayer.stop();
+      cancelNativeSpeech();
+      state.isPlaying = false;
+      state.isPlayingGuide = false;
+      state.guideSectionIdx = -1;
+      updateAmbientVolume(state.ambientVolume);
+    }
+    function pausePlayback() {
+      narrationPlayer.pause();
+      cancelNativeSpeech();
+      state.isPlaying = false;
+      state.isPlayingGuide = false;
+      updateAmbientVolume(state.ambientVolume);
+      renderReaderControlsAndText();
+    }
+    // Native speech is used for personal texts and when a recording cannot load.
+    function speakTextSegment(text, onDone) {
+      cancelNativeSpeech();
+      const token = speechGeneration;
+      const fail = () => {
+        if (token !== speechGeneration) return;
+        cancelNativeSpeech();
+        state.isPlaying = false; state.isPlayingGuide = false;
+        updateAmbientVolume(state.ambientVolume);
+        if (state.tab === 'reader') renderReaderControlsAndText();
+        showToast('No se pudo reproducir la voz. Revisa el audio del navegador e inténtalo de nuevo.');
+      };
+      try {
+        if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') { fail(); return; }
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'es-EC';
+        utter.rate = state.calmMode ? Math.min(state.speechRate, 0.95) : state.speechRate;
+        utter.pitch = 1;
+        const voice = getBestVoice();
+        if (voice) utter.voice = voice;
+        utter.onstart = () => {
+          if (token !== speechGeneration) return;
+          clearTimeout(fallbackTimer);
+          fallbackTimer = setTimeout(fail, Math.min(180000, Math.max(30000, text.length * 300)));
+        };
+        utter.onend = () => {
+          if (token !== speechGeneration) return;
+          clearTimeout(fallbackTimer); fallbackTimer = null;
+          onDone();
+        };
+        utter.onerror = fail;
+        fallbackTimer = setTimeout(fail, 12000);
+        window.speechSynthesis.speak(utter);
+      } catch { fail(); }
+    }
+    function updateSpokenSentence(idx, chapter) {
+      const previous = state.currentSentenceIdx;
+      state.currentSentenceIdx = idx;
+      state.readingPositions[chapter.id] = idx;
+      saveState();
+      {
+        const old = document.getElementById('sentence-' + previous);
+        const active = document.getElementById('sentence-' + idx);
+        if (old && old !== active) {
+          old.classList.remove('sentence-active', 'font-semibold', 'text-slate-900', 'dark:text-white');
+          old.classList.add('text-slate-800', 'dark:text-slate-200');
+        }
+        if (active) {
+          active.classList.remove('text-slate-800', 'dark:text-slate-200');
+          active.classList.add('sentence-active', 'font-semibold', 'text-slate-900', 'dark:text-white');
+        }
+        const position = document.getElementById('reader-position');
+        if (position) position.textContent = 'Frase ' + (idx + 1) + ' de ' + chapter.sentences.length;
+        const progress = document.getElementById('reader-progress');
+        if (progress) progress.value = idx;
+        if (typeof window.syncEditorialScene === 'function') window.syncEditorialScene(chapter, idx);
+      }
+      const active = document.getElementById('sentence-' + idx);
+      if (active) {
+        const rect = active.getBoundingClientRect();
+        if (rect.top < 190 || rect.bottom > window.innerHeight - 85)
+          active.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'center'});
+      }
+    }
+    function finishReading() {
+      stopAllSpeech();
+      state.currentSentenceIdx = 0;
+      const chapter = getChapter(state.selectedBookId, state.activeChapterId);
+      if (chapter) state.readingPositions[chapter.id] = 0;
+      saveState(); renderReaderControlsAndText();
+      showToast('¡Capítulo escuchado! Puedes explorar la explicación o el examen.');
+    }
+    function speakSentenceAt(idx, seek = false) {
+      const chapter = getChapter(state.selectedBookId, state.activeChapterId);
+      if (!chapter || idx >= chapter.sentences.length) { finishReading(); return; }
+      idx = Math.max(0, idx);
+      cancelNativeSpeech();
+      state.isPlayingGuide = false; state.guideSectionIdx = -1;
+      state.currentSentenceIdx = idx; state.isPlaying = true;
+      updateAmbientVolume(state.ambientVolume);
+      state.readingPositions[chapter.id] = idx;
+      saveState(); renderReaderControlsAndText();
+      document.getElementById('sentence-' + idx)?.scrollIntoView({behavior:'smooth', block:'nearest'});
+      const nativeAt = n => {
+        if (!state.isPlaying) return;
+        if (n >= chapter.sentences.length) { finishReading(); return; }
+        if (n !== state.currentSentenceIdx) updateSpokenSentence(n, chapter);
+        speakTextSegment(chapter.sentences[n], () => nativeAt(n + 1));
+      };
+      const rate = state.calmMode ? Math.min(state.speechRate, 0.95) : state.speechRate;
+      const started = narrationPlayer.start(chapter.id + '|read', chapter.sentences, idx, rate, {
+        onIndex: n => { if (state.isPlaying) updateSpokenSentence(n, chapter); },
+        onEnd: finishReading,
+        onError: n => { if (state.isPlaying) nativeAt(n); }
+      }, seek);
+      if (!started) { narrationPlayer.stop(); nativeAt(idx); }
+    }
+    function speakGuideAt(sectionIdx, seek = false) {
+      const chapter = getChapter(state.selectedBookId, state.activeChapterId);
+      const guide = chapter.guide[state.ageMode] || chapter.guide.kids;
+      const sections = ['¿De qué trata este capítulo? ' + guide.summary,
+        'El significado oculto. ' + guide.meaning,
+        'Personajes y por qué actúan así. ' + guide.characters];
+      const finish = () => {
+        stopAllSpeech(); renderReaderControlsAndText();
+        showToast('¡Explicación terminada! Ya estás listo para el examen.');
+      };
+      if (sectionIdx >= sections.length) { finish(); return; }
+      cancelNativeSpeech();
+      state.isPlaying = false; state.isPlayingGuide = true; state.guideSectionIdx = sectionIdx;
+      updateAmbientVolume(state.ambientVolume);
+      renderReaderControlsAndText();
+      document.getElementById('guide-sec-' + sectionIdx)?.scrollIntoView({behavior:'smooth', block:'nearest'});
+      const highlight = n => {
+        state.guideSectionIdx = n;
+        renderReaderControlsAndText();
+        document.getElementById('guide-sec-' + n)?.scrollIntoView({behavior:'smooth', block:'nearest'});
+      };
+      const nativeAt = n => {
+        if (!state.isPlayingGuide) return;
+        if (n >= sections.length) { finish(); return; }
+        if (n !== state.guideSectionIdx) highlight(n);
+        speakTextSegment(sections[n], () => nativeAt(n + 1));
+      };
+      const rate = state.calmMode ? Math.min(state.speechRate, 0.95) : state.speechRate;
+      const started = narrationPlayer.start(chapter.id + '|' + state.ageMode, sections, sectionIdx, rate, {
+        onIndex: n => { if (state.isPlayingGuide) highlight(n); }, onEnd: finish,
+        onError: n => { if (state.isPlayingGuide) nativeAt(n); }
+      }, seek);
+      if (!started) { narrationPlayer.stop(); nativeAt(sectionIdx); }
+    }
+
+    function setSleepTimer(minutes) {
+      if (sleepInterval) { clearInterval(sleepInterval); sleepInterval = null; }
+      state.sleepTimerMin = minutes;
+      if (minutes <= 0) {
+        state.sleepEndTime = 0;
+        showToast('⏱️ Temporizador desactivado');
+      } else {
+        state.sleepEndTime = Date.now() + minutes * 60 * 1000;
+        showToast(`🌙 Audio se detendrá suavemente en ${minutes} min`);
+        sleepInterval = setInterval(() => {
+          if (Date.now() >= state.sleepEndTime) {
+            clearInterval(sleepInterval);
+            sleepInterval = null;
+            state.sleepTimerMin = 0;
+            state.sleepEndTime = 0;
+            stopAllSpeech();
+            stopAmbientSound();
+            state.ambientType = 'none';
+            showToast('🌙 Temporizador terminado. ¡Dulces sueños!');
+            render();
+          }
+        }, 5000);
+      }
+      renderReaderControlsAndText();
+    }
+
+    // =========================================================================
+    // 4. UI HELPERS
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function decorateGlossary(sentence, glossary) {
+      let html = escapeHtml(sentence);
+      if (!glossary) return html;
+      Object.keys(glossary).forEach(word => {
+        const safeWord = escapeHtml(word);
+        const regex = new RegExp(`(${safeWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+        html = html.replace(
+          regex,
+          `<span class="glossary-word text-amber-600 dark:text-amber-300" data-action="open-glossary" data-word="${safeWord}">$1</span>`
+        );
+      });
+      return html;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+      const themeBtn = document.getElementById('btn-theme');
+      if (themeBtn) themeBtn.innerHTML = state.theme === 'dark' ? '<i data-lucide="sun" class="w-4 h-4"></i>' : '<i data-lucide="moon" class="w-4 h-4"></i>';
+      const soundBtn = document.getElementById('btn-sound');
+      if (soundBtn) soundBtn.innerHTML = state.soundEnabled ? '<i data-lucide="volume-2" class="w-4 h-4"></i>' : '<i data-lucide="volume-x" class="w-4 h-4 text-rose-400"></i>';
+    }
+
+    function updateHeaderAndNav() {
+      document.getElementById('stat-xp').textContent = state.xp;
+      document.getElementById('stat-streak').textContent = state.streak;
+      document.getElementById('stat-gems').textContent = state.gems;
+      document.getElementById('bottom-nav').classList.toggle('hidden', state.tab === 'quiz');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === state.tab || (state.tab === 'reader' && btn.dataset.tab === 'path');
+        btn.className = `nav-btn flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition ${
+          isActive
+            ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10'
+            : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+        }`;
+      });
+    }
+
+    // =========================================================================
+    // 5. VIEWS RENDERING
+    // =========================================================================
+    function renderPathView() {
+      const book = getBook(state.selectedBookId);
+      const completedCount = book.chapters.filter(c => state.completedChapters.includes(c.id)).length;
+      const pct = book.chapters.length ? Math.round((completedCount / book.chapters.length) * 100) : 0;
+      const offsets = ['translate-x-0', '-translate-x-10', 'translate-x-10', '-translate-x-6', 'translate-x-8'];
+
+      // Daily mission progress
+      const missionDone = state.activityDays.includes(dayKey());
+      state.dailyRewardClaimed = state.rewardDay === dayKey();
+
+      let lastStage = null;
+      const nodesHtml = book.chapters.map((ch, idx) => {
+        const stage = ch.stage || null;
+        let stageBanner = '';
+        if (stage && stage !== lastStage) {
+          lastStage = stage;
+          const group = book.chapters.filter(c => c.stage === stage);
+          const done = group.filter(c => state.completedChapters.includes(c.id)).length;
+          stageBanner = `<div class="wv-panel w-full text-left"><div class="wv-kicker">${escapeHtml(ch.stageTitle || 'Etapa ' + stage)}</div>
+            <p class="text-xs opacity-70">${done} de ${group.length} capítulos completados</p></div>`;
+        }
+        const completed = state.completedChapters.includes(ch.id);
+        const unlocked = isChapterUnlocked(book, idx);
+        const isCurrent = unlocked && !completed;
+        const offsetClass = offsets[idx % offsets.length];
+
+        let circleClasses = 'bg-slate-200 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-400 cursor-not-allowed';
+        let iconHtml = '<i data-lucide="lock" class="w-7 h-7"></i>';
+        let statusTag = '<span class="text-[11px] font-semibold text-slate-400">Bloqueado</span>';
+
+        if (completed) {
+          circleClasses = 'bg-amber-400 hover:bg-amber-500 border-amber-600 text-slate-950 shadow-lg shadow-amber-500/20';
+          iconHtml = '<i data-lucide="star" class="w-7 h-7 fill-current"></i>';
+          statusTag = '<span class="text-[11px] font-bold text-amber-500">Completado ✓</span>';
+        } else if (isCurrent) {
+          circleClasses = 'bg-emerald-500 hover:bg-emerald-600 border-emerald-700 text-white node-pulse shadow-lg shadow-emerald-500/30';
+          iconHtml = '<i data-lucide="headphones" class="w-7 h-7"></i>';
+          statusTag = '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500 text-white text-[11px] font-extrabold uppercase tracking-wider">¡Sigue aquí!</span>';
+        }
+
+        return `${stageBanner}
+          <div class="relative flex flex-col items-center ${offsetClass} transition-transform">
+            ${idx > 0 ? '<div class="w-1 h-8 -mt-4 mb-2 rounded-full bg-slate-200 dark:bg-slate-800"></div>' : ''}
+            <button type="button"
+              ${unlocked ? `data-action="open-chapter" data-book="${book.id}" data-chapter="${ch.id}"` : 'data-action="locked-msg"'}
+              class="btn-3d w-20 h-20 rounded-full border-b-[6px] flex items-center justify-center ${circleClasses}">
+              ${iconHtml}
+            </button>
+            <div class="mt-2.5 text-center max-w-[210px]">
+              <div class="mb-1">${statusTag}</div>
+              <div class="font-extrabold text-sm text-slate-900 dark:text-white leading-snug">Cap. ${ch.number}: ${escapeHtml(ch.title)}</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">🎧 ${ch.duration} · ⚡ +${ch.xp} XP</div>
+            </div>
+          </div>`;
+      }).join('');
+
+      return `
+        <!-- Active Book Hero Banner with Cover Illustration -->
+        <section class="rounded-3xl bg-gradient-to-br ${book.accent} p-5 text-white shadow-xl mb-4 relative overflow-hidden">
+          ${book.cover ? `<img src="${book.cover}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-luminosity pointer-events-none" />` : ''}
+          <div class="relative z-10 flex items-start gap-4">
+            ${book.cover ? `
+              <img src="${book.cover}" alt="Portada ${escapeHtml(book.title)}" class="w-20 h-28 sm:w-24 sm:h-32 rounded-2xl object-cover book-cover-shadow border border-white/25 shrink-0" />
+            ` : `
+              <div class="w-20 h-28 rounded-2xl bg-white/15 flex items-center justify-center text-4xl shrink-0 border border-white/20">${book.emoji}</div>
+            `}
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-black/30 text-[10px] font-bold uppercase tracking-wider">
+                  ${escapeHtml(book.badge)}
+                </span>
+                <button type="button" data-action="nav" data-tab="library" class="shrink-0 px-2.5 py-1 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur-sm text-[11px] font-bold flex items-center gap-1 transition">
+                  <i data-lucide="repeat" class="w-3 h-3"></i><span>Cambiar</span>
+                </button>
+              </div>
+              <h1 class="text-xl sm:text-2xl font-black tracking-tight leading-tight mt-1.5">${escapeHtml(book.title)}</h1>
+              <p class="text-xs text-white/80 font-medium">${escapeHtml(book.author)}</p>
+              <p class="text-xs text-white/90 mt-2 line-clamp-2 leading-relaxed">${escapeHtml(book.description)}</p>
+            </div>
+          </div>
+
+          <div class="mt-4 relative z-10">
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+              <span>Progreso del libro</span>
+              <span>${completedCount} de ${book.chapters.length} capítulos (${pct}%)</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-black/30 overflow-hidden">
+              <div class="h-full rounded-full bg-amber-300 transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        </section>
+
+        ${(() => {
+          const last = state.history.find(h => h.kind === 'opened' && getAllBooks().some(b => b.id === h.bookId && b.chapters.some(c => c.id === h.chapterId)));
+          return last ? `<section class="wv-panel wv-account mb-4 flex items-center justify-between gap-3">
+            <div><div class="wv-kicker">Continúa leyendo</div><strong>${escapeHtml(last.chapterTitle)}</strong>
+            <div class="text-xs opacity-70">${escapeHtml(last.bookTitle)}</div></div>
+            <button type="button" class="wv-primary" data-action="open-chapter" data-book="${escapeHtml(last.bookId)}" data-chapter="${escapeHtml(last.chapterId)}">Abrir</button>
+          </section>` : '';
+        })()}
+        <section class="wv-panel mb-4 flex items-center justify-between gap-3">
+          <div><div class="wv-kicker">Práctica mixta</div><strong>Desafío relámpago</strong>
+          <p class="text-xs opacity-70">Cuatro preguntas de la biblioteca.</p></div>
+          <button type="button" class="wv-primary" data-action="start-lightning">Jugar</button>
+        </section>
+        <!-- Daily Mission Card -->
+        <section class="rounded-2xl bg-white dark:bg-wanna-card border border-slate-200 dark:border-slate-800 p-3.5 mb-7 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-lg shrink-0">🎯</div>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-slate-900 dark:text-white">Misión de hoy · +30 XP</div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Abre un capítulo, explora vocabulario o repasa una palabra</p>
+            </div>
+          </div>
+          ${state.dailyRewardClaimed ? `
+            <span class="shrink-0 px-2.5 py-1 rounded-xl bg-emerald-500/15 text-emerald-500 text-[11px] font-extrabold">Reclamado ✓</span>
+          ` : missionDone ? `
+            <button type="button" data-action="claim-daily" class="btn-3d shrink-0 px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 border-b-2 border-amber-600 text-slate-950 text-xs font-extrabold">Reclamar</button>
+          ` : `
+            <span class="shrink-0 text-[11px] font-bold text-slate-400">0 / 1</span>
+          `}
+        </section>
+
+        <!-- Duolingo-Style Learning Path -->
+        <section class="flex flex-col items-center gap-6 py-2">
+          ${nodesHtml}
+          <div class="flex flex-col items-center mt-2">
+            <div class="w-1 h-8 -mt-4 mb-2 rounded-full bg-slate-200 dark:bg-slate-800"></div>
+            <div class="w-20 h-20 rounded-3xl border-2 border-dashed ${pct === 100 ? 'border-amber-400 bg-amber-400/20 text-amber-400' : 'border-slate-300 dark:border-slate-700 text-slate-400'} flex items-center justify-center">
+              <i data-lucide="trophy" class="w-9 h-9"></i>
+            </div>
+            <p class="mt-2 text-xs font-bold ${pct === 100 ? 'text-amber-500' : 'text-slate-400'}">${pct === 100 ? '¡Libro Dominado! 🏆' : 'Domina todos los capítulos'}</p>
+          </div>
+        </section>`;
+    }
+
+    function renderHeadphoneStudioPanel() {
+      if (!state.showAudioSettings) return '';
+      const voiceOptions = availableVoices.length
+        ? availableVoices.map(v => `<option value="${escapeHtml(v.voiceURI)}" ${v.voiceURI === state.selectedVoiceURI ? 'selected' : ''}>${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`).join('')
+        : '<option value="">Voz predeterminada en español</option>';
+
+      const ambients = [
+        { id: 'none', label: '🔇 Silencio' },
+        { id: 'rain', label: '🌧️ Lluvia' },
+        { id: 'night', label: '🌙 Noche' },
+        { id: 'ocean', label: '🌊 Brisa' }
+      ];
+
+      const timers = [0, 5, 15, 30];
+
+      return `
+        <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 space-y-3 text-xs">
+          <!-- Calm Mode + Voice Selector -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" data-action="toggle-calm" ${state.calmMode ? 'checked' : ''} class="w-4 h-4 accent-emerald-500 rounded" />
+              <span class="font-bold text-slate-700 dark:text-slate-200">🎧 Voz tranquila y pausada (ideal audífonos)</span>
+            </label>
+          </div>
+
+          <div>
+            <label for="sel-voice" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Voz del navegador para textos personales</label>
+            <select id="sel-voice" data-action="change-voice" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-800 dark:text-slate-100">
+              ${voiceOptions}
+            </select>
+            <p class="mt-1 text-slate-500">El catálogo utiliza las pistas de Luis en español de Ecuador.</p>
+          </div>
+
+          <!-- Ambient Soundscape -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Sonido ambiente relajante</span>
+              ${state.ambientType !== 'none' ? `<span class="text-[11px] font-bold text-emerald-500">Vol: ${Math.round(state.ambientVolume * 100)}%</span>` : ''}
+            </div>
+            <div class="grid grid-cols-4 gap-1.5">
+              ${ambients.map(a => `
+                <button type="button" data-action="set-ambient" data-ambient="${a.id}"
+                  class="py-1.5 px-2 rounded-xl font-bold text-[11px] transition ${state.ambientType === a.id ? 'bg-emerald-500 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">
+                  ${a.label}
+                </button>
+              `).join('')}
+            </div>
+            ${state.ambientType !== 'none' ? `
+              <input type="range" min="0.05" max="0.6" step="0.05" value="${state.ambientVolume}" data-action="ambient-vol" class="w-full mt-2 accent-emerald-500" />
+            ` : ''}
+          </div>
+
+          <!-- Sleep Timer -->
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">⏱️ Temporizador de sueño:</span>
+            <div class="flex gap-1">
+              ${timers.map(m => `
+                <button type="button" data-action="set-sleep" data-min="${m}"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${state.sleepTimerMin === m ? 'bg-indigo-500 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">
+                  ${m === 0 ? 'Off' : m + 'm'}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScenePanel(chapter) {
+      const scenes = Array.isArray(chapter.illustrations) ? chapter.illustrations : [];
+      if (!state.showWatermark || !scenes.length) return '';
+      let idx = 0;
+      scenes.forEach((scene, i) => { if (state.currentSentenceIdx >= (scene.fromSentence || 0)) idx = i; });
+      const scene = scenes[idx];
+      if (!scene.src || !/^(data:image\/|assets\/(illustrations|img)\/[\w\/-]+\.(svg|jpg)$)/.test(scene.src)) return '';
+      return `<figure class="wv-scene">
+        <img src="${scene.src}" alt="" />
+        <figcaption><span>${escapeHtml(scene.caption || 'Escena ilustrada')}</span>
+        <span>${idx + 1} / ${scenes.length}</span></figcaption>
+        <div class="wv-scene-controls">${scenes.map((sc, i) => `<button type="button" data-action="jump-sentence" data-idx="${Number(sc.fromSentence) || 0}" aria-label="Ir a escena ${i+1}" aria-pressed="${i === idx}">${i+1}</button>`).join('')}</div>
+      </figure>`;
+    }
+    function renderReaderView() {
+      const book = getBook(state.selectedBookId);
+      const chapter = getChapter(state.selectedBookId, state.activeChapterId);
+      const guideData = chapter.guide[state.ageMode] || chapter.guide.kids;
+      const isDone = state.completedChapters.includes(chapter.id);
+      const savedTexts = new Set(state.savedQuotes.map(q => q.text));
+
+      const sentencesHtml = chapter.sentences.map((s, idx) => {
+        const active = idx === state.currentSentenceIdx && state.isPlaying;
+        const isSaved = savedTexts.has(s);
+        return `
+          <div id="sentence-${idx}" class="group flex items-start gap-2 py-2 px-2.5 rounded-xl transition ${
+            active
+              ? 'sentence-active font-semibold text-slate-900 dark:text-white'
+              : 'text-slate-800 dark:text-slate-200 hover:bg-slate-100/70 dark:hover:bg-slate-800/50'
+          }">
+            <p data-action="jump-sentence" data-idx="${idx}"
+              style="font-size: ${state.fontSize}px"
+              class="flex-1 cursor-pointer leading-relaxed ${state.serifFont ? 'font-serif' : 'font-sans'}">
+              ${decorateGlossary(s, chapter.glossary)}
+            </p>
+            <button type="button" data-action="toggle-quote" data-idx="${idx}" title="Guardar frase favorita"
+              class="shrink-0 mt-1 p-1.5 rounded-lg transition ${isSaved ? 'text-amber-500 bg-amber-500/15' : 'text-slate-400 opacity-60 hover:opacity-100 hover:bg-slate-200/60 dark:hover:bg-slate-700/60'}">
+              <i data-lucide="bookmark" class="w-3.5 h-3.5 ${isSaved ? 'fill-current' : ''}"></i>
+            </button>
+          </div>`;
+      }).join('');
+
+      const glossaryKeys = chapter.glossary ? Object.keys(chapter.glossary) : [];
+      const currentNote = state.chapterNotes[chapter.id] || '';
+
+      return `
+        <!-- Top Reader Bar -->
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <button type="button" data-action="back-to-path" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white dark:bg-wanna-card border border-slate-200 dark:border-slate-800 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i><span>Ruta</span>
+          </button>
+
+          <!-- Typography & Watermark Quick Controls -->
+          <div class="flex items-center gap-1">
+            <button type="button" data-action="font-dec" class="px-2 py-1.5 rounded-lg bg-white dark:bg-wanna-card border border-slate-200 dark:border-slate-800 text-xs font-bold" title="Reducir letra">A-</button>
+            <button type="button" data-action="font-inc" class="px-2 py-1.5 rounded-lg bg-white dark:bg-wanna-card border border-slate-200 dark:border-slate-800 text-xs font-bold" title="Aumentar letra">A+</button>
+            <button type="button" data-action="toggle-serif" class="px-2 py-1.5 rounded-lg bg-white dark:bg-wanna-card border border-slate-200 dark:border-slate-800 text-xs font-bold ${state.serifFont ? 'text-emerald-500' : ''}" title="Fuente de libro">Aa</button>
+            ${book.cover ? `
+              <button type="button" data-action="toggle-watermark" class="px-2 py-1.5 rounded-lg bg-white dark:bg-wanna-card border border-slate-200 dark:border-slate-800 text-xs font-bold ${state.showWatermark ? 'text-amber-500' : 'text-slate-400'}" title="Ilustración marca de agua">🖼️</button>
+            ` : ''}
+          </div>
+        </div>
+
+        <!-- Chapter Title with Mini Cover -->
+        <div class="flex items-center gap-3 mb-4">
+          ${book.cover ? `<img src="${book.cover}" alt="" class="w-11 h-14 rounded-xl object-cover book-cover-shadow border border-slate-200 dark:border-slate-700 shrink-0" />` : ''}
+          <div class="min-w-0 flex-1">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 truncate">${escapeHtml(book.title)} · Cap. ${chapter.number}</p>
+            <h1 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white leading-tight truncate">${escapeHtml(chapter.title)}</h1>
+          </div>
+          <span class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full ${isDone ? 'bg-amber-500/15 text-amber-500' : 'bg-emerald-500/15 text-emerald-500'}">
+            ${isDone ? '✓ Listo' : `+${chapter.xp} XP`}
+          </span>
+        </div>
+
+        <!-- Mode Switcher: Leer y Escuchar vs Entender el Capítulo -->
+        <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-200/70 dark:bg-slate-800/80 mb-4">
+          <button type="button" data-action="set-reader-mode" data-mode="read"
+            class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition ${
+              state.readerMode === 'read' ? 'bg-white dark:bg-wanna-card text-emerald-600 dark:text-emerald-400 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            }">
+            <i data-lucide="headphones" class="w-4 h-4"></i><span>Leer y Escuchar</span>
+          </button>
+          <button type="button" data-action="set-reader-mode" data-mode="guide"
+            class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition ${
+              state.readerMode === 'guide' ? 'bg-white dark:bg-wanna-card text-amber-600 dark:text-amber-400 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            }">
+            <i data-lucide="sparkles" class="w-4 h-4"></i><span>Entender (Texto + Audio)</span>
+          </button>
+        </div>
+
+        ${state.readerMode === 'read' ? `
+          <!-- Headphone Audiobook Player -->
+          <div class="rounded-3xl bg-white dark:bg-wanna-card border border-slate-200 dark:border-slate-800 p-4 shadow-md mb-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <button type="button" data-action="toggle-play"
+                  class="btn-3d w-12 h-12 rounded-2xl bg-emerald-500 hover:bg-emerald-600 border-b-4 border-emerald-700 text-white flex items-center justify-center shrink-0">
+                  <i data-lucide="${state.isPlaying ? 'pause' : 'play'}" class="w-5 h-5 fill-current"></i>
+                </button>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-extrabold text-slate-900 dark:text-white truncate">${state.isPlaying ? 'Narrando con calma...' : 'Audiolibro · Modo Audífonos'}</span>
+                    ${state.isPlaying ? '<div class="flex items-end gap-0.5 h-4 shrink-0"><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span></div>' : ''}
+                  </div>
+                  <p id="reader-position" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Frase ${state.currentSentenceIdx + 1} de ${chapter.sentences.length} ${state.ambientType !== 'none' ? '· 🌧️ Ambiente activo' : ''}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-action="cycle-speed" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-extrabold text-slate-700 dark:text-slate-200">${state.speechRate}x</button>
+                <button type="button" data-action="toggle-audio-settings" class="p-2 rounded-xl ${state.showAudioSettings ? 'bg-emerald-500 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}" title="Voz y sonido ambiente">
+                  <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+            <input id="reader-progress" data-action="seek-narration" aria-label="Posición de la narración" type="range" min="0" max="${Math.max(0, chapter.sentences.length - 1)}" value="${state.currentSentenceIdx}" class="wv-narration-range mt-3 w-full" />
+            ${renderHeadphoneStudioPanel()}
+          </div>
+
+          <!-- Synchronized Book Text Card with Book Illustration Watermark -->
+          <article class="relative overflow-hidden rounded-3xl bg-white dark:bg-wanna-card border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm">
+            ${book.cover && state.showWatermark ? `
+              <img src="${book.cover}" alt="" class="watermark-bg absolute inset-0 w-full h-full object-cover opacity-[0.13] dark:opacity-[0.16]" />
+            ` : ''}
+            <div class="relative z-10 space-y-1.5">
+              ${glossaryKeys.length ? `
+                <div class="mb-3 pb-2.5 border-b border-slate-200/70 dark:border-slate-700/60 flex items-center gap-2 text-xs text-amber-600 dark:text-amber-400 font-medium">
+                  <span>💡</span><span>Toca palabras amarillas para escuchar y leer su significado · 🔖 guarda frases.</span>
+                </div>
+              ` : ''}
+              ${renderScenePanel(chapter)}
+              ${sentencesHtml}
+            </div>
+          </article>
+        ` : `
+          <!-- Chapter Comprehension Guide (TEXT + REALISTIC AUDIO!) -->
+          <div class="space-y-4">
+            <!-- Audio Player for the Explanation -->
+            <div class="rounded-3xl bg-gradient-to-r from-amber-500/15 via-emerald-500/10 to-indigo-500/15 border border-amber-500/30 p-4 shadow-sm">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <button type="button" data-action="toggle-play-guide"
+                    class="btn-3d w-12 h-12 rounded-2xl bg-amber-400 hover:bg-amber-500 border-b-4 border-amber-600 text-slate-950 flex items-center justify-center shrink-0">
+                    <i data-lucide="${state.isPlayingGuide ? 'pause' : 'volume-2'}" class="w-5 h-5"></i>
+                  </button>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-sm font-black text-slate-900 dark:text-white truncate">${state.isPlayingGuide ? 'Explicando capítulo en audio...' : 'Escuchar explicación del capítulo'}</span>
+                      ${state.isPlayingGuide ? '<div class="flex items-end gap-0.5 h-4 shrink-0"><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span></div>' : ''}
+                    </div>
+                    <p class="text-[11px] text-slate-600 dark:text-slate-300">Voz tranquila para audífonos · Lee y escucha el significado real</p>
+                  </div>
+                </div>
+                <button type="button" data-action="toggle-audio-settings" class="p-2 rounded-xl ${state.showAudioSettings ? 'bg-amber-500 text-slate-950' : 'bg-white/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}" title="Configurar voz y ambiente">
+                  <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                </button>
+              </div>
+              ${renderHeadphoneStudioPanel()}
+            </div>
+
+            <!-- Age level selector -->
+            <div class="flex items-center justify-between gap-2 bg-white dark:bg-wanna-card border border-slate-200 dark:border-slate-800 rounded-2xl p-3">
+              <span class="text-xs font-bold text-slate-600 dark:text-slate-300">Estilo de explicación:</span>
+              <div class="flex gap-1.5">
+                <button type="button" data-action="set-age-mode" data-age="kids" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${state.ageMode === 'kids' ? 'bg-amber-500 text-slate-950' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">🧒 Niños</button>
+                <button type="button" data-action="set-age-mode" data-age="teens" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${state.ageMode === 'teens' ? 'bg-indigo-500 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">🚀 Jóvenes</button>
+              </div>
+            </div>
+
+            <!-- Guided Explanation Cards with Subtle Watermark -->
+            <div class="relative overflow-hidden rounded-3xl bg-white dark:bg-wanna-card border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+              ${book.cover && state.showWatermark ? `
+                <img src="${book.cover}" alt="" class="watermark-bg absolute inset-0 w-full h-full object-cover opacity-[0.11] dark:opacity-[0.14]" />
+              ` : ''}
+              <div class="relative z-10 space-y-4">
+                <div id="guide-sec-0" data-action="play-guide-section" data-sec="0" class="cursor-pointer p-3.5 rounded-2xl border border-transparent transition ${state.guideSectionIdx === 0 ? 'guide-section-active' : 'hover:bg-slate-100/60 dark:hover:bg-slate-800/40'}">
+                  <h2 class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 flex items-center justify-between gap-2 mb-1.5">
+                    <span class="flex items-center gap-2"><i data-lucide="book-open-check" class="w-4 h-4"></i> ¿De qué trata este capítulo?</span>
+                    <span class="text-[11px] opacity-75">🔊 Tocar</span>
+                  </h2>
+                  <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${escapeHtml(guideData.summary)}</p>
+                </div>
+
+                <div id="guide-sec-1" data-action="play-guide-section" data-sec="1" class="cursor-pointer p-4 rounded-2xl bg-amber-500/10 border border-amber-500/25 transition ${state.guideSectionIdx === 1 ? 'guide-section-active' : ''}">
+                  <h2 class="text-sm font-extrabold text-amber-600 dark:text-amber-400 flex items-center justify-between gap-2 mb-1.5">
+                    <span class="flex items-center gap-2"><i data-lucide="lightbulb" class="w-4 h-4"></i> El significado oculto</span>
+                    <span class="text-[11px] opacity-75">🔊 Tocar</span>
+                  </h2>
+                  <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${escapeHtml(guideData.meaning)}</p>
+                </div>
+
+                <div id="guide-sec-2" data-action="play-guide-section" data-sec="2" class="cursor-pointer p-3.5 rounded-2xl border border-transparent transition ${state.guideSectionIdx === 2 ? 'guide-section-active' : 'hover:bg-slate-100/60 dark:hover:bg-slate-800/40'}">
+                  <h2 class="text-sm font-extrabold text-indigo-600 dark:text-indigo-400 flex items-center justify-between gap-2 mb-1.5">
+                    <span class="flex items-center gap-2"><i data-lucide="users" class="w-4 h-4"></i> Personajes y por qué actúan así</span>
+                    <span class="text-[11px] opacity-75">🔊 Tocar</span>
+                  </h2>
+                  <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${escapeHtml(guideData.characters)}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Personal Reflection Note for this Chapter -->
+            <div class="rounded-3xl bg-white dark:bg-wanna-card border border-slate-200 dark:border-slate-800 p-4">
+              <label for="chapter-note-input" class="text-xs font-extrabold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 mb-2">
+                <span>📝</span><span>Tu nota personal sobre este capítulo</span>
+              </label>
+              <textarea id="chapter-note-input" rows="2" placeholder="¿Qué te hizo pensar este capítulo? Se guarda en tu cuaderno..." class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:border-emerald-500">${escapeHtml(currentNote)}</textarea>
+              <button type="button" data-action="save-chapter-note" class="mt-2 px-4 py-1.5 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white text-xs font-bold hover:opacity-90 transition">
+                Guardar nota
+              </button>
+            </div>
+          </div>
+        `}
+
+        <!-- CTA to Quiz -->
+        <div class="mt-5 flex flex-col sm:flex-row gap-3">
+          ${state.readerMode === 'read' ? `
+            <button type="button" data-action="set-reader-mode" data-mode="guide"
+              class="btn-3d flex-1 py-3.5 px-4 rounded-2xl bg-amber-400 hover:bg-amber-500 border-b-4 border-amber-600 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4"></i><span>Escuchar y ver explicación</span>
+            </button>
+          ` : ''}
+          <button type="button" data-action="start-quiz"
+            class="btn-3d flex-1 py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 border-b-4 border-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-2">
+            <i data-lucide="zap" class="w-4 h-4 fill-current"></i><span>Hacer Examen (+${chapter.xp} XP)</span>
+          </button>
+        </div>`;
+    }
+
+    function renderReaderControlsAndText() {
+      if (state.tab === 'reader') {
+        document.getElementById('app-main').innerHTML = renderReaderView();
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function renderLibraryView() {
+      const allBooks = getAllBooks();
+      const q = (state.librarySearch || '').toLowerCase().trim();
+      const books = allBooks.filter(b => {
+        const cat = b.category || 'custom';
+        const matchCat = state.libraryCategory === 'all' || cat === state.libraryCategory;
+        const matchQ = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      const cats = [
+        { id: 'all', label: 'Todos (' + allBooks.length + ')' },
+        { id: 'desarrollo', label: '⚛️ Hábitos' },
+        { id: 'finanzas', label: '💰 Finanzas' },
+        { id: 'comunicacion', label: '🤝 Comunicación' },
+        { id: 'clasicos', label: '👑 Clásicos' }
+      ];
+      return `
+        <div class="mb-4">
+          <h1 class="text-2xl font-black text-slate-900 dark:text-white">Biblioteca WannaVerse</h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Los libros más buscados en guías interactivas con audio tranquilo y exámenes.</p>
+        </div>
+        <div class="mb-3">
+          <input id="lib-search-inp" type="search" value="${escapeHtml(state.librarySearch)}" placeholder="Buscar libro o autor (ej: Hábitos, Ferrari, Padre Rico)..." data-action="library-search"
+            class="w-full px-4 py-2.5 rounded-2xl bg-white dark:bg-wanna-card border border-slate-200 dark:border-slate-800 text-xs sm:text-sm focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-4">
+          ${cats.map(c => `
+            <button type="button" data-action="set-lib-cat" data-cat="${c.id}"
+              class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition ${state.libraryCategory === c.id ? 'bg-emerald-500 text-white' : 'bg-white dark:bg-wanna-card border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300'}">
+              ${c.label}
+            </button>
+          `).join('')}
+        </div>
+        <div class="space-y-4">
+          ${books.length ? books.map(book => {
+            const done = book.chapters.filter(c => state.completedChapters.includes(c.id)).length;
+            const pct = book.chapters.length ? Math.round((done / book.chapters.length) * 100) : 0;
+            const isSelected = book.id === state.selectedBookId;
+
+            return `
+              <div class="rounded-3xl bg-white dark:bg-wanna-card border-2 ${isSelected ? 'border-emerald-500' : 'border-slate-200 dark:border-slate-800'} p-4 shadow-sm flex flex-col gap-3">
+                <div class="flex items-start gap-4">
+                  ${book.cover ? `
+                    <img src="${book.cover}" alt="Portada ${escapeHtml(book.title)}" class="w-20 h-28 rounded-2xl object-cover book-cover-shadow border border-slate-200 dark:border-slate-700 shrink-0" />
+                  ` : `
+                    <div class="w-20 h-28 rounded-2xl bg-gradient-to-br ${book.accent} flex items-center justify-center text-4xl shrink-0 shadow-md">${book.emoji}</div>
+                  `}
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(book.ageTag)}</span>
+                      ${isSelected ? '<span class="text-[10px] font-extrabold text-emerald-500">● En curso</span>' : ''}
+                    </div>
+                    <h3 class="font-black text-base text-slate-900 dark:text-white leading-snug mt-1">${escapeHtml(book.title)}</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(book.author)} ${book.year ? `· ${book.year}` : ''} · ${book.chapters.length} cap.</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-1.5 line-clamp-2">${escapeHtml(book.description)}</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="flex-1 h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-emerald-500 rounded-full" style="width: ${pct}%"></div></div>
+                  <span class="text-xs font-bold text-slate-500 dark:text-slate-400">${pct}%</span>
+                </div>
+                <button type="button" data-action="select-book" data-book="${book.id}"
+                  class="btn-3d w-full py-2.5 rounded-2xl text-xs font-extrabold border-b-4 transition ${
+                    isSelected
+                      ? 'bg-emerald-500 hover:bg-emerald-600 border-emerald-700 text-white'
+                      : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-white'
+                  }">
+                  ${isSelected ? 'Seguir aprendiendo este libro' : 'Elegir este libro'}
+                </button>
+              </div>`;
+          }).join('') : '<div class="rounded-3xl bg-white dark:bg-wanna-card border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center text-xs text-slate-500">No encontramos libros con esa búsqueda.</div>'}
+        </div>`;
+    }
+
+    function renderNotebookView() {
+      const flashcards = getReviewCards();
+      const currentCard = flashcards[state.flashcardIdx % Math.max(1, flashcards.length)];
+      const noteEntries = Object.entries(state.chapterNotes).filter(([, text]) => text && text.trim());
+
+      return `
+        <div class="mb-4">
+          <h1 class="text-2xl font-black text-slate-900 dark:text-white">Mi Cuaderno</h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Tus frases guardadas, apuntes personales y tarjetas de vocabulario.</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-200/70 dark:bg-slate-800/80 mb-5">
+          <button type="button" data-action="set-notebook-tab" data-sub="quotes" class="py-2 rounded-xl text-xs font-bold transition ${state.notebookSubTab === 'quotes' ? 'bg-white dark:bg-wanna-card text-emerald-500 shadow-sm' : 'text-slate-500'}">🔖 Frases (${state.savedQuotes.length})</button>
+          <button type="button" data-action="set-notebook-tab" data-sub="notes" class="py-2 rounded-xl text-xs font-bold transition ${state.notebookSubTab === 'notes' ? 'bg-white dark:bg-wanna-card text-emerald-500 shadow-sm' : 'text-slate-500'}">📝 Notas (${noteEntries.length})</button>
+          <button type="button" data-action="set-notebook-tab" data-sub="flashcards" class="py-2 rounded-xl text-xs font-bold transition ${state.notebookSubTab === 'flashcards' ? 'bg-white dark:bg-wanna-card text-amber-500 shadow-sm' : 'text-slate-500'}">🃏 Vocabulario</button>
+        </div>
+
+        ${state.notebookSubTab === 'quotes' ? (
+          state.savedQuotes.length ? `
+            <div class="space-y-3">
+              ${state.savedQuotes.map((q, i) => `
+                <div class="rounded-2xl bg-white dark:bg-wanna-card border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+                  <p class="font-serif italic text-sm text-slate-800 dark:text-slate-100 leading-relaxed">"${escapeHtml(q.text)}"</p>
+                  <div class="mt-3 flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                    <span class="font-bold text-emerald-600 dark:text-emerald-400">${escapeHtml(q.bookTitle)} · ${escapeHtml(q.chapterTitle)}</span>
+                    <div class="flex gap-1.5">
+                      <button type="button" data-action="speak-quote" data-idx="${i}" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/20 text-emerald-500 font-bold">🔊</button>
+                      <button type="button" data-action="delete-quote" data-idx="${i}" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-500/20 text-rose-400 font-bold">✕</button>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="rounded-3xl bg-white dark:bg-wanna-card border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center">
+              <div class="text-4xl mb-2">🔖</div>
+              <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">Aún no tienes frases guardadas</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Al leer un capítulo, toca el ícono de marcador junto a cualquier frase que te inspire.</p>
+            </div>
+          `
+        ) : state.notebookSubTab === 'notes' ? (
+          noteEntries.length ? `
+            <div class="space-y-3">
+              ${noteEntries.map(([chId, noteText]) => {
+                let title = 'Capítulo';
+                getAllBooks().forEach(b => b.chapters.forEach(c => { if (c.id === chId) title = `${b.title} — ${c.title}`; }));
+                return `
+                  <div class="rounded-2xl bg-white dark:bg-wanna-card border border-slate-200 dark:border-slate-800 p-4">
+                    <div class="text-xs font-extrabold text-amber-500 mb-1">${escapeHtml(title)}</div>
+                    <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${escapeHtml(noteText)}</p>
+                  </div>`;
+              }).join('')}
+            </div>
+          ` : `
+            <div class="rounded-3xl bg-white dark:bg-wanna-card border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center">
+              <div class="text-4xl mb-2">📝</div>
+              <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">Sin apuntes todavía</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Escribe tus reflexiones dentro de la pestaña "Entender" de cualquier capítulo.</p>
+            </div>
+          `
+        ) : (
+          currentCard ? `
+            <div class="space-y-4">
+              <div data-action="flip-flashcard" class="cursor-pointer min-h-[220px] rounded-3xl bg-gradient-to-br from-slate-800 to-slate-900 dark:from-wanna-card dark:to-slate-900 border-2 ${state.flashcardFlipped ? 'border-amber-400' : 'border-emerald-500/50'} p-6 text-center flex flex-col items-center justify-center shadow-xl transition">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-2">${escapeHtml(currentCard.bookTitle)} · Tarjeta ${(state.flashcardIdx % flashcards.length) + 1}/${flashcards.length}</span>
+                ${!state.flashcardFlipped ? `
+                  <h2 class="text-3xl font-black text-white mb-3">${escapeHtml(currentCard.word)}</h2>
+                  <p class="text-xs text-slate-400">Toca la tarjeta para descubrir su significado</p>
+                ` : `
+                  <p class="text-base font-bold text-amber-300 mb-2">${escapeHtml(currentCard.word)}</p>
+                  <p class="text-sm text-white leading-relaxed mb-3">${escapeHtml(currentCard.meaning)}</p>
+                  <p class="text-xs text-slate-300 italic">"${escapeHtml(currentCard.example)}"</p>
+                `}
+              </div>
+              <div class="flex gap-2">
+                <button type="button" data-action="speak-flashcard" class="btn-3d flex-1 py-3 rounded-2xl bg-indigo-500 hover:bg-indigo-600 border-b-4 border-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-1.5">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i><span>Escuchar</span>
+                </button>
+                <button type="button" data-action="next-flashcard" class="btn-3d flex-1 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 border-b-4 border-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-1.5">
+                  <span>Siguiente palabra</span><i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+              ${state.flashcardFlipped ? `<div class="flex gap-2">
+                <button type="button" class="wv-small flex-1" data-action="review-again">Repasar pronto</button>
+                <button type="button" class="wv-primary flex-1" data-action="review-known">Lo recuerdo</button>
+              </div><p class="text-xs opacity-70">Programa tu próximo repaso de esta palabra.</p>` : ''}
+            </div>
+          ` : ''
+        )}`;
+    }
+
+    function renderQuizView() {
+      const qState = state.quiz;
+      if (!qState) return '';
+      const chapter = qState.isLightning ? {id:'lightning', title:'Desafío Relámpago', xp:40, quiz:qState.customQuestions} : getChapter(state.selectedBookId, state.activeChapterId);
+
+      if (qState.finished) {
+        const won = qState.hearts > 0;
+        return `
+          <div class="min-h-[70vh] flex flex-col items-center justify-center text-center py-8">
+            <div class="w-24 h-24 rounded-3xl ${won ? 'bg-amber-400/20 text-amber-400' : 'bg-rose-500/20 text-rose-400'} flex items-center justify-center text-5xl mb-5 shadow-lg">${won ? '🏆' : '💔'}</div>
+            <h1 class="text-3xl font-black text-slate-900 dark:text-white mb-2">${won ? '¡Capítulo Dominado!' : 'Te quedaste sin vidas'}</h1>
+            <p class="text-sm text-slate-600 dark:text-slate-300 max-w-sm mb-6">${won ? `Entendiste "${escapeHtml(chapter.title)}" y desbloqueaste tu siguiente paso en WannaVerse.` : 'No pasa nada. Escucha de nuevo la explicación del capítulo e inténtalo otra vez.'}</p>
+            ${won ? `<div class="grid grid-cols-2 gap-3 w-full max-w-sm mb-8"><div class="p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/30"><div class="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase">XP Ganados</div><div class="text-2xl font-black text-emerald-600 dark:text-emerald-300 mt-1">+${qState.earnedXp} ⚡</div></div><div class="p-4 rounded-2xl bg-amber-500/15 border border-amber-500/30"><div class="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase">Precisión</div><div class="text-2xl font-black text-amber-600 dark:text-amber-300 mt-1">${Math.round((qState.correctCount / chapter.quiz.length) * 100)}% 🎯</div></div></div>` : ''}
+            <div class="flex flex-col gap-3 w-full max-w-sm">
+            <button type="button" data-action="${won ? 'back-to-path' : (qState.isLightning ? 'start-lightning' : 'start-quiz')}" class="btn-3d w-full py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 border-b-4 border-emerald-700 text-white font-extrabold text-base">${won ? 'Continuar mi ruta' : 'Intentar de nuevo'}</button>
+            ${!won && !qState.isLightning ? '<button type="button" data-action="back-to-guide" class="w-full py-3 rounded-2xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm">Repasar guía del capítulo</button>' : ''}
+            </div>
+          </div>`;
+      }
+
+      const currentQ = chapter.quiz[qState.index];
+      const progressPct = Math.round((qState.index / chapter.quiz.length) * 100);
+      const optionsHtml = (qState.orders[qState.index] || currentQ.options.map((_,i) => i)).map((idx, position) => {
+        const opt = currentQ.options[idx];
+        let btnStyle = 'bg-white dark:bg-wanna-card border-slate-200 dark:border-slate-700 hover:border-emerald-500/60 text-slate-800 dark:text-slate-100';
+        if (qState.checked) {
+          if (idx === currentQ.correct) btnStyle = 'bg-emerald-500/20 border-emerald-500 text-emerald-700 dark:text-emerald-300 font-bold';
+          else if (idx === qState.selected && idx !== currentQ.correct) btnStyle = 'bg-rose-500/20 border-rose-500 text-rose-700 dark:text-rose-300';
+          else btnStyle = 'bg-white/50 dark:bg-wanna-card/50 border-slate-200 dark:border-slate-800 opacity-50';
+        } else if (qState.selected === idx) {
+          btnStyle = 'bg-emerald-500/15 border-emerald-500 text-emerald-700 dark:text-emerald-300 ring-2 ring-emerald-500/30';
+        }
+        return `<button type="button" data-action="select-option" data-idx="${idx}" ${qState.checked ? 'disabled' : ''} class="w-full text-left p-4 rounded-2xl border-2 border-b-4 transition flex items-center gap-3 ${btnStyle}"><span class="w-7 h-7 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xs font-extrabold shrink-0">${String.fromCharCode(65 + position)}</span><span class="text-sm sm:text-base leading-snug">${escapeHtml(opt)}</span></button>`;
+      }).join('');
+
+      return `
+        <div class="flex items-center gap-3 mb-6">
+          <button type="button" data-action="exit-quiz" class="p-2 rounded-xl text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+          <div class="flex-1 h-3.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: ${progressPct}%"></div></div>
+          <div class="flex items-center gap-1 font-extrabold text-rose-500 text-sm"><span>❤️</span><span>${qState.hearts}</span></div>
+        </div>
+        <div class="mb-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Pregunta ${qState.index + 1} de ${chapter.quiz.length}</span>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1.5 leading-snug">${escapeHtml(currentQ.question)}</h2>
+        </div>
+        <div class="space-y-3 mb-6">${optionsHtml}</div>
+        ${qState.checked ? `
+          <div class="rounded-3xl p-4 mb-4 border ${qState.isCorrect ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-800 dark:text-emerald-200' : 'bg-rose-500/15 border-rose-500/40 text-rose-800 dark:text-rose-200'}">
+            <div class="font-black text-base mb-1">${qState.isCorrect ? '🎉 ¡Correcto!' : '💡 Casi, mira por qué:'}</div>
+            <p class="text-xs sm:text-sm leading-relaxed">${escapeHtml(currentQ.explanation)}</p>
+          </div>
+          <button type="button" data-action="next-question" class="btn-3d w-full py-4 rounded-2xl ${qState.isCorrect ? 'bg-emerald-500 hover:bg-emerald-600 border-emerald-700' : 'bg-rose-500 hover:bg-rose-600 border-rose-700'} border-b-4 text-white font-extrabold text-base">Continuar</button>
+        ` : `
+          <button type="button" data-action="check-answer" ${qState.selected === null ? 'disabled' : ''} class="btn-3d w-full py-4 rounded-2xl font-extrabold text-base border-b-4 transition ${qState.selected === null ? 'bg-slate-200 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-400 cursor-not-allowed' : 'bg-emerald-500 hover:bg-emerald-600 border-emerald-700 text-white'}">Comprobar respuesta</button>
+        `}`;
+    }
+
+    function renderCreateView() {
+      return `
+        <div class="mb-5">
+          <h1 class="text-2xl font-black text-slate-900 dark:text-white">Agrega tu propio libro</h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Pega cualquier capítulo o cuento. WannaVerse crea al instante el audiolibro tranquilo, la explicación en texto y audio, y el examen.</p>
+        </div>
+        <section class="wv-panel mb-4">
+          <div class="flex items-center justify-between gap-2">
+            <div><div class="wv-kicker">Biblioteca personal</div><h2 class="font-bold">Importar libro en JSON</h2></div>
+            <button type="button" class="wv-small" data-action="toggle-json-import">${state.showJsonImport ? 'Cerrar' : 'Abrir'}</button>
+          </div>
+          ${state.showJsonImport ? `<label for="json-book" class="text-xs block mt-3 mb-2">Pega un libro con título, capítulos, frases y preguntas.</label>
+            <textarea id="json-book" rows="6" class="w-full rounded-xl p-3 bg-slate-100 dark:bg-slate-900 text-sm" placeholder='{"title":"Mi libro","chapters":[...]}'></textarea>
+            <button type="button" class="wv-primary mt-2" data-action="import-json-book">Importar</button>` : ''}
+        </section>
+        <form id="create-book-form" class="rounded-3xl bg-white dark:bg-wanna-card border border-slate-200 dark:border-slate-800 p-5 space-y-4 shadow-sm">
+          <div>
+            <label for="inp-title" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Nombre del libro</label>
+            <input id="inp-title" type="text" required placeholder="Ej: Mi cuento de aventuras" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label for="inp-chapter" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Título del capítulo</label>
+            <input id="inp-chapter" type="text" required placeholder="Ej: Capítulo 1: El mapa secreto" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label for="inp-text" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Texto del capítulo (mínimo 2 frases separadas por punto)</label>
+            <textarea id="inp-text" rows="5" required placeholder="Pega aquí las frases del capítulo que quieres leer, escuchar y entender..." class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-emerald-500"></textarea>
+          </div>
+          <div>
+            <label for="inp-meaning" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Idea principal o enseñanza del capítulo</label>
+            <input id="inp-meaning" type="text" required placeholder="Ej: Trabajar en equipo ayuda a superar cualquier obstáculo." class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-emerald-500" />
+          </div>
+          <button type="submit" class="btn-3d w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 border-b-4 border-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4"></i><span>Crear capítulo interactivo</span>
+          </button>
+        </form>`;
+    }
+
+    function importPersonalBook(raw) {
+      if (raw.length > 120000) throw new Error('El JSON supera el tamaño permitido.');
+      const book = JSON.parse(raw);
+      const text = (v, limit = 5000) => typeof v === 'string' ? v.trim().slice(0, limit) : '';
+      if (!text(book.title, 120) || !Array.isArray(book.chapters) || !book.chapters.length || book.chapters.length > 50) throw new Error('Revisa el título y los capítulos.');
+      const id = 'json-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+      const chapters = book.chapters.map((ch, i) => {
+        const sentences = Array.isArray(ch.sentences) ? ch.sentences.map(v => text(v)).filter(Boolean).slice(0, 200) : [];
+        if (!text(ch.title, 120) || !sentences.length || !Array.isArray(ch.quiz) || !ch.quiz.length) throw new Error('Cada capítulo necesita título, frases y preguntas.');
+        const quiz = ch.quiz.slice(0, 30).map(q => {
+          const options = Array.isArray(q.options) ? q.options.map(v => text(v, 500)) : [];
+          if (!text(q.question) || options.length < 2 || options.length > 6 || options.some(v => !v) || !Number.isInteger(q.correct) || q.correct < 0 || q.correct >= options.length) throw new Error('Revisa las preguntas y respuestas.');
+          return {type:'choice', question:text(q.question), options, correct:q.correct, explanation:text(q.explanation) || 'Revisa la idea principal del capítulo.'};
+        });
+        const guide = {};
+        for (const mode of ['kids','teens']) {
+          const g = ch.guide?.[mode] || {};
+          guide[mode] = {summary:text(g.summary) || sentences[0], meaning:text(g.meaning) || 'Identifica la idea principal.', characters:text(g.characters) || 'Observa las decisiones de los personajes.'};
+        }
+        const glossary = Object.fromEntries(Object.entries(ch.glossary || {}).filter(([k,v]) => k.length < 80 && v && typeof v === 'object')
+          .map(([k,v]) => [k, {meaning:text(v.meaning), example:text(v.example)}]));
+        return {id:id+'-c'+(i+1), number:i+1, title:text(ch.title,120), duration:text(ch.duration,30) || '2 min', xp:50, sentences, quiz, guide, glossary};
+      });
+      return {id, title:text(book.title,120), author:text(book.author,120) || 'Creado por ti', category:['desarrollo','finanzas','comunicacion','clasicos'].includes(book.category) ? book.category : 'custom',
+        badge:'Libro personal', ageTag:'Personalizado', emoji:'📘', accent:'from-emerald-600 via-teal-700 to-slate-900',
+        description:text(book.description,300) || 'Libro importado a tu biblioteca.', chapters};
+    }
+
+    function renderProfileView() {
+      const lvl = getLevelInfo(state.xp);
+      const lvlPct = Math.min(100, Math.round(((state.xp - lvl.prev) / (lvl.next - lvl.prev)) * 100));
+      const badges = [
+        { icon: '🎧', name: 'Primera Lectura', desc: 'Completa 1 capítulo', unlocked: state.completedChapters.length >= 1 },
+        { icon: '🎯', name: 'Mente Brillante', desc: 'Pasa 1 examen sin errores', unlocked: state.perfectQuizzes >= 1 },
+        { icon: '🔖', name: 'Coleccionista', desc: 'Guarda 1 frase favorita', unlocked: state.savedQuotes.length >= 1 },
+        { icon: '✍️', name: 'Creador Wanna', desc: 'Sube tu propio capítulo', unlocked: state.customBooks.length >= 1 }
+      ];
+
+      return `
+        ${window.WannaCloud?.panel() || ''}
+        <div class="rounded-3xl bg-white dark:bg-wanna-card border border-slate-200 dark:border-slate-800 p-5 mb-5 text-center shadow-sm">
+          <img src="assets/mark.svg" alt="Avatar WannaVerse" class="w-20 h-20 rounded-3xl mx-auto shadow-lg mb-3" />
+          <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-extrabold">Nivel ${lvl.level}</span>
+          <h1 class="text-xl font-black text-slate-900 dark:text-white mt-1.5">${lvl.title}</h1>
+          <div class="mt-4 max-w-xs mx-auto">
+            <div class="flex justify-between text-xs font-bold text-slate-500 dark:text-slate-400 mb-1"><span>${state.xp} XP</span><span>Meta: ${lvl.next} XP</span></div>
+            <div class="h-3 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-gradient-to-r from-emerald-500 to-amber-400 rounded-full" style="width: ${lvlPct}%"></div></div>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="rounded-2xl bg-white dark:bg-wanna-card border border-slate-200 dark:border-slate-800 p-3.5 text-center"><div class="text-xl font-black text-amber-500">${state.streak} 🔥</div><div class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mt-0.5">Racha</div></div>
+          <div class="rounded-2xl bg-white dark:bg-wanna-card border border-slate-200 dark:border-slate-800 p-3.5 text-center"><div class="text-xl font-black text-emerald-500">${state.completedChapters.length}</div><div class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mt-0.5">Capítulos</div></div>
+          <div class="rounded-2xl bg-white dark:bg-wanna-card border border-slate-200 dark:border-slate-800 p-3.5 text-center"><div class="text-xl font-black text-indigo-500">${state.savedQuotes.length}</div><div class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mt-0.5">Frases</div></div>
+        </div>
+        <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Logros</h2>
+        <div class="grid grid-cols-2 gap-3 mb-6">
+          ${badges.map(b => `<div class="rounded-2xl p-4 border ${b.unlocked ? 'bg-white dark:bg-wanna-card border-amber-400/50' : 'bg-slate-100/60 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 opacity-55'}"><div class="text-2xl mb-1">${b.icon}</div><div class="font-extrabold text-sm text-slate-900 dark:text-white">${b.name}</div><div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${b.desc}</div></div>`).join('')}
+        </div>
+        <section class="wv-panel mb-5">
+          <div class="wv-kicker">Recompensas</div>
+          <h2 class="text-lg font-black mb-2">Tienda de gemas · 💎 ${state.gems}</h2>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="wv-small" data-action="buy-item" data-item="heart" ${state.extraHeartReady ? 'disabled' : ''}>${state.extraHeartReady ? 'Vida extra activa' : '❤️ Vida extra · 40'}</button>
+            <button type="button" class="wv-small" data-action="buy-item" data-item="shield">🧊 Protector · 50</button>
+          </div>
+          <p class="text-xs opacity-70 mt-2">Protectores disponibles: ${state.streakShields}</p>
+        </section>
+        <section class="wv-panel mb-5">
+          <h2 class="text-lg font-black mb-2">Historial de lectura</h2>
+          <p class="text-xs opacity-70 mb-3">Tus últimas aperturas y capítulos completados.</p>
+          ${state.history.length ? state.history.slice(0, 20).map(h => `
+            <div class="wv-history"><div><strong>${escapeHtml(h.chapterTitle || '')}</strong>
+            <div class="text-xs opacity-70">${escapeHtml(h.bookTitle || '')} · ${h.kind === 'completed' ? 'Completado' : 'Abierto'} · ${escapeHtml(new Date(h.at).toLocaleDateString('es'))}</div></div>
+            <button type="button" class="wv-small" data-action="open-chapter" data-book="${escapeHtml(h.bookId || '')}" data-chapter="${escapeHtml(h.chapterId || '')}">Abrir</button></div>`).join('') : '<p class="text-sm opacity-70">Abre un capítulo para comenzar tu historial.</p>'}
+        </section>
+        <button type="button" data-action="reset-progress" class="w-full py-3 rounded-2xl border border-rose-500/30 text-rose-500 hover:bg-rose-500/10 text-xs font-bold transition">Reiniciar progreso de prueba</button>`;
+    }
+
+    function render() {
+      updateHeaderAndNav();
+      const main = document.getElementById('app-main');
+      if (state.tab === 'path') main.innerHTML = renderPathView();
+      else if (state.tab === 'reader') main.innerHTML = renderReaderView();
+      else if (state.tab === 'quiz') main.innerHTML = renderQuizView();
+      else if (state.tab === 'library') main.innerHTML = renderLibraryView();
+      else if (state.tab === 'notebook') main.innerHTML = renderNotebookView();
+      else if (state.tab === 'create') main.innerHTML = renderCreateView();
+      else if (state.tab === 'profile') main.innerHTML = renderProfileView();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 6. EVENT HANDLING
+    // =========================================================================
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('[data-action]');
+      if (!target) return;
+      const action = target.dataset.action;
+
+      if (action === 'nav') {
+        stopAllSpeech();
+        state.tab = target.dataset.tab;
+        playTone('tap');
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (action === 'toggle-theme') {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(); saveState();
+        if (window.lucide) lucide.createIcons();
+      } else if (action === 'toggle-sound') {
+        state.soundEnabled = !state.soundEnabled;
+        applyTheme(); saveState();
+        if (window.lucide) lucide.createIcons();
+        showToast(state.soundEnabled ? '🔊 Sonidos activados' : '🔇 Sonidos silenciados');
+      } else if (action === 'claim-daily') {
+        if (state.rewardDay === dayKey() || !state.activityDays.includes(dayKey())) return;
+        state.dailyRewardClaimed = true; state.rewardDay = dayKey(); state.gems += 20;
+        state.xp += 30;
+        saveState(); playTone('win');
+        if (typeof confetti === 'function') confetti({ particleCount: 55, spread: 60, origin: { y: 0.5 } });
+        showToast('🎉 ¡Ganaste +30 XP por tu misión diaria!');
+        render();
+      } else if (action === 'set-lib-cat') {
+        state.libraryCategory = target.dataset.cat; render();
+      } else if (action === 'toggle-json-import') {
+        state.showJsonImport = !state.showJsonImport; render();
+      } else if (action === 'import-json-book') {
+        try {
+          const book = importPersonalBook(document.getElementById('json-book')?.value || '');
+          state.customBooks.unshift(book); state.selectedBookId = book.id;
+          state.showJsonImport = false; state.libraryCategory = 'all'; state.librarySearch = '';
+          state.tab = 'path'; saveState(); render(); showToast('Libro importado a tu biblioteca.');
+        } catch (error) { showToast(error instanceof SyntaxError ? 'El JSON no tiene un formato válido.' : error.message); }
+      } else if (action === 'buy-item') {
+        const item = target.dataset.item;
+        if (item === 'heart') {
+          if (state.extraHeartReady) return;
+          if (state.gems < 40) { showToast('Necesitas 40 gemas.'); return; }
+          state.gems -= 40; state.extraHeartReady = true;
+          showToast('Vida extra preparada para el próximo examen.');
+        } else if (item === 'shield') {
+          if (state.gems < 50) { showToast('Necesitas 50 gemas.'); return; }
+          state.gems -= 50; state.streakShields++;
+          showToast('Protector de racha añadido.');
+        } else return;
+        saveState(); render();
+      } else if (action === 'start-lightning') {
+        stopAllSpeech();
+        const pool = getAllBooks().flatMap(b => b.chapters.flatMap(c => c.quiz || []));
+        const questions = shuffleIndices(pool.length).slice(0, 4).map(i => pool[i]);
+        if (!questions.length) { showToast('No hay preguntas disponibles.'); return; }
+        const hearts = state.extraHeartReady ? 4 : 3;
+        state.extraHeartReady = false; saveState();
+        state.quiz = {isLightning:true, customQuestions:questions, orders:questions.map(q => shuffleIndices(q.options.length)), index:0, hearts, selected:null, checked:false, isCorrect:false, correctCount:0, finished:false, earnedXp:0};
+        state.tab = 'quiz'; render(); window.scrollTo({top:0, behavior:'smooth'});
+      } else if (action === 'select-book') {
+        stopAllSpeech();
+        state.selectedBookId = target.dataset.book;
+        state.tab = 'path';
+        saveState(); playTone('tap'); render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (action === 'open-chapter') {
+        stopAllSpeech();
+        state.selectedBookId = target.dataset.book;
+        state.activeChapterId = target.dataset.chapter;
+        recordActivity('opened', getBook(state.selectedBookId), getChapter(state.selectedBookId, state.activeChapterId));
+        saveState();
+        state.readerMode = 'read';
+        state.currentSentenceIdx = Math.min(state.readingPositions[state.activeChapterId] || 0, getChapter(state.selectedBookId, state.activeChapterId).sentences.length - 1);
+        state.tab = 'reader';
+        playTone('tap'); render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (action === 'locked-msg') {
+        playTone('wrong');
+        showToast('🔒 Completa el examen del capítulo anterior para desbloquear este.');
+      } else if (action === 'back-to-path') {
+        stopAllSpeech(); state.tab = 'path'; render();
+      } else if (action === 'back-to-guide') {
+        stopAllSpeech(); state.readerMode = 'guide'; state.tab = 'reader'; render();
+      } else if (action === 'set-reader-mode') {
+        stopAllSpeech(); state.readerMode = target.dataset.mode; playTone('tap'); render();
+        if (state.readerMode === 'guide') speakGuideAt(0);
+      } else if (action === 'continue-reading') {
+        stopAllSpeech();
+        const book = getBook(state.selectedBookId);
+        const chapter = getChapter(book.id, state.activeChapterId);
+        if (!state.completedChapters.includes(chapter.id)) {
+          state.completedChapters.push(chapter.id);
+          recordActivity('completed', book, chapter);
+        }
+        const next = book.chapters[book.chapters.indexOf(chapter) + 1];
+        if (next) {
+          state.activeChapterId = next.id; state.readerMode = 'read';
+          state.currentSentenceIdx = state.readingPositions[next.id] || 0;
+          recordActivity('opened', book, next);
+        } else { state.tab = 'path'; }
+        saveState(); render(); window.scrollTo({top:0, behavior:'smooth'});
+      } else if (action === 'set-age-mode') {
+        stopAllSpeech(); state.ageMode = target.dataset.age; saveState(); playTone('tap'); render();
+      } else if (action === 'font-dec') {
+        state.fontSize = Math.max(14, state.fontSize - 2); saveState(); renderReaderControlsAndText();
+      } else if (action === 'font-inc') {
+        state.fontSize = Math.min(22, state.fontSize + 2); saveState(); renderReaderControlsAndText();
+      } else if (action === 'toggle-serif') {
+        state.serifFont = !state.serifFont; saveState(); renderReaderControlsAndText();
+      } else if (action === 'toggle-watermark') {
+        state.showWatermark = !state.showWatermark; saveState(); renderReaderControlsAndText();
+        showToast(state.showWatermark ? '🖼️ Ilustración de fondo activada' : '🖼️ Ilustración de fondo oculta');
+      } else if (action === 'toggle-audio-settings') {
+        refreshVoices();
+        state.showAudioSettings = !state.showAudioSettings;
+        renderReaderControlsAndText();
+      } else if (action === 'set-ambient') {
+        const amb = target.dataset.ambient;
+        state.ambientType = amb;
+        startAmbientSound(amb);
+        renderReaderControlsAndText();
+      } else if (action === 'set-sleep') {
+        setSleepTimer(Number(target.dataset.min) || 0);
+      } else if (action === 'toggle-play') {
+        if (state.isPlaying) { pausePlayback(); }
+        else { speakSentenceAt(state.currentSentenceIdx); }
+      } else if (action === 'toggle-play-guide') {
+        if (state.isPlayingGuide) { pausePlayback(); }
+        else { speakGuideAt(Math.max(0, state.guideSectionIdx)); }
+      } else if (action === 'play-guide-section') {
+        const sec = Number(target.dataset.sec) || 0;
+        speakGuideAt(sec, true);
+      } else if (action === 'jump-sentence') {
+        if (e.target.closest('[data-action="open-glossary"]')) return;
+        speakSentenceAt(Number(target.dataset.idx) || 0, true);
+      } else if (action === 'cycle-speed') {
+        const speeds = [0.8, 0.9, 1.0, 1.2, 1.4];
+        const currIdx = speeds.indexOf(state.speechRate);
+        state.speechRate = speeds[(currIdx + 1) % speeds.length];
+        saveState();
+        if (state.isPlaying) speakSentenceAt(state.currentSentenceIdx);
+        else if (state.isPlayingGuide) speakGuideAt(Math.max(0, state.guideSectionIdx));
+        else renderReaderControlsAndText();
+      } else if (action === 'toggle-quote') {
+        const idx = Number(target.dataset.idx) || 0;
+        const book = getBook(state.selectedBookId);
+        const chapter = getChapter(state.selectedBookId, state.activeChapterId);
+        const text = chapter.sentences[idx];
+        const existsIdx = state.savedQuotes.findIndex(q => q.text === text);
+        if (existsIdx >= 0) {
+          state.savedQuotes.splice(existsIdx, 1);
+          showToast('Frase quitada de tus guardados');
+        } else {
+          state.savedQuotes.unshift({ bookTitle: book.title, chapterTitle: chapter.title, text });
+          playTone('correct');
+          showToast('🔖 Frase guardada en tu Cuaderno');
+        }
+        saveState(); renderReaderControlsAndText();
+      } else if (action === 'save-chapter-note') {
+        const inp = document.getElementById('chapter-note-input');
+        if (inp && state.activeChapterId) {
+          state.chapterNotes[state.activeChapterId] = inp.value.trim();
+          saveState(); playTone('correct');
+          showToast('📝 Nota guardada en tu Cuaderno');
+        }
+      } else if (action === 'open-glossary') {
+        const word = target.dataset.word;
+        const chapter = getChapter(state.selectedBookId, state.activeChapterId);
+        const entry = chapter.glossary && Object.entries(chapter.glossary).find(([k]) => k.toLowerCase() === word.toLowerCase());
+        if (entry) {
+          state.activeGlossary = { word: entry[0], meaning: entry[1].meaning, example: entry[1].example };
+          if (!state.wordsExplored.includes(entry[0])) {
+            state.wordsExplored.push(entry[0]);
+            recordActivity();
+            saveState();
+          }
+          document.getElementById('glossary-title').textContent = entry[0];
+          document.getElementById('glossary-meaning').textContent = entry[1].meaning;
+          document.getElementById('glossary-example').textContent = entry[1].example;
+          const modal = document.getElementById('glossary-modal');
+          modal.classList.remove('hidden'); modal.classList.add('flex');
+          playTone('tap');
+          if (window.lucide) lucide.createIcons();
+        }
+      } else if (action === 'speak-glossary') {
+        if (state.activeGlossary) {
+          stopAllSpeech();
+          const g = state.activeGlossary;
+          speakTextSegment(`${g.word}. Significa: ${g.meaning}. Por ejemplo: ${g.example}`, () => {});
+        }
+      } else if (action === 'close-glossary') {
+        const modal = document.getElementById('glossary-modal');
+        modal.classList.add('hidden'); modal.classList.remove('flex');
+      } else if (action === 'set-notebook-tab') {
+        state.notebookSubTab = target.dataset.sub;
+        state.flashcardFlipped = false;
+        playTone('tap'); render();
+      } else if (action === 'speak-quote') {
+        const q = state.savedQuotes[Number(target.dataset.idx)];
+        if (q) { stopAllSpeech(); speakTextSegment(q.text, () => {}); }
+      } else if (action === 'delete-quote') {
+        state.savedQuotes.splice(Number(target.dataset.idx), 1);
+        saveState(); render();
+      } else if (action === 'flip-flashcard') {
+        state.flashcardFlipped = !state.flashcardFlipped;
+        playTone('tap'); render();
+      } else if (action === 'next-flashcard') {
+        state.flashcardIdx += 1;
+        state.flashcardFlipped = false;
+        playTone('tap'); render();
+      } else if (action === 'review-again' || action === 'review-known') {
+        const cards = getReviewCards();
+        const card = cards[state.flashcardIdx % Math.max(1, cards.length)];
+        if (!card) return;
+        const key = reviewKey(card), previous = state.reviewSchedule[key]?.interval || 0;
+        const interval = action === 'review-again' ? 0 : Math.min(30, Math.max(3, previous * 2));
+        state.reviewSchedule[key] = { interval, due: Date.now() + (interval ? interval*86400000 : 600000) };
+        state.flashcardIdx = 0; state.flashcardFlipped = false;
+        recordActivity(); saveState(); render();
+        showToast(interval ? 'Próximo repaso en ' + interval + ' días.' : 'Repasa esta palabra en 10 minutos.');
+      } else if (action === 'speak-flashcard') {
+        const cards = getReviewCards();
+        const card = cards[state.flashcardIdx % Math.max(1, cards.length)];
+        if (card) { stopAllSpeech(); speakTextSegment(`${card.word}. ${card.meaning}`, () => {}); }
+      } else if (action === 'start-quiz') {
+        stopAllSpeech();
+        const hearts = state.extraHeartReady ? 4 : 3;
+        state.extraHeartReady = false;
+        saveState();
+        state.quiz = { isLightning:false, orders: getChapter(state.selectedBookId, state.activeChapterId).quiz.map(q => shuffleIndices(q.options.length)), index: 0, hearts, selected: null, checked: false, isCorrect: false, correctCount: 0, finished: false, earnedXp: 0 };
+        state.tab = 'quiz'; playTone('tap'); render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (action === 'exit-quiz') {
+        state.tab = state.quiz?.isLightning ? 'path' : 'reader'; render();
+      } else if (action === 'select-option') {
+        if (!state.quiz || state.quiz.checked) return;
+        state.quiz.selected = Number(target.dataset.idx);
+        playTone('tap'); render();
+      } else if (action === 'check-answer') {
+        if (!state.quiz || state.quiz.selected === null || state.quiz.checked) return;
+        const chapter = state.quiz.isLightning ? {quiz:state.quiz.customQuestions} : getChapter(state.selectedBookId, state.activeChapterId);
+        const q = chapter.quiz[state.quiz.index];
+        state.quiz.checked = true;
+        state.quiz.isCorrect = state.quiz.selected === q.correct;
+        if (state.quiz.isCorrect) { state.quiz.correctCount += 1; playTone('correct'); }
+        else { state.quiz.hearts = Math.max(0, state.quiz.hearts - 1); playTone('wrong'); }
+        render();
+      } else if (action === 'next-question') {
+        if (!state.quiz) return;
+        const chapter = state.quiz.isLightning ? {id:'lightning', xp:40, quiz:state.quiz.customQuestions} : getChapter(state.selectedBookId, state.activeChapterId);
+        if (state.quiz.hearts <= 0) { state.quiz.finished = true; render(); return; }
+        if (state.quiz.index + 1 < chapter.quiz.length) {
+          state.quiz.index += 1; state.quiz.selected = null; state.quiz.checked = false; render();
+        } else {
+          state.quiz.finished = true;
+          const alreadyDone = state.completedChapters.includes(chapter.id);
+          const rewardedToday = state.quizRewards[chapter.id] === dayKey();
+          const earned = rewardedToday ? 0 : (alreadyDone ? Math.round(chapter.xp * 0.4) : chapter.xp);
+          if (!rewardedToday) state.gems += state.quiz.isLightning ? 35 : (alreadyDone ? 10 : 25);
+          state.quizRewards[chapter.id] = dayKey();
+          state.quiz.earnedXp = earned; state.xp += earned;
+          if (!state.quiz.isLightning && !alreadyDone) state.completedChapters.push(chapter.id);
+          if (state.quiz.isLightning) recordActivity();
+          else recordActivity('completed', getBook(state.selectedBookId), chapter);
+          if (state.quiz.correctCount === chapter.quiz.length) state.perfectQuizzes += 1;
+          saveState(); playTone('win'); render();
+          if (typeof confetti === 'function') confetti({ particleCount: 85, spread: 70, origin: { y: 0.6 } });
+        }
+      } else if (action === 'reset-progress') {
+        if (!confirm('¿Reiniciar tu progreso, historial, notas y frases guardadas?')) return;
+        stopAllSpeech(); stopAmbientSound();
+        state.xp = 0; state.streak = 0; state.gems = 50; state.streakShields = 0; state.extraHeartReady = false; state.completedChapters = []; state.perfectQuizzes = 0;
+        state.wordsExplored = []; state.dailyRewardClaimed = false; state.rewardDay = ''; state.activityDays = []; state.history = []; state.reviewSchedule = {}; state.quizRewards = {}; state.readingPositions = {}; state.streak = 0; state.savedQuotes = []; state.chapterNotes = {};
+        saveState(); showToast('🔄 Progreso reiniciado'); render();
+      }
+    });
+
+    // Input & Change handlers for voice selector, calm mode checkbox, ambient volume
+    document.addEventListener('change', (e) => {
+      const target = e.target;
+      if (target?.dataset?.action === 'seek-narration') {
+        const idx = Number(target.value) || 0;
+        if (state.isPlaying) speakSentenceAt(idx, true);
+        else {
+          narrationPlayer.stop();
+          state.currentSentenceIdx = idx;
+          const chapter = getChapter(state.selectedBookId, state.activeChapterId);
+          if (chapter) state.readingPositions[chapter.id] = idx;
+          saveState(); renderReaderControlsAndText();
+        }
+        return;
+      }
+      if (!target || !target.dataset) return;
+      if (target.dataset.action === 'toggle-calm') {
+        state.calmMode = target.checked;
+        state.speechRate = state.calmMode ? 0.95 : 1.2;
+        saveState();
+        if (state.isPlaying) speakSentenceAt(state.currentSentenceIdx);
+        else if (state.isPlayingGuide) speakGuideAt(Math.max(0, state.guideSectionIdx));
+        else renderReaderControlsAndText();
+        showToast(state.calmMode ? '🎧 Modo tranquilo activado' : '⚡ Modo normal activado');
+      } else if (target.dataset.action === 'change-voice') {
+        state.selectedVoiceURI = target.value;
+        state.voiceChosen = true;
+        saveState();
+        showToast('🗣️ Voz del narrador actualizada');
+      }
+    });
+
+    document.addEventListener('input', (e) => {
+      const target = e.target;
+      if (target?.dataset?.action === 'seek-narration') return;
+      if (target?.dataset?.action === 'library-search') {
+        state.librarySearch = target.value;
+        const pos = target.selectionStart;
+        render();
+        const input = document.getElementById('lib-search-inp');
+        if (input) { input.focus(); try { input.setSelectionRange(pos, pos); } catch {} }
+      }
+      if (target && target.dataset && target.dataset.action === 'ambient-vol') {
+        updateAmbientVolume(Number(target.value));
+      }
+    });
+
+    // Handle Custom Book Creation Form
+    document.addEventListener('submit', (e) => {
+      if (e.target && e.target.id === 'create-book-form') {
+        e.preventDefault();
+        const title = document.getElementById('inp-title').value.trim();
+        const chTitle = document.getElementById('inp-chapter').value.trim();
+        const rawText = document.getElementById('inp-text').value.trim();
+        const meaning = document.getElementById('inp-meaning').value.trim();
+
+        const sentences = rawText.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s.length > 3);
+        if (sentences.length < 2) {
+          showToast('✍️ Escribe al menos 2 frases separadas por punto.');
+          return;
+        }
+
+        const id = 'custom-' + Date.now();
+        const chId = id + '-c1';
+        state.customBooks.unshift({
+          id, title, author: 'Creado por ti', badge: 'Mi Biblioteca', ageTag: 'Personalizado',
+          accent: 'from-cyan-600 via-blue-700 to-slate-900', emoji: '📖', cover: '', description: meaning,
+          chapters: [{
+            id: chId, number: 1, title: chTitle, duration: `${Math.max(1, Math.ceil(sentences.length / 4))} min`, xp: 50,
+            sentences, glossary: {},
+            guide: {
+              kids: {
+                summary: sentences[0] + ' ' + sentences[sentences.length - 1],
+                meaning,
+                characters: 'Observa cómo actúan los protagonistas en cada frase y qué decisión toman al final.'
+              },
+              teens: {
+                summary: `Este capítulo desarrolla ${sentences.length} ideas clave que desembocan en: "${sentences[sentences.length - 1]}"`,
+                meaning,
+                characters: 'Analiza la intención detrás de las acciones narradas y compárala con la idea principal.'
+              }
+            },
+            quiz: [
+              {
+                type: 'choice',
+                question: `¿Cuál es la idea principal o enseñanza de "${chTitle}"?`,
+                options: [meaning, 'No tiene ninguna relación con la historia', 'Solo describe un paisaje sin importancia'],
+                correct: 0,
+                explanation: `Exacto: la enseñanza central que definiste para este capítulo es "${meaning}".`
+              },
+              {
+                type: 'boolean',
+                question: `Verdadero o Falso: El capítulo comienza diciendo "${sentences[0].slice(0, 65)}${sentences[0].length > 65 ? '...' : ''}"`,
+                options: ['Verdadero', 'Falso'],
+                correct: 0,
+                explanation: 'Verdadero. Esa es la frase de apertura exacta del texto que agregaste.'
+              }
+            ]
+          }]
+        });
+
+        state.selectedBookId = id; state.activeChapterId = chId; state.readerMode = 'read';
+        state.currentSentenceIdx = 0; state.tab = 'reader';
+        saveState(); playTone('win');
+        showToast('✨ ¡Tu capítulo interactivo está listo!');
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    // Initialize
+    loadState();
+    render();
+  </script>
+  <script src="library-covers.js"></script>
+  <script src="book-covers.js"></script>
+  <script src="editorial-scenes.js"></script>
+  <script src="ui.js"></script>
+  <script>
+    window.WannaCloud = {
+      isOffline: true,
+      queue() {},
+      panel() {
+        return `<section class="wv-panel wv-account mb-5">
+          <div class="wv-kicker mb-2">Modo sin WiFi</div>
+          <h2 class="text-xl font-black mb-1">WannaVerse Offline</h2>
+          <p class="wv-status opacity-80" role="status">100% local · Todos los 33 libros, 33 portadas, 902 ilustraciones y 1.029 audios de Luis funcionan sin internet. Tu progreso se guarda en este dispositivo.</p>
+        </section>`;
+      }
+    };
+  </script>
+</body>
+</html>

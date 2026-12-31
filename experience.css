@@ -1,0 +1,47 @@
+/* Identidad, lectura enfocada y controles táctiles. */
+#auth-gate {
+  position:relative; isolation:isolate;
+  background-image:linear-gradient(100deg,#081421 0%,#0a1b2ce8 34%,#10223c80 70%,#081421a6 100%),url('./assets/login-world.webp');
+}
+.wv-gate-layout{max-width:1280px;grid-template-columns:minmax(0,1fr) minmax(320px,390px);gap:clamp(32px,6vw,110px)}
+.wv-gate-brand{font-size:25px;letter-spacing:-1.2px;gap:12px}
+.wv-gate-brand img{width:52px;height:52px;filter:drop-shadow(0 5px 16px #0005)}
+.wv-gate-story h1{max-width:740px;font-family:Lora,Georgia,serif;font-weight:400;letter-spacing:-.055em;line-height:1.04}
+.wv-gate-story p{max-width:480px;color:#d2e2ec}
+.wv-gate-card{background:#101f30f2;border:1px solid #b2d7dc35;box-shadow:0 26px 80px #0006;border-radius:26px}
+.wv-google-button{min-height:50px;box-shadow:0 3px 12px #0002}
+.wv-gate-link{color:#82e7d1;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.wv-gate-link[hidden]{display:none}
+.wv-reader-player{position:sticky;top:72px;z-index:15;box-shadow:0 8px 24px #0002}
+.wv-reader-player .wv-play{width:48px;height:48px;flex-basis:48px}
+.wv-companion-title{font-family:Lora,Georgia,serif;font-size:21px;color:var(--brand);margin:26px 10px 8px;border-top:1px solid var(--line);padding-top:20px}
+.wv-sentence{position:relative;scroll-margin-top:200px;transition:background .35s ease,border-color .35s ease;border-left:3px solid transparent}
+.wv-sentence p{line-height:1.8}
+.wv-sentence.sentence-active{border-left-color:var(--brand)!important;background:linear-gradient(90deg,#20c99d29,#20c99d08)!important;animation:reading-focus .45s ease-out}
+@keyframes reading-focus{from{box-shadow:inset 0 0 0 2px #3ddc9f55}to{box-shadow:inset 0 0 0 0 transparent}}
+.wv-btn,.wv-link,.wv-play,.nav-btn,.wv-tabs button,.wv-row{touch-action:manipulation}
+.wv-link{min-height:44px}
+.wv-save{min-width:40px;min-height:40px}
+#bottom-nav{padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(max-width:720px){
+  #auth-gate{padding:22px;background-image:linear-gradient(180deg,#0a182768 0%,#091827b8 25%,#08121f 55%),url('./assets/login-world.webp');background-size:cover;background-position:center}
+  .wv-gate-layout{grid-template-columns:1fr;gap:22px;max-width:460px}
+  .wv-gate-intro{gap:clamp(32px,9vh,90px);min-height:0}
+  .wv-gate-brand img{width:46px;height:46px}
+  .wv-gate-story h1{font-size:clamp(38px,10vw,54px)}
+  .wv-gate-card{padding:22px}
+  main#app-main{padding:16px 14px calc(96px + env(safe-area-inset-bottom,0px))}
+  .wv-narrow{width:100%}
+  .wv-stack>*+*{margin-top:14px}
+  .wv-card{padding:16px;border-radius:18px}
+  .wv-reader-player{top:64px;padding:12px 14px}
+  .wv-sentence{padding:8px 6px}
+  .wv-sentence p{line-height:1.7}
+  .wv-toolbar .wv-field{min-width:0;width:100%;flex-basis:100%!important}
+  .wv-grid{grid-template-columns:1fr}
+  .wv-btn{min-height:48px}
+  #bottom-nav .nav-btn{min-height:56px}
+}
+@media(prefers-reduced-motion:reduce){
+  .wv-sentence.sentence-active{animation:none}
+}

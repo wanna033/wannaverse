@@ -3,6 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a1728" />
+  <meta name="description" content="WannaVerse reúne lecturas narradas, explicaciones y herramientas de comprensión para aprender a tu ritmo." />
+  <link rel="canonical" href="https://wanna033.github.io/wannaverse/" />
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:site_name" content="WannaVerse" />
+  <meta property="og:title" content="WannaVerse — Lee, escucha y comprende" />
+  <meta property="og:description" content="Explora una biblioteca de lecturas narradas y explicaciones para aprender a tu ritmo." />
+  <meta property="og:url" content="https://wanna033.github.io/wannaverse/" />
+  <meta property="og:image" content="https://wanna033.github.io/wannaverse/assets/share-card-v2.jpg" />
+  <meta property="og:image:secure_url" content="https://wanna033.github.io/wannaverse/assets/share-card-v2.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="WannaVerse, biblioteca de lectura y audio" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="polish.css" />
   <style>
     html:not(.wv-authenticated) body > :not(#auth-gate):not(script){display:none!important}
@@ -11,6 +28,7 @@
   <title>WannaVerse — Escucha, entiende y domina cada libro</title>
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="redesign.css" />
+  <link rel="stylesheet" href="experience.css" />
   <script src="assets/lucide.min.js"></script>
   <script src="assets/confetti.js"></script>
   <style>
@@ -91,6 +109,8 @@
       </button>
       <button type="button" class="wv-small" data-cloud="retry" id="gate-retry" hidden>Reintentar</button>
       <button type="button" class="wv-small" data-cloud="logout" id="gate-logout" hidden>Cerrar sesión</button>
+      <a id="gate-web-link" class="wv-gate-link" href="https://wanna033.github.io/wannaverse/" target="_blank" rel="noopener noreferrer" hidden>Abrir WannaVerse en la web</a>
+      <p id="gate-browser-hint" hidden>Si Google no abre desde esta aplicación, usa el menú para abrir el enlace en Chrome o Safari.</p>
       <p id="gate-status" role="status" aria-live="polite">Comprobando sesión…</p>
       <noscript>Activa JavaScript para iniciar sesión.</noscript>
       </div>
@@ -199,6 +219,7 @@
   <script src="content/piense-rico.js"></script>
   <script src="content/siete-habitos.js"></script>
   <script src="original-books.js"></script>
+  <script src="content/reading-companion.js"></script>
   <script src="assets/narration/manifest.js"></script>
   <script src="narration.js"></script>
   <script>
@@ -415,8 +436,7 @@
       return book.chapters.find(c => c.id === chapterId) || book.chapters[0];
     }
     function isChapterUnlocked(book, idx) {
-      if (idx === 0) return true;
-      return state.completedChapters.includes(book.chapters[idx - 1].id);
+      return idx >= 0 && idx < book.chapters.length;
     }
     function reviewKey(card) { return JSON.stringify([card.bookTitle, card.word]); }
     function getReviewCards() {
@@ -689,10 +709,7 @@
       state.currentSentenceIdx = idx;
       state.readingPositions[chapter.id] = idx;
       saveState();
-      const scenes = window.WannaEditorialScenes?.[state.selectedBookId]?.[chapter.id] || chapter.illustrations || [];
-      const sceneAt = n => scenes.reduce((a, scene, i) => n >= (scene.fromSentence || 0) ? i : a, 0);
-      if (sceneAt(previous) !== sceneAt(idx)) renderReaderControlsAndText();
-      else {
+      {
         const old = document.getElementById('sentence-' + previous);
         const active = document.getElementById('sentence-' + idx);
         if (old && old !== active) {
@@ -707,12 +724,13 @@
         if (position) position.textContent = 'Frase ' + (idx + 1) + ' de ' + chapter.sentences.length;
         const progress = document.getElementById('reader-progress');
         if (progress) progress.value = idx;
+        if (typeof window.syncEditorialScene === 'function') window.syncEditorialScene(chapter, idx);
       }
       const active = document.getElementById('sentence-' + idx);
       if (active) {
         const rect = active.getBoundingClientRect();
-        if (rect.top < 70 || rect.bottom > window.innerHeight - 80)
-          active.scrollIntoView({behavior:'smooth', block:'center'});
+        if (rect.top < 190 || rect.bottom > window.innerHeight - 85)
+          active.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'center'});
       }
     }
     function finishReading() {
@@ -1746,6 +1764,22 @@
         stopAllSpeech(); state.readerMode = 'guide'; state.tab = 'reader'; render();
       } else if (action === 'set-reader-mode') {
         stopAllSpeech(); state.readerMode = target.dataset.mode; playTone('tap'); render();
+        if (state.readerMode === 'guide') speakGuideAt(0);
+      } else if (action === 'continue-reading') {
+        stopAllSpeech();
+        const book = getBook(state.selectedBookId);
+        const chapter = getChapter(book.id, state.activeChapterId);
+        if (!state.completedChapters.includes(chapter.id)) {
+          state.completedChapters.push(chapter.id);
+          recordActivity('completed', book, chapter);
+        }
+        const next = book.chapters[book.chapters.indexOf(chapter) + 1];
+        if (next) {
+          state.activeChapterId = next.id; state.readerMode = 'read';
+          state.currentSentenceIdx = state.readingPositions[next.id] || 0;
+          recordActivity('opened', book, next);
+        } else { state.tab = 'path'; }
+        saveState(); render(); window.scrollTo({top:0, behavior:'smooth'});
       } else if (action === 'set-age-mode') {
         stopAllSpeech(); state.ageMode = target.dataset.age; saveState(); playTone('tap'); render();
       } else if (action === 'font-dec') {
@@ -2036,8 +2070,9 @@
     loadState();
     render();
   </script>
+  <script src="library-covers.js"></script>
+  <script src="book-covers.js"></script>
   <script src="editorial-scenes.js"></script>
-  <script src="visual-scenes.js"></script>
   <script src="ui.js"></script>
   <script src="config.js"></script>
   <script src="assets/firebase.js"></script>

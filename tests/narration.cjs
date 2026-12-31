@@ -78,7 +78,6 @@ for (const track of tracks) {
     assert.ok(await page.evaluate(() => narrationPlayer.audio.currentTime >= WannaNarrationManifest[narrationPlayer.key].cues[state.currentSentenceIdx] - 0.3));
     assert.equal(idx, Math.min(2, await page.locator('#reader-progress').getAttribute('max') * 1));
     await page.locator('[data-action="set-reader-mode"][data-mode="guide"]').first().click();
-    await page.locator('[data-action="toggle-play-guide"]').click();
     await page.waitForFunction(() => state.isPlayingGuide && narrationPlayer.audio && narrationPlayer.audio.currentTime > 0.3);
     await page.locator('[data-action="play-guide-section"][data-sec="2"]').click();
     assert.equal(await page.evaluate(() => state.guideSectionIdx), 2);

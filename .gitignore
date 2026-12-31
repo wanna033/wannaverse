@@ -1,4 +1,5 @@
 node_modules/
+Microsoft/
 .env*
 !.env.example
 *.log
@@ -6,3 +7,5 @@ node_modules/
 .merge_gemini.py
 .prepare_wannaverse.py
 .enhance_wannaverse.py
+assets/artwork/museum/
+assets/artwork/original/

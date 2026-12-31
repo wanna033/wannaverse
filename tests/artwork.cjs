@@ -10,10 +10,16 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 for (const match of html.matchAll(/<script src="content\/([^"]+\.js)"/g)) require('../content/' + match[1]);
 require('../original-books.js');
 require('../editorial-scenes.js');
+require('../book-covers.js');
+if (fs.existsSync(path.join(root, 'library-covers.js'))) require('../library-covers.js');
 for (const book of [...WannaVerseCatalog, ...WannaOriginalBooks]) {
+  const coverSrc = WannaBookCovers[book.id]?.src || global.WannaLibraryCovers?.[book.id];
+  assert.ok(coverSrc && fs.existsSync(path.join(root, coverSrc)), 'Falta portada original de ' + book.id);
   for (const chapter of book.chapters) {
     const scenes = WannaEditorialScenes[book.id]?.[chapter.id];
-    assert.equal(scenes?.length, 2, 'Faltan láminas en ' + chapter.id);
+    assert.equal(scenes?.length, 4, 'Faltan 4 láminas en ' + chapter.id);
+    const uniqueSrcs = new Set(scenes.map(s => s.src));
+    assert.equal(uniqueSrcs.size, 4, 'Láminas repetidas en el mismo capítulo ' + chapter.id);
     for (const scene of scenes) {
       assert.match(scene.src, /^assets\/illustrations\/editorial\/[a-f0-9]+\.webp$/);
       assert.ok(fs.existsSync(path.join(root, scene.src)), 'Falta ' + scene.src);
@@ -38,15 +44,25 @@ const executablePath = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome
       if (process.env.ART_SCREENSHOTS) await page.screenshot({path:process.env.ART_SCREENSHOTS + '/login-' + viewport.width + '.png'});
       await page.locator('#auth-gate [data-cloud="login"]').click();
       await page.locator('[data-tab="library"]').last().click();
+      const cover = page.locator('.wv-book img').first();
+      await cover.evaluate(img => img.decode());
+      assert.ok(await cover.evaluate(img => img.naturalWidth >= 600));
+      if (process.env.ART_SCREENSHOTS) await page.screenshot({path:process.env.ART_SCREENSHOTS + '/library-' + viewport.width + '.png'});
       await page.locator('[data-action="select-book"][data-book="principito"]').click();
       await page.locator('[data-action="open-chapter"][data-book="principito"]').first().click();
-      const image = page.locator('.wv-editorial-plate img');
-      await image.waitFor();
-      await image.evaluate(img => img.decode());
-      assert.ok(await image.evaluate(img => img.naturalWidth >= 1000));
+      const sceneImg = page.locator('.wv-editorial-plate img').first();
+      await sceneImg.evaluate(img => img.decode());
+      assert.ok(await sceneImg.evaluate(img => img.naturalWidth >= 1000));
+      assert.equal(await page.locator('.wv-scene-controls button').count(), 4);
+      assert.ok(await page.locator('.wv-sentence').count() > 5);
       if (process.env.ART_SCREENSHOTS) await page.screenshot({path:process.env.ART_SCREENSHOTS + '/reader-' + viewport.width + '.png'});
+      await page.locator('[data-action="set-reader-mode"][data-mode="guide"]').first().click();
+      await page.waitForFunction(() => state.isPlayingGuide);
+      await page.locator('[data-action="continue-reading"]').click();
+      assert.equal(await page.evaluate(() => state.activeChapterId), await page.evaluate(() => getBook(state.selectedBookId).chapters[1].id));
+      assert.equal(await page.locator('[data-action="start-quiz"]').count(), 0);
       await page.close();
     }
-    console.log('OK: láminas de todos los capítulos y presentación móvil y escritorio.');
+    console.log('OK: portadas originales (33), 4 ilustraciones únicas por capítulo, explicación automática y navegación.');
   } finally { if (browser) await browser.close(); server.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

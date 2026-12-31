@@ -5,14 +5,21 @@ Biblioteca interactiva de lectura, escucha y comprensión. El sitio está en [Gi
 ## Experiencia
 
 - Inicio, Biblioteca, Repaso y Perfil.
-- Lectura por frases con narración, escenas ilustradas y posición guardada.
+- Lectura ampliada por frases con narración sincronizada, resaltado y posición guardada.
 - Guías de comprensión, glosario, preguntas, notas y repaso programado.
 - Acceso obligatorio con Google para usar la interfaz. Firestore guarda el progreso por cuenta.
+- «Entender y escuchar» abre y reproduce la explicación. Se puede avanzar al siguiente capítulo sin hacer un examen.
 - 33 entradas de catálogo. La mayoría son guías de ideas redactadas para el proyecto. Consulta `AUDITORIA_CONTENIDO.md` para conocer su alcance.
 
 ## Ilustraciones
 
-Las láminas editoriales se sirven localmente y cambian según la posición de lectura. Combinan acuarelas ya presentes en el proyecto con composiciones de obras históricas acreditadas. Consulta `ARTWORK.md` y `assets/artwork/heritage/sources.json` para identificar las fuentes. Las animaciones respetan la preferencia de movimiento reducido.
+Las láminas editoriales se usan como portadas en la biblioteca. El lector se concentra en el texto y su resaltado animado. Consulta `ARTWORK.md` y `assets/artwork/heritage/sources.json` para identificar las fuentes. Las animaciones respetan la preferencia de movimiento reducido.
+
+La tarjeta de WhatsApp utiliza los metadatos Open Graph de `index.html` y `assets/share-card-v2.jpg`. Se puede reconstruir con `node scripts/build-share-card.cjs`.
+
+## Acceso
+
+Google requiere un dominio autorizado. Abre [la web oficial](https://wanna033.github.io/wannaverse/) para iniciar sesión. Abrir `index.html` mediante `file:` no permite autenticar con Firebase. Para desarrollo se puede usar `npm run serve` con un dominio de pruebas autorizado en Firebase.
 
 ## Desarrollo
 

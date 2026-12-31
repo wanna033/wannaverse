@@ -16,6 +16,7 @@ require('../content/el-alquimista.js');
 require('../content/piense-rico.js');
 require('../content/siete-habitos.js');
 require('../original-books.js');
+require('../content/reading-companion.js');
 const labels = ['¿De qué trata este capítulo? ', 'El significado oculto. ', 'Personajes y por qué actúan así. '];
 const tracks = [];
 for (const book of [...WannaOriginalBooks, ...WannaVerseCatalog]) {

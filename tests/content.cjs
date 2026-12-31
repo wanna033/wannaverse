@@ -20,6 +20,7 @@ require('../content/el-alquimista.js');
 require('../content/piense-rico.js');
 require('../content/siete-habitos.js');
 require('../original-books.js');
+require('../content/reading-companion.js');
 
 const root = path.resolve(__dirname, '..');
 const ids = new Set();

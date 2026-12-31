@@ -140,8 +140,9 @@
       signingIn = true; status = 'Abriendo Google…'; refresh();
       try {
         const { error } = await client.auth.signInWithOAuth({ provider:'google' });
-        if (error) status = 'No se pudo iniciar Google: ' + error.message;
-      } finally { signingIn = false; refresh(); }
+        if (error) status = authMessage(error);
+      } catch (error) { status = authMessage(error); }
+      finally { signingIn = false; refresh(); }
     } else if (action === 'logout') {
       if (busy) await busy;
       if (dirty) await flush();
@@ -173,6 +174,23 @@
       app.switchStorage(cacheKey(user.id), data); queue(); await flush();
     }
   }
+  function authMessage(error) {
+    switch (error?.code) {
+      case 'auth/unauthorized-domain':
+        return 'Este dominio no está autorizado para Google. Abre la versión oficial de WannaVerse.';
+      case 'auth/popup-blocked':
+        return 'El navegador bloqueó la ventana de Google. Permite ventanas emergentes o abre el enlace en Chrome o Safari.';
+      case 'auth/popup-closed-by-user':
+      case 'auth/cancelled-popup-request':
+        return 'El inicio de sesión se canceló. Puedes intentarlo de nuevo.';
+      case 'auth/network-request-failed':
+        return 'No hay conexión con Google. Revisa tu conexión e inténtalo de nuevo.';
+      case 'auth/operation-not-supported-in-this-environment':
+        return 'Abre WannaVerse en un navegador compatible para iniciar sesión.';
+      default:
+        return 'No se pudo iniciar sesión con Google. Inténtalo de nuevo desde la web oficial.';
+    }
+  }
   window.WannaCloud = { panel, queue };
   document.addEventListener('click', e => {
     const button = e.target.closest('[data-cloud]');
@@ -182,6 +200,21 @@
       status = 'No se pudo completar la operación. Reintenta cuando tengas conexión.'; refresh();
     }).finally(() => { button.disabled = false; });
   });
+  // OAuth requiere un origen HTTP(S) autorizado. Los archivos locales no lo tienen.
+  if (location.protocol === 'file:') {
+    authChecking = false;
+    status = 'Para iniciar sesión, abre la versión web oficial. Google no admite el acceso desde archivos locales.';
+    const link = document.getElementById('gate-web-link');
+    if (link) link.hidden = false;
+    refresh();
+    return;
+  }
+  if (/WhatsApp|FBAN|FBAV|Instagram/i.test(navigator.userAgent)) {
+    const link = document.getElementById('gate-web-link');
+    if (link) { link.hidden = false; link.textContent = 'Abrir enlace oficial'; }
+    const hint = document.getElementById('gate-browser-hint');
+    if (hint) hint.hidden = false;
+  }
   window.addEventListener('online', () => { if (dirty && !conflict) flush(); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && dirty) flush(); });
   if (!configured) {

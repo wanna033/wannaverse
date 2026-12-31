@@ -5,7 +5,7 @@
   "description": "Lectura interactiva con audio, comprensión e historial personal",
   "scripts": {
     "build": "tailwindcss -c tailwind.config.cjs -i tailwind.input.css -o styles.css --minify && esbuild scripts/firebase-adapter.js --bundle --minify --format=iife --global-name=WannaFirebaseAdapter --outfile=assets/firebase.js",
-    "test": "node tests/smoke.cjs && node tests/cloud.cjs",
+    "test": "node tests/smoke.cjs && node tests/cloud.cjs && node tests/narration.cjs",
     "serve": "node scripts/serve.cjs"
   },
   "devDependencies": {

@@ -71,11 +71,20 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-wanna-bg dark:text-slate-100 min-h-screen flex flex-col">
   <section id="auth-gate" aria-labelledby="auth-title">
-    <div class="wv-gate-card">
-      <img src="assets/mark.svg" alt="" width="72" height="72" />
-      <div class="wv-kicker">WannaVerse</div>
-      <h1 id="auth-title">Tu espacio de lectura</h1>
-      <p>Inicia sesión para acceder a los libros, guardar tu progreso y recuperar tu historial.</p>
+    <div class="wv-gate-layout">
+      <div class="wv-gate-intro">
+        <div class="wv-gate-brand"><img src="assets/mark.svg" alt="" width="44" height="44" /><span>WannaVerse</span></div>
+        <div class="wv-gate-story">
+          <div class="wv-gate-eyebrow"><span></span> Biblioteca de lectura y audio</div>
+          <h1>Una historia en cada escucha.</h1>
+          <p>Explora libros ilustrados, escucha a tu ritmo y descubre lo que hay detrás de cada capítulo.</p>
+          <div class="wv-gate-tags"><span>◉ Narración neuronal</span><span>✦ Lectura guiada</span></div>
+        </div>
+      </div>
+      <div class="wv-gate-card">
+      <div class="wv-kicker">Tu cuenta</div>
+      <h2 id="auth-title">Bienvenido a WannaVerse</h2>
+      <p>Inicia sesión con Google para recuperar tu biblioteca y guardar tu progreso.</p>
       <button type="button" class="wv-google-button" data-cloud="login" disabled>
         <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.7-.4-4H24v7.6h11c-.5 2.5-2 4.6-4.2 6v5h6.7c3.9-3.6 6.1-8.7 6.1-14.6z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.7-5c-1.8 1.2-4.1 1.9-6.8 1.9-5.3 0-9.8-3.6-11.4-8.5h-6.9v5.3C9.1 39.5 16 44 24 44z"/><path fill="#FBBC05" d="M12.6 27.5a12 12 0 0 1 0-7v-5.3H5.7a20 20 0 0 0 0 17.6l6.9-5.3z"/><path fill="#EA4335" d="M24 12c3 0 5.6 1 7.7 3l5.8-5.8C34 5.9 29.5 4 24 4 16 4 9.1 8.5 5.7 15.2l6.9 5.3C14.2 15.6 18.7 12 24 12z"/></svg>
         Continuar con Google
@@ -84,6 +93,7 @@
       <button type="button" class="wv-small" data-cloud="logout" id="gate-logout" hidden>Cerrar sesión</button>
       <p id="gate-status" role="status" aria-live="polite">Comprobando sesión…</p>
       <noscript>Activa JavaScript para iniciar sesión.</noscript>
+      </div>
     </div>
   </section>
 
@@ -192,6 +202,8 @@
 
   <script src="catalog-v5.js"></script>
   <script src="original-books.js"></script>
+  <script src="assets/narration/manifest.js"></script>
+  <script src="narration.js"></script>
   <script>
     // =========================================================================
     // 1. BOOK CATALOG (With Classic Book Cover Illustrations)
@@ -533,7 +545,7 @@
 
         const filter = ctx.createBiquadFilter();
         const masterGain = ctx.createGain();
-        masterGain.gain.setValueAtTime(state.ambientVolume * 0.35, ctx.currentTime);
+        masterGain.gain.setValueAtTime(ambientGain(state.ambientVolume), ctx.currentTime);
 
         let lfo = null;
         if (type === 'rain') {
@@ -563,10 +575,13 @@
       } catch (e) {}
     }
 
+    function ambientGain(val) {
+      return val * ((state.isPlaying || state.isPlayingGuide) ? 0.07 : 0.2);
+    }
     function updateAmbientVolume(val) {
       state.ambientVolume = val;
       if (ambientNodes && ambientNodes.gain && audioCtx) {
-        ambientNodes.gain.gain.setTargetAtTime(val * 0.35, audioCtx.currentTime, 0.08);
+        ambientNodes.gain.gain.setTargetAtTime(ambientGain(val), audioCtx.currentTime, 0.15);
       }
     }
 
@@ -613,115 +628,162 @@
       } catch (e) {}
     }
 
+    const narrationPlayer = new window.WannaNarrationPlayer();
+    let speechGeneration = 0;
+
+    function cancelNativeSpeech() {
+      speechGeneration++;
+      if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch {}
+    }
     function stopAllSpeech() {
+      narrationPlayer.stop();
+      cancelNativeSpeech();
       state.isPlaying = false;
       state.isPlayingGuide = false;
       state.guideSectionIdx = -1;
-      if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
-      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+      updateAmbientVolume(state.ambientVolume);
     }
-
-    function speakTextSegment(text, onDone) {
-      const rate = state.calmMode ? Math.min(state.speechRate, 0.95) : state.speechRate;
-      const pitch = 1.0;
-      const pauseMs = state.calmMode ? 450 : 120;
-      let usedSpeech = false;
-
-      try {
-        if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(text);
-          utter.lang = 'es-EC';
-          utter.rate = rate;
-          utter.pitch = pitch;
-          const v = getBestVoice();
-          if (v) utter.voice = v;
-
-          let finished = false;
-          utter.onend = () => {
-            if (finished) return;
-            finished = true;
-            clearTimeout(fallbackTimer);
-            fallbackTimer = setTimeout(onDone, pauseMs);
-          };
-          utter.onerror = () => {
-            if (finished) return;
-            finished = true;
-            const ms = Math.max(2400, Math.round((text.length * 58) / rate));
-            fallbackTimer = setTimeout(onDone, ms);
-          };
-          window.speechSynthesis.speak(utter);
-          usedSpeech = true;
-
-          const maxWait = Math.max(4000, Math.round((text.length * 105) / rate));
-          fallbackTimer = setTimeout(() => {
-            if (!finished) {
-              finished = true;
-              onDone();
-            }
-          }, maxWait);
-        }
-      } catch (e) { usedSpeech = false; }
-
-      if (!usedSpeech) {
-        const ms = Math.max(2500, Math.round((text.length * 62) / rate));
-        fallbackTimer = setTimeout(onDone, ms);
-      }
-    }
-
-    function speakSentenceAt(idx) {
-      const chapter = getChapter(state.selectedBookId, state.activeChapterId);
-      if (!chapter || idx >= chapter.sentences.length) {
-        stopAllSpeech();
-        state.currentSentenceIdx = 0;
-        renderReaderControlsAndText();
-        showToast('🎧 ¡Capítulo escuchado! Ahora escucha la explicación o haz el examen.');
-        return;
-      }
+    function pausePlayback() {
+      narrationPlayer.pause();
+      cancelNativeSpeech();
+      state.isPlaying = false;
       state.isPlayingGuide = false;
-      state.guideSectionIdx = -1;
-      state.currentSentenceIdx = idx;
-      state.isPlaying = true;
+      updateAmbientVolume(state.ambientVolume);
       renderReaderControlsAndText();
-
+    }
+    // Native speech is used for personal texts and when a recording cannot load.
+    function speakTextSegment(text, onDone) {
+      cancelNativeSpeech();
+      const token = speechGeneration;
+      const fail = () => {
+        if (token !== speechGeneration) return;
+        cancelNativeSpeech();
+        state.isPlaying = false; state.isPlayingGuide = false;
+        updateAmbientVolume(state.ambientVolume);
+        if (state.tab === 'reader') renderReaderControlsAndText();
+        showToast('No se pudo reproducir la voz. Revisa el audio del navegador e inténtalo de nuevo.');
+      };
+      try {
+        if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') { fail(); return; }
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'es-EC';
+        utter.rate = state.calmMode ? Math.min(state.speechRate, 0.95) : state.speechRate;
+        utter.pitch = 1;
+        const voice = getBestVoice();
+        if (voice) utter.voice = voice;
+        utter.onstart = () => {
+          if (token !== speechGeneration) return;
+          clearTimeout(fallbackTimer);
+          fallbackTimer = setTimeout(fail, Math.min(180000, Math.max(30000, text.length * 300)));
+        };
+        utter.onend = () => {
+          if (token !== speechGeneration) return;
+          clearTimeout(fallbackTimer); fallbackTimer = null;
+          onDone();
+        };
+        utter.onerror = fail;
+        fallbackTimer = setTimeout(fail, 12000);
+        window.speechSynthesis.speak(utter);
+      } catch { fail(); }
+    }
+    function updateSpokenSentence(idx, chapter) {
+      const previous = state.currentSentenceIdx;
+      state.currentSentenceIdx = idx;
       state.readingPositions[chapter.id] = idx;
       saveState();
-      const activeEl = document.getElementById(`sentence-${idx}`);
-      if (activeEl) activeEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-      speakTextSegment(chapter.sentences[idx], () => {
-        if (state.isPlaying) speakSentenceAt(idx + 1);
-      });
-    }
-
-    function speakGuideAt(sectionIdx) {
-      const chapter = getChapter(state.selectedBookId, state.activeChapterId);
-      const guideData = chapter.guide[state.ageMode] || chapter.guide.kids;
-      const sections = [
-        { label: '¿De qué trata este capítulo? ', text: guideData.summary },
-        { label: 'El significado oculto. ', text: guideData.meaning },
-        { label: 'Personajes y por qué actúan así. ', text: guideData.characters }
-      ];
-
-      if (sectionIdx >= sections.length) {
-        stopAllSpeech();
-        renderReaderControlsAndText();
-        showToast('✨ ¡Explicación terminada! Ya estás listo para el examen.');
-        return;
+      const scenes = chapter.illustrations || [];
+      const sceneAt = n => scenes.reduce((a, scene, i) => n >= (scene.fromSentence || 0) ? i : a, 0);
+      if (sceneAt(previous) !== sceneAt(idx)) renderReaderControlsAndText();
+      else {
+        const old = document.getElementById('sentence-' + previous);
+        const active = document.getElementById('sentence-' + idx);
+        if (old && old !== active) {
+          old.classList.remove('sentence-active', 'font-semibold', 'text-slate-900', 'dark:text-white');
+          old.classList.add('text-slate-800', 'dark:text-slate-200');
+        }
+        if (active) {
+          active.classList.remove('text-slate-800', 'dark:text-slate-200');
+          active.classList.add('sentence-active', 'font-semibold', 'text-slate-900', 'dark:text-white');
+        }
+        const position = document.getElementById('reader-position');
+        if (position) position.textContent = 'Frase ' + (idx + 1) + ' de ' + chapter.sentences.length;
+        const progress = document.getElementById('reader-progress');
+        if (progress) progress.value = idx;
       }
-
-      state.isPlaying = false;
-      state.isPlayingGuide = true;
-      state.guideSectionIdx = sectionIdx;
+      const active = document.getElementById('sentence-' + idx);
+      if (active) {
+        const rect = active.getBoundingClientRect();
+        if (rect.top < 70 || rect.bottom > window.innerHeight - 80)
+          active.scrollIntoView({behavior:'smooth', block:'center'});
+      }
+    }
+    function finishReading() {
+      stopAllSpeech();
+      state.currentSentenceIdx = 0;
+      const chapter = getChapter(state.selectedBookId, state.activeChapterId);
+      if (chapter) state.readingPositions[chapter.id] = 0;
+      saveState(); renderReaderControlsAndText();
+      showToast('¡Capítulo escuchado! Puedes explorar la explicación o el examen.');
+    }
+    function speakSentenceAt(idx, seek = false) {
+      const chapter = getChapter(state.selectedBookId, state.activeChapterId);
+      if (!chapter || idx >= chapter.sentences.length) { finishReading(); return; }
+      idx = Math.max(0, idx);
+      cancelNativeSpeech();
+      state.isPlayingGuide = false; state.guideSectionIdx = -1;
+      state.currentSentenceIdx = idx; state.isPlaying = true;
+      updateAmbientVolume(state.ambientVolume);
+      state.readingPositions[chapter.id] = idx;
+      saveState(); renderReaderControlsAndText();
+      document.getElementById('sentence-' + idx)?.scrollIntoView({behavior:'smooth', block:'nearest'});
+      const nativeAt = n => {
+        if (!state.isPlaying) return;
+        if (n >= chapter.sentences.length) { finishReading(); return; }
+        if (n !== state.currentSentenceIdx) updateSpokenSentence(n, chapter);
+        speakTextSegment(chapter.sentences[n], () => nativeAt(n + 1));
+      };
+      const rate = state.calmMode ? Math.min(state.speechRate, 0.95) : state.speechRate;
+      const started = narrationPlayer.start(chapter.id + '|read', chapter.sentences, idx, rate, {
+        onIndex: n => { if (state.isPlaying) updateSpokenSentence(n, chapter); },
+        onEnd: finishReading,
+        onError: n => { if (state.isPlaying) nativeAt(n); }
+      }, seek);
+      if (!started) { narrationPlayer.stop(); nativeAt(idx); }
+    }
+    function speakGuideAt(sectionIdx, seek = false) {
+      const chapter = getChapter(state.selectedBookId, state.activeChapterId);
+      const guide = chapter.guide[state.ageMode] || chapter.guide.kids;
+      const sections = ['¿De qué trata este capítulo? ' + guide.summary,
+        'El significado oculto. ' + guide.meaning,
+        'Personajes y por qué actúan así. ' + guide.characters];
+      const finish = () => {
+        stopAllSpeech(); renderReaderControlsAndText();
+        showToast('¡Explicación terminada! Ya estás listo para el examen.');
+      };
+      if (sectionIdx >= sections.length) { finish(); return; }
+      cancelNativeSpeech();
+      state.isPlaying = false; state.isPlayingGuide = true; state.guideSectionIdx = sectionIdx;
+      updateAmbientVolume(state.ambientVolume);
       renderReaderControlsAndText();
-
-      const el = document.getElementById(`guide-sec-${sectionIdx}`);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-      const sec = sections[sectionIdx];
-      speakTextSegment(sec.label + sec.text, () => {
-        if (state.isPlayingGuide) speakGuideAt(sectionIdx + 1);
-      });
+      document.getElementById('guide-sec-' + sectionIdx)?.scrollIntoView({behavior:'smooth', block:'nearest'});
+      const highlight = n => {
+        state.guideSectionIdx = n;
+        renderReaderControlsAndText();
+        document.getElementById('guide-sec-' + n)?.scrollIntoView({behavior:'smooth', block:'nearest'});
+      };
+      const nativeAt = n => {
+        if (!state.isPlayingGuide) return;
+        if (n >= sections.length) { finish(); return; }
+        if (n !== state.guideSectionIdx) highlight(n);
+        speakTextSegment(sections[n], () => nativeAt(n + 1));
+      };
+      const rate = state.calmMode ? Math.min(state.speechRate, 0.95) : state.speechRate;
+      const started = narrationPlayer.start(chapter.id + '|' + state.ageMode, sections, sectionIdx, rate, {
+        onIndex: n => { if (state.isPlayingGuide) highlight(n); }, onEnd: finish,
+        onError: n => { if (state.isPlayingGuide) nativeAt(n); }
+      }, seek);
+      if (!started) { narrationPlayer.stop(); nativeAt(sectionIdx); }
     }
 
     function setSleepTimer(minutes) {
@@ -968,10 +1030,11 @@
           </div>
 
           <div>
-            <label for="sel-voice" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Voz del narrador</label>
+            <label for="sel-voice" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Voz del navegador para textos personales</label>
             <select id="sel-voice" data-action="change-voice" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-800 dark:text-slate-100">
               ${voiceOptions}
             </select>
+            <p class="mt-1 text-slate-500">El catálogo utiliza las pistas de Luis en español de Ecuador.</p>
           </div>
 
           <!-- Ambient Soundscape -->
@@ -1114,7 +1177,7 @@
                     <span class="text-sm font-extrabold text-slate-900 dark:text-white truncate">${state.isPlaying ? 'Narrando con calma...' : 'Audiolibro · Modo Audífonos'}</span>
                     ${state.isPlaying ? '<div class="flex items-end gap-0.5 h-4 shrink-0"><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span></div>' : ''}
                   </div>
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Frase ${state.currentSentenceIdx + 1} de ${chapter.sentences.length} ${state.ambientType !== 'none' ? '· 🌧️ Ambiente activo' : ''}</p>
+                  <p id="reader-position" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Frase ${state.currentSentenceIdx + 1} de ${chapter.sentences.length} ${state.ambientType !== 'none' ? '· 🌧️ Ambiente activo' : ''}</p>
                 </div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
@@ -1124,9 +1187,7 @@
                 </button>
               </div>
             </div>
-            <div class="mt-3 h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <div class="h-full bg-emerald-500 transition-all duration-300" style="width: ${Math.round(((state.currentSentenceIdx + (state.isPlaying ? 1 : 0)) / chapter.sentences.length) * 100)}%"></div>
-            </div>
+            <input id="reader-progress" data-action="seek-narration" aria-label="Posición de la narración" type="range" min="0" max="${Math.max(0, chapter.sentences.length - 1)}" value="${state.currentSentenceIdx}" class="wv-narration-range mt-3 w-full" />
             ${renderHeadphoneStudioPanel()}
           </div>
 
@@ -1711,23 +1772,24 @@
       } else if (action === 'set-sleep') {
         setSleepTimer(Number(target.dataset.min) || 0);
       } else if (action === 'toggle-play') {
-        if (state.isPlaying) { stopAllSpeech(); renderReaderControlsAndText(); }
+        if (state.isPlaying) { pausePlayback(); }
         else { speakSentenceAt(state.currentSentenceIdx); }
       } else if (action === 'toggle-play-guide') {
-        if (state.isPlayingGuide) { stopAllSpeech(); renderReaderControlsAndText(); }
-        else { speakGuideAt(0); }
+        if (state.isPlayingGuide) { pausePlayback(); }
+        else { speakGuideAt(Math.max(0, state.guideSectionIdx)); }
       } else if (action === 'play-guide-section') {
         const sec = Number(target.dataset.sec) || 0;
-        speakGuideAt(sec);
+        speakGuideAt(sec, true);
       } else if (action === 'jump-sentence') {
         if (e.target.closest('[data-action="open-glossary"]')) return;
-        speakSentenceAt(Number(target.dataset.idx) || 0);
+        speakSentenceAt(Number(target.dataset.idx) || 0, true);
       } else if (action === 'cycle-speed') {
         const speeds = [0.8, 0.9, 1.0, 1.2, 1.4];
         const currIdx = speeds.indexOf(state.speechRate);
         state.speechRate = speeds[(currIdx + 1) % speeds.length];
         saveState();
         if (state.isPlaying) speakSentenceAt(state.currentSentenceIdx);
+        else if (state.isPlayingGuide) speakGuideAt(Math.max(0, state.guideSectionIdx));
         else renderReaderControlsAndText();
       } else if (action === 'toggle-quote') {
         const idx = Number(target.dataset.idx) || 0;
@@ -1866,11 +1928,26 @@
     // Input & Change handlers for voice selector, calm mode checkbox, ambient volume
     document.addEventListener('change', (e) => {
       const target = e.target;
+      if (target?.dataset?.action === 'seek-narration') {
+        const idx = Number(target.value) || 0;
+        if (state.isPlaying) speakSentenceAt(idx, true);
+        else {
+          narrationPlayer.stop();
+          state.currentSentenceIdx = idx;
+          const chapter = getChapter(state.selectedBookId, state.activeChapterId);
+          if (chapter) state.readingPositions[chapter.id] = idx;
+          saveState(); renderReaderControlsAndText();
+        }
+        return;
+      }
       if (!target || !target.dataset) return;
       if (target.dataset.action === 'toggle-calm') {
         state.calmMode = target.checked;
         state.speechRate = state.calmMode ? 0.95 : 1.2;
         saveState();
+        if (state.isPlaying) speakSentenceAt(state.currentSentenceIdx);
+        else if (state.isPlayingGuide) speakGuideAt(Math.max(0, state.guideSectionIdx));
+        else renderReaderControlsAndText();
         showToast(state.calmMode ? '🎧 Modo tranquilo activado' : '⚡ Modo normal activado');
       } else if (target.dataset.action === 'change-voice') {
         state.selectedVoiceURI = target.value;
@@ -1882,6 +1959,7 @@
 
     document.addEventListener('input', (e) => {
       const target = e.target;
+      if (target?.dataset?.action === 'seek-narration') return;
       if (target?.dataset?.action === 'library-search') {
         state.librarySearch = target.value;
         const pos = target.selectionStart;

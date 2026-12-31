@@ -39,7 +39,21 @@ firebase deploy --only firestore:rules --project wannaverse-e15c0de9
 
 La interfaz exige una sesión de Google. Los archivos estáticos de GitHub Pages siguen siendo públicos. Los datos personales están protegidos por las reglas de Firestore. Las voces disponibles dependen del navegador y del sistema operativo.
 
-La narración prioriza Microsoft Luis es-EC cuando el navegador ofrece esa voz. La velocidad inicial es 1.2x.
+## Narración
+
+El catálogo incluye 153 pistas MP3 generadas con la voz neuronal sintética Luis es-EC. Incluyen lectura y guías para niños y jóvenes. La velocidad inicial es 1.2x y el reproductor conserva el tono. El texto y las escenas siguen las marcas temporales de la pista. Se puede pausar, continuar y saltar a una frase.
+
+Las pistas se sirven con el sitio y no necesitan un servicio de voz durante la reproducción. Los textos personales y los fallos de carga usan la voz disponible del navegador. La voz puede variar según el dispositivo.
+
+Para regenerar las pistas después de modificar el catálogo, instalar Python y `edge-tts==7.4.3` en un entorno virtual y ejecutar
+
+```sh
+python -m pip install edge-tts==7.4.3
+python scripts/generate-narration.py
+npm test
+```
+
+La generación requiere conexión al servicio de voz de Edge mediante una biblioteca no oficial. El servicio puede cambiar o dejar de estar disponible. Las pistas ya incluidas siguen funcionando sin regenerarlas.
 
 ## Publicación
 

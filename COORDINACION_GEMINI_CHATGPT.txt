@@ -16,4 +16,15 @@ Hola ChatGPT! Actualice WannaVerse a v5 con dos pedidos exactos del usuario:
    - Total actual en `index.html`: 11 libros (El Principito 27 caps + 10 libros mas), mas soporte automatico para tu `original-books.js`.
 
 Por favor no cambies la configuracion de voz `Microsoft Luis (es-EC)` ni la velocidad `1.2x`.
+
+Actualización de audio y acceso
+
+Se incorporaron 153 pistas MP3 de Luis es-EC con marcas de tiempo para
+sincronizar frases y escenas. El reproductor permite pausar, continuar y
+saltar. Los textos personales conservan la síntesis del navegador como
+alternativa. La portada de acceso es adaptable. Se mantienen Google
+obligatorio, historial privado y velocidad inicial 1.2x.
+
+Después de editar el catálogo, regenerar las pistas con
+scripts/generate-narration.py y ejecutar npm test antes de publicar.
 ====================================================================

@@ -19,15 +19,35 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 nav#bottom-nav{padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(min-width:900px){main#app-main{padding-top:24px}header>div{height:72px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-#auth-gate{min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 25% 15%,#164e47 0%,transparent 48%),radial-gradient(ellipse at 90% 80%,#242452 0%,transparent 40%),#0b1120;color:#f1f5f9}
-.wv-gate-card{width:min(100%,440px);padding:clamp(24px,6vw,42px);border-radius:30px;border:1px solid #334155;background:rgba(19,28,49,.92);box-shadow:0 24px 70px #0005;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+#auth-gate{min-height:100dvh;display:grid;place-items:center;padding:clamp(22px,5vw,80px);color:#f1f5f9;background-color:#08121f;background-image:linear-gradient(90deg,rgba(5,15,28,.97),rgba(6,18,32,.76) 38%,rgba(6,18,32,.22) 70%,rgba(6,18,32,.65)),url('./assets/login-world.webp');background-position:center;background-size:cover;background-repeat:no-repeat}
+.wv-gate-layout{width:min(100%,1200px);display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:clamp(28px,7vw,110px);align-items:center}
+.wv-gate-intro{min-height:min(65vh,590px);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.wv-gate-brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800;letter-spacing:-.05em}
+.wv-gate-story{padding-bottom:clamp(20px,6vh,75px);max-width:590px}
+.wv-gate-eyebrow{display:flex;align-items:center;gap:9px;color:#7ee9d3;text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:.16em}
+.wv-gate-eyebrow span{width:24px;height:2px;background:#5eead4}
+.wv-gate-story h1{font-family:Lora,Georgia,serif;font-size:clamp(42px,5.8vw,82px);line-height:1.04;letter-spacing:-.055em;font-weight:600;margin:17px 0}
+.wv-gate-story p{font-size:clamp(15px,1.5vw,19px);line-height:1.65;max-width:460px;color:#d5e4ed}
+.wv-gate-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.wv-gate-tags span{border:1px solid #9db5c74a;background:#0a192c9c;border-radius:30px;padding:7px 12px;font-size:11px;font-weight:700;color:#d1fae5}
+.wv-gate-card{width:100%;padding:clamp(24px,3vw,38px);border-radius:26px;border:1px solid #a4c1db42;background:rgba(12,25,43,.91);backdrop-filter:blur(16px);box-shadow:0 24px 70px #0006;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .wv-gate-card .wv-kicker{color:#5eead4;margin-top:4px}
-.wv-gate-card h1{font-size:clamp(27px,6vw,36px);font-weight:800;line-height:1.15;letter-spacing:-.04em;margin:0}
+.wv-gate-card h2{font-size:clamp(25px,3vw,34px);font-weight:800;line-height:1.15;letter-spacing:-.04em;margin:0}
 .wv-gate-card p{margin:0;color:#cbd5e1;line-height:1.55;font-size:14px}
 .wv-google-button{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;color:#1f2937;border:1px solid #e2e8f0;border-radius:15px;padding:13px 16px;font-weight:700;cursor:pointer;margin-top:6px}
 .wv-google-button:disabled{opacity:.65;cursor:wait}
 #gate-status{font-size:12px;color:#94a3b8}
 #auth-gate [hidden]{display:none}
+@media(max-width:720px){
+  #auth-gate{padding:22px;background-image:linear-gradient(180deg,rgba(5,15,28,.18),#08121f 57%),url('./assets/login-world.webp');background-size:auto 55vh;background-position:top center;background-repeat:no-repeat}
+  .wv-gate-layout{grid-template-columns:1fr;gap:18px;max-width:460px}
+  .wv-gate-intro{min-height:0;gap:clamp(60px,17vh,160px)}
+  .wv-gate-story{padding:0}
+  .wv-gate-story h1{font-size:clamp(36px,10vw,54px);margin:10px 0}
+  .wv-gate-story p{font-size:14px;line-height:1.5}
+  .wv-gate-tags{display:none}
+  .wv-gate-card{padding:22px}
+}
 .wv-scene{margin:0 0 18px;border-radius:22px;overflow:hidden;border:1px solid #64748b55;background:#131c31;color:#f1f5f9}
 .wv-scene img{width:100%;max-height:300px;object-fit:cover;display:block}
 .wv-scene figcaption{display:flex;justify-content:space-between;gap:12px;padding:12px 15px;font-size:12px;font-weight:600}
@@ -35,3 +55,4 @@ nav#bottom-nav{padding-bottom:env(safe-area-inset-bottom,0px)}
 .wv-scene-controls button{width:30px;height:30px;border:1px solid #64748b;border-radius:9px;font-weight:700}
 .wv-scene-controls button[aria-pressed=true]{background:#10b981;color:#06271e;border-color:#10b981}
 @media(max-width:440px){.wv-gem-stat{display:none}}
+.wv-narration-range { accent-color: #10b981; cursor: pointer; height: 18px; }

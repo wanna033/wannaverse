@@ -11,8 +11,8 @@ if (!path) throw new Error('Define CHROME_PATH con la ruta de Chrome o Chromium.
   try {
     browser = await chromium.launch({executablePath:path,headless:true,args:['--no-sandbox']});
     const page = await browser.newPage();
-    await page.route('**/config.js', r => r.fulfill({contentType:'text/javascript',body:"window.WANNAVERSE_CONFIG={supabaseUrl:'https://example.test',supabasePublishableKey:'test'};"}));
-    await page.route('**/assets/supabase.js', r => r.fulfill({contentType:'text/javascript',body:fs.readFileSync(__dirname+'/cloud-mock.js','utf8')}));
+    await page.route('**/config.js', r => r.fulfill({contentType:'text/javascript',body:"window.WANNAVERSE_CONFIG={firebase:{apiKey:'test',projectId:'test'}};"}));
+    await page.route('**/assets/firebase.js', r => r.fulfill({contentType:'text/javascript',body:fs.readFileSync(__dirname+'/cloud-mock.js','utf8')}));
     await page.goto('http://127.0.0.1:' + server.address().port);
     await page.locator('[data-tab="profile"]').last().click();
     await page.locator('[data-cloud="login"]').click();

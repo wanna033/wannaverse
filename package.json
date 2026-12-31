@@ -4,11 +4,13 @@
   "private": true,
   "description": "Lectura interactiva con audio, comprensión e historial personal",
   "scripts": {
-    "build": "tailwindcss -c tailwind.config.cjs -i tailwind.input.css -o styles.css --minify",
+    "build": "tailwindcss -c tailwind.config.cjs -i tailwind.input.css -o styles.css --minify && esbuild scripts/firebase-adapter.js --bundle --minify --format=iife --global-name=WannaFirebaseAdapter --outfile=assets/firebase.js",
     "test": "node tests/smoke.cjs && node tests/cloud.cjs",
     "serve": "node scripts/serve.cjs"
   },
   "devDependencies": {
+    "esbuild": "^0.28.2",
+    "firebase": "^13.5.1",
     "playwright-core": "1.56.1",
     "tailwindcss": "3.4.17"
   }

@@ -32,5 +32,5 @@
     };
     return query;
   }
-  window.supabase = { createClient: () => ({auth,from}) };
+  window.WannaFirebaseAdapter = { createClient: () => ({auth,from}) };
 })();

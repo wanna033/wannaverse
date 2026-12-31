@@ -82,6 +82,9 @@
 
       <!-- Stats & Quick Controls -->
       <div class="flex items-center gap-1.5">
+        <button type="button" data-action="nav" data-tab="profile" class="p-2 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" title="Cuenta e inicio de sesión" aria-label="Cuenta e inicio de sesión">
+          <i data-lucide="user-round" class="w-4 h-4"></i>
+        </button>
         <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold text-xs" title="Racha diaria">
           <span>🔥</span><span id="stat-streak">1</span>
         </div>
@@ -2199,7 +2202,7 @@
     render();
   </script>
   <script src="config.js"></script>
-  <script src="assets/supabase.js"></script>
+  <script src="assets/firebase.js"></script>
   <script src="cloud.js"></script>
 </body>
 </html>

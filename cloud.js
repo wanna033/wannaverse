@@ -1,9 +1,9 @@
-/* Google sign-in and private, versioned reading snapshots via Supabase. */
+/* Google sign-in and private, versioned reading snapshots via Firebase. */
 (() => {
   'use strict';
   const app = window.WannaVerseApp;
   const config = window.WANNAVERSE_CONFIG || {};
-  const configured = Boolean(config.supabaseUrl && config.supabasePublishableKey);
+  const configured = Boolean(config.firebase?.apiKey && config.firebase?.projectId);
   let client = null, user = null, ready = false, revision = null;
   let dirty = false, conflict = false, busy = null, timer = null, sequence = 0;
   let status = configured ? 'Comprobando sesión…' : 'Modo local · Tus datos se guardan en este dispositivo.';
@@ -25,7 +25,7 @@
       <div class="wv-kicker mb-2">Cuenta WannaVerse</div>
       <h2 class="text-xl font-black mb-1">${user ? escape(name) : 'Tu espacio de lectura'}</h2>
       <p class="wv-status opacity-80 mb-3" role="status">${escape(status)}</p>
-      ${!configured ? '<p class="text-xs opacity-70">El acceso con Google estará disponible cuando se configure Supabase. Consulta la guía del repositorio.</p>' :
+      ${!configured ? '<p class="text-xs opacity-70">El acceso con Google requiere configurar Firebase. Consulta la guía del repositorio.</p>' :
         !user ? '<button class="wv-primary" data-cloud="login" type="button">Continuar con Google</button>' :
         `<div class="flex flex-wrap gap-2">
           <button class="wv-small" data-cloud="logout" type="button">Cerrar sesión</button>
@@ -170,9 +170,7 @@
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && dirty) flush(); });
   if (!configured) return;
   try {
-    client = window.supabase.createClient(config.supabaseUrl, config.supabasePublishableKey, {
-      auth: { flowType:'pkce', persistSession:true, autoRefreshToken:true, detectSessionInUrl:true }
-    });
+    client = window.WannaFirebaseAdapter.createClient(config.firebase);
     client.auth.onAuthStateChange((event, session) => {
       // Run database requests outside the auth callback's lock.
       setTimeout(() => {
